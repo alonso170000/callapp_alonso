@@ -1,49 +1,71 @@
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 
+/// Ilustración de bienvenida del login.
+///
+/// Ocupa todo el espacio que le asigne su padre y no aporta altura intrínseca
+/// (todos sus hijos están posicionados), de modo que la pantalla puede repartir
+/// el alto disponible entre la ilustración y el formulario.
 class LoginIllustration extends StatelessWidget {
-  final double height;
+  /// Separación superior del personaje respecto al alto total.
+  static const double _characterTopFactor = 0.075;
 
-  const LoginIllustration({super.key, required this.height});
+  /// Alto del personaje respecto al alto total.
+  static const double _characterHeightFactor = 0.38;
+
+  const LoginIllustration({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: height,
-      width: double.infinity,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Image.asset(
+    // `Align` reparte el espacio libre, así que la alineación vertical se
+    // calcula para que el personaje quede a `_characterTopFactor` del borde
+    // superior conservando su altura proporcional.
+    final characterAlignment = Alignment(
+      0,
+      (2 * _characterTopFactor) / (1 - _characterHeightFactor) - 1,
+    );
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Positioned.fill(
+          child: Image.asset(
             'lib/resources/images/image 4.png',
             fit: BoxFit.cover,
             alignment: Alignment.topCenter,
             excludeFromSemantics: true,
           ),
-          const DecoratedBox(
+        ),
+        Positioned.fill(
+          child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                stops: [0.55, 1],
-                colors: [Color(0x00E0FFF9), AppColors.loginBackground],
+                stops: const [0.55, 1],
+                colors: [
+                  AppColors.loginBackground.withValues(alpha: 0),
+                  AppColors.loginBackground,
+                ],
               ),
             ),
           ),
-          Positioned(
-            top: height * 0.075,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: Image.asset(
-                'lib/resources/images/Frame.png',
-                height: height * 0.38,
-                excludeFromSemantics: true,
+        ),
+        Positioned.fill(
+          child: Align(
+            alignment: characterAlignment,
+            child: FractionallySizedBox(
+              heightFactor: _characterHeightFactor,
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: Image.asset(
+                  'lib/resources/images/Frame.png',
+                  excludeFromSemantics: true,
+                ),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

@@ -11,6 +11,14 @@ class AppStyles {
   static const double authPanelRadius = 26;
   static const double authPanelPadding = 20;
 
+  // --- Login ---
+  static const double loginHeroMinHeight = 150;
+  static const double loginPanelMaxWidth = 520;
+  static const double loginPanelPaddingHorizontal = 24;
+  static const double loginPanelPaddingBottom = 32;
+  static const double loginPanelPaddingBottomCompact = 24;
+  static const double loginCompactHeight = 640;
+
   // Altura y ancho de pantalla
   static double screenWidth(BuildContext context) {
     return MediaQuery.of(context).size.width;

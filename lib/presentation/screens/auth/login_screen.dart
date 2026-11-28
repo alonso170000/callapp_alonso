@@ -8,6 +8,7 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:callerapp_frontend/presentation/screens/main_screens/home_screen.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_themes.dart';
+import 'package:callerapp_frontend/resources/styles/styles.dart';
 
 class LoginScreen extends StatefulWidget {
   static const name = 'login';
@@ -70,160 +71,178 @@ class _LoginScreenState extends State<LoginScreen> {
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final compactHeight = constraints.maxHeight < 650;
-                final heroHeight =
-                    (constraints.maxHeight * (compactHeight ? 0.33 : 0.55))
-                        .clamp(120.0, 480.0)
-                        .toDouble();
+                final compactHeight =
+                    constraints.maxHeight < AppStyles.loginCompactHeight;
                 final sectionGap = compactHeight ? 10.0 : 14.0;
                 return SingleChildScrollView(
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   child: Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 520),
-                      child: Column(
-                        children: [
-                          LoginIllustration(height: heroHeight),
-                          Padding(
-                            padding: EdgeInsets.fromLTRB(
-                              24,
-                              compactHeight ? 4 : 8,
-                              24,
-                              compactHeight ? 16 : 32,
+                      constraints: BoxConstraints(
+                        maxWidth: AppStyles.loginPanelMaxWidth,
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: IntrinsicHeight(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // La ilustración absorbe el alto sobrante y se
+                            // encoge hasta el mínimo cuando no hay espacio.
+                            Expanded(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  minHeight: AppStyles.loginHeroMinHeight,
+                                ),
+                                child: const LoginIllustration(),
+                              ),
                             ),
-                            child: AutofillGroup(
-                              child: Form(
-                                key: _formKey,
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    Center(
-                                      child: Image.asset(
-                                        'lib/resources/images/Hada Corp-Logo-2022-10.png',
-                                        width: 70,
-                                        height: 26,
-                                        semanticLabel: 'HADA Corp',
+                            Padding(
+                              padding: EdgeInsets.fromLTRB(
+                                AppStyles.loginPanelPaddingHorizontal,
+                                compactHeight ? 4 : 8,
+                                AppStyles.loginPanelPaddingHorizontal,
+                                compactHeight
+                                    ? AppStyles.loginPanelPaddingBottomCompact
+                                    : AppStyles.loginPanelPaddingBottom,
+                              ),
+                              child: AutofillGroup(
+                                child: Form(
+                                  key: _formKey,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Center(
+                                        child: Image.asset(
+                                          'lib/resources/images/Hada Corp-Logo-2022-10.png',
+                                          width: 70,
+                                          height: 26,
+                                          semanticLabel: 'HADA Corp',
+                                        ),
                                       ),
-                                    ),
-                                    SizedBox(height: compactHeight ? 10 : 16),
-                                    Center(
-                                      child: Wrap(
-                                        alignment: WrapAlignment.center,
-                                        crossAxisAlignment:
-                                            WrapCrossAlignment.center,
-                                        spacing: 5,
-                                        children: [
-                                          Text(
-                                            'INICIA',
-                                            style: TextStyle(
-                                              fontFamily: 'BebasNeue',
-                                              fontSize: 34,
-                                              height: 1.1,
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .primary,
-                                            ),
-                                          ),
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 10,
-                                              vertical: 3,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: AppColors.primaryColor,
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                            ),
-                                            child: const Text(
-                                              'SESIÓN',
+                                      SizedBox(height: compactHeight ? 10 : 16),
+                                      Center(
+                                        child: Wrap(
+                                          alignment: WrapAlignment.center,
+                                          crossAxisAlignment:
+                                              WrapCrossAlignment.center,
+                                          spacing: 5,
+                                          children: [
+                                            Text(
+                                              'INICIA',
                                               style: TextStyle(
                                                 fontFamily: 'BebasNeue',
                                                 fontSize: 34,
                                                 height: 1.1,
-                                                color: AppColors.accentColor,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .primary,
                                               ),
                                             ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    SizedBox(height: sectionGap),
-                                    LoginField(
-                                      obscurePassword: _obscurePassword,
-                                      onSubmitted: _submit,
-                                      onTogglePassword: () => setState(
-                                        () => _obscurePassword =
-                                            !_obscurePassword,
-                                      ),
-                                      label: 'Usuario',
-                                      controller: _emailController,
-                                      icon: Iconsax.user_copy,
-                                      password: false,
-                                    ),
-                                    SizedBox(height: sectionGap),
-                                    LoginField(
-                                      obscurePassword: _obscurePassword,
-                                      onSubmitted: _submit,
-                                      onTogglePassword: () => setState(
-                                        () => _obscurePassword =
-                                            !_obscurePassword,
-                                      ),
-                                      label: 'Contraseña',
-                                      controller: _passwordController,
-                                      icon: Iconsax.lock_copy,
-                                      password: true,
-                                    ),
-                                    const SizedBox(height: 2),
-                                    if (_error != null)
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 12),
-                                        child: Text(
-                                          _error!,
-                                          style: TextStyle(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .error,
-                                          ),
-                                          semanticsLabel: _error,
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 10,
+                                                    vertical: 3,
+                                                  ),
+                                              decoration: BoxDecoration(
+                                                color: AppColors.primaryColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                              ),
+                                              child: const Text(
+                                                'SESIÓN',
+                                                style: TextStyle(
+                                                  fontFamily: 'BebasNeue',
+                                                  fontSize: 34,
+                                                  height: 1.1,
+                                                  color: AppColors.accentColor,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                    SizedBox(height: compactHeight ? 16 : 28),
-                                    AppPressBounce(
-                                      enabled: !_submitting,
-                                      child: FilledButton(
-                                        onPressed: _submitting ? null : _submit,
-                                        style: FilledButton.styleFrom(
-                                          backgroundColor:
-                                              AppColors.primaryColor,
-                                          foregroundColor: Colors.white,
-                                          minimumSize: const Size.fromHeight(
-                                            50,
+                                      SizedBox(height: sectionGap),
+                                      LoginField(
+                                        obscurePassword: _obscurePassword,
+                                        onSubmitted: _submit,
+                                        onTogglePassword: () => setState(
+                                          () => _obscurePassword =
+                                              !_obscurePassword,
+                                        ),
+                                        label: 'Usuario',
+                                        controller: _emailController,
+                                        icon: Iconsax.user_copy,
+                                        password: false,
+                                      ),
+                                      SizedBox(height: sectionGap),
+                                      LoginField(
+                                        obscurePassword: _obscurePassword,
+                                        onSubmitted: _submit,
+                                        onTogglePassword: () => setState(
+                                          () => _obscurePassword =
+                                              !_obscurePassword,
+                                        ),
+                                        label: 'Contraseña',
+                                        controller: _passwordController,
+                                        icon: Iconsax.lock_copy,
+                                        password: true,
+                                      ),
+                                      const SizedBox(height: 2),
+                                      if (_error != null)
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            top: 12,
                                           ),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(
-                                              8,
+                                          child: Text(
+                                            _error!,
+                                            style: TextStyle(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .error,
+                                            ),
+                                            semanticsLabel: _error,
+                                          ),
+                                        ),
+                                      SizedBox(height: compactHeight ? 16 : 28),
+                                      AppPressBounce(
+                                        enabled: !_submitting,
+                                        child: FilledButton(
+                                          onPressed: _submitting
+                                              ? null
+                                              : _submit,
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor:
+                                                AppColors.primaryColor,
+                                            foregroundColor: Colors.white,
+                                            minimumSize: const Size.fromHeight(
+                                              50,
+                                            ),
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                            ),
+                                            textStyle: const TextStyle(
+                                              fontFamily: 'BebasNeue',
+                                              fontSize: 24,
                                             ),
                                           ),
-                                          textStyle: const TextStyle(
-                                            fontFamily: 'BebasNeue',
-                                            fontSize: 24,
+                                          child: Text(
+                                            _submitting
+                                                ? 'CONECTANDO…'
+                                                : 'INGRESAR',
                                           ),
                                         ),
-                                        child: Text(
-                                          _submitting
-                                              ? 'CONECTANDO…'
-                                              : 'INGRESAR',
-                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
