@@ -134,18 +134,23 @@ void main() {
     );
     expect(continueButton().onPressed, isNull);
 
-    await tester.tap(find.text('PERMITIR').first);
-    await tester.pumpAndSettle();
+    Future<void> tapPermit(WidgetTester tester) async {
+      final request = find.text('PERMITIR').first;
+      await tester.ensureVisible(request);
+      await tester.pumpAndSettle();
+      await tester.tap(request);
+      await tester.pumpAndSettle();
+    }
+
+    await tapPermit(tester);
     expect(find.text('PERMITIDO'), findsOneWidget);
     expect(continueButton().onPressed, isNull);
 
-    await tester.tap(find.text('PERMITIR').first);
-    await tester.pumpAndSettle();
+    await tapPermit(tester);
     expect(find.text('PERMITIDO'), findsNWidgets(2));
     expect(continueButton().onPressed, isNull);
 
-    await tester.tap(find.text('PERMITIR').first);
-    await tester.pumpAndSettle();
+    await tapPermit(tester);
     expect(find.text('PERMITIDO'), findsNWidgets(3));
     expect(continueButton().onPressed, isNotNull);
 

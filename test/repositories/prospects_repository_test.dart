@@ -40,6 +40,30 @@ void main() {
     expect((await repository.readCache()).single.id, 15);
   });
 
+  test('refreshById devuelve la versión remota y actualiza la caché', () async {
+    final auth = await _auth(userId: 4, developmentId: 8);
+    final database = AppDatabase(
+      factory: databaseFactoryFfi,
+      databasePath: inMemoryDatabasePath,
+    );
+    addTearDown(database.close);
+    final cache = ProspectsCache(database: database);
+    const scope = LocalScope(userId: 4, developmentId: 8);
+    await cache.replace(scope, [_prospect(15, 'Nombre anterior')]);
+    final repository = ProspectsRepository(
+      auth: auth,
+      cache: cache,
+      service: _FakeProspectsService(
+        () async => [_prospect(15, 'Nombre remoto')],
+      ),
+    );
+
+    final refreshed = await repository.refreshById(15);
+
+    expect(refreshed?.name, 'Nombre remoto');
+    expect((await repository.readCache()).single.name, 'Nombre remoto');
+  });
+
   test('detecta los prospectos que no estaban en la caché anterior', () {
     final newIds = ProspectsRepository.newlyVisibleIds(
       [_prospect(1, 'Ana'), _prospect(2, 'Luis')],
@@ -87,6 +111,31 @@ void main() {
     );
 
     await expectLater(repository.refresh(), throwsA(isA<ProspectsException>()));
+    expect((await repository.readCache()).single.name, 'Guardado');
+  });
+
+  test('refreshById propaga el fallo remoto y conserva la caché', () async {
+    final auth = await _auth(userId: 5, developmentId: 9);
+    final database = AppDatabase(
+      factory: databaseFactoryFfi,
+      databasePath: inMemoryDatabasePath,
+    );
+    addTearDown(database.close);
+    final cache = ProspectsCache(database: database);
+    const scope = LocalScope(userId: 5, developmentId: 9);
+    await cache.replace(scope, [_prospect(21, 'Guardado')]);
+    final repository = ProspectsRepository(
+      auth: auth,
+      cache: cache,
+      service: _FakeProspectsService(
+        () async => throw const ProspectsException('Sin conexión'),
+      ),
+    );
+
+    await expectLater(
+      repository.refreshById(21),
+      throwsA(isA<ProspectsException>()),
+    );
     expect((await repository.readCache()).single.name, 'Guardado');
   });
 

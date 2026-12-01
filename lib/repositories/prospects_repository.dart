@@ -86,6 +86,16 @@ class ProspectsRepository {
     return null;
   }
 
+  /// Descarga la lista remota y devuelve la versión actualizada del prospecto,
+  /// conservando la proyección de las operaciones pendientes del outbox.
+  Future<ProspectRecord?> refreshById(int id) async {
+    final prospects = await refresh();
+    for (final prospect in prospects) {
+      if (prospect.id == id) return prospect;
+    }
+    return null;
+  }
+
   /// Momento de la última actualización confirmada de la caché del ámbito.
   Future<DateTime?> cachedAt() => _cache.cachedAt(scope);
 

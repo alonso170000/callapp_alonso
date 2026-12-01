@@ -1,10 +1,12 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/services/prospects_service.dart';
 import 'package:callerapp_frontend/repositories/prospects_repository.dart';
+import 'package:callerapp_frontend/presentation/models/discovery_catalog.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_catalog_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/selected_lot_card.dart';
@@ -23,6 +25,7 @@ class ProspectDiscoveryForm extends StatefulWidget {
   final bool canAssignCloser;
   final ValueChanged<bool>? onDirtyChanged;
   final ValueChanged<ProspectRecord>? onProspectUpdated;
+  final int refreshRevision;
 
   const ProspectDiscoveryForm({
     super.key,
@@ -35,6 +38,7 @@ class ProspectDiscoveryForm extends StatefulWidget {
     this.canAssignCloser = true,
     this.onDirtyChanged,
     this.onProspectUpdated,
+    this.refreshRevision = 0,
   });
 
   @override
@@ -101,20 +105,6 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
     widget.onDirtyChanged?.call(false);
   }
 
-  static const _locationOptions = ['Quintana Roo', 'Yucatán'];
-  static const _keyFactorOptions = [
-    'Plusvalía',
-    'Precio',
-    'Seguridad',
-    'Ubicación',
-    'Amenidades',
-    'Cercanía al mar',
-    'Exclusividad',
-    'Cuidado del medio ambiente',
-    'Certeza jurídica',
-    'Retorno de inversión',
-    'Otro',
-  ];
   static const _propertyCodes = {
     'Departamento': 'departamento',
     'Casa': 'casa',
@@ -133,19 +123,6 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
     '2 años': '2 años',
     '2 años en adelante': '2 años en adelante',
   };
-  static const _factorCodes = {
-    'Plusvalía': 'plusvalia',
-    'Precio': 'precio',
-    'Seguridad': 'seguridad',
-    'Ubicación': 'ubicacion',
-    'Amenidades': 'amenidades',
-    'Cercanía al mar': 'cercania_mar',
-    'Exclusividad': 'exclusividad',
-    'Cuidado del medio ambiente': 'medio_ambiente',
-    'Certeza jurídica': 'certeza_juridica',
-    'Retorno de inversión': 'retorno_inversion',
-    'Otro': 'otro',
-  };
   static const _experienceOptions = [
     'Muy buena',
     'Buena',
@@ -160,25 +137,6 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
     'Mala': 'mala',
     'Muy mala': 'muy_mala',
   };
-  static const _participantOptions = [
-    'Pareja',
-    'Padres',
-    'Socio',
-    'Familia',
-    'Asesor',
-    'Solo decide él/ella',
-    'Otro',
-  ];
-  static const _participantCodes = {
-    'Pareja': 'pareja',
-    'Padres': 'padres',
-    'Socio': 'socio',
-    'Familia': 'familia',
-    'Asesor': 'asesor',
-    'Solo decide él/ella': 'solo',
-    'Otro': 'otro',
-  };
-
   @override
   void initState() {
     super.initState();
@@ -194,6 +152,9 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
   @override
   void didUpdateWidget(covariant ProspectDiscoveryForm oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.refreshRevision != widget.refreshRevision) {
+      unawaited(reload());
+    }
     final oldProspect = oldWidget.prospect;
     final prospect = widget.prospect;
     if (oldProspect == null || prospect == null) return;
@@ -220,6 +181,15 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
           ? 0
           : LotCatalog.stageIdOf(selectedLot) ?? 0;
     }
+  }
+
+  /// Vuelve a leer catálogos y discovery desde el servidor.
+  /// No sobrescribe secciones con cambios sin guardar.
+  Future<void> reload() async {
+    final id = widget.prospectId;
+    if (!mounted || id == null || id < 1 || _dirtyControls.isNotEmpty) return;
+    await _loadDevelopments();
+    await _loadDiscovery();
   }
 
   @override
@@ -282,38 +252,42 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
     List<String> values,
     ValueChanged<String> change, {
     String? errorText,
-  }) => _label(
-    label,
-    DropdownButtonFormField<String>(
-      key: ValueKey('$label-$value'),
-      initialValue: value,
-      isExpanded: true,
-      dropdownColor: AppColors.discoveryField,
-      icon: const Icon(
-        Icons.keyboard_arrow_down,
-        color: AppColors.discoveryFieldText,
+  }) {
+    final items = [...values];
+    if (value != null && !items.contains(value)) items.add(value);
+    return _label(
+      label,
+      DropdownButtonFormField<String>(
+        key: ValueKey('$label-$value'),
+        initialValue: value,
+        isExpanded: true,
+        dropdownColor: AppColors.discoveryField,
+        icon: const Icon(
+          Icons.keyboard_arrow_down,
+          color: AppColors.discoveryFieldText,
+        ),
+        style: const TextStyle(
+          color: AppColors.discoveryFieldText,
+          fontFamily: 'SulphurPoint',
+          fontSize: 16,
+        ),
+        decoration: _decoration(_dirtyControls.contains(label))
+            .copyWith(errorText: errorText),
+        hint: const Text(
+          'Seleccione una opción',
+          style: TextStyle(color: AppColors.discoveryFieldHint),
+        ),
+        items: items
+            .map((item) => DropdownMenuItem(value: item, child: Text(item)))
+            .toList(),
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        onChanged: (item) {
+          _markDirty(label);
+          setState(() => change(item!));
+        },
       ),
-      style: const TextStyle(
-        color: AppColors.discoveryFieldText,
-        fontFamily: 'SulphurPoint',
-        fontSize: 16,
-      ),
-      decoration: _decoration(_dirtyControls.contains(label))
-          .copyWith(errorText: errorText),
-      hint: const Text(
-        'Seleccione una opción',
-        style: TextStyle(color: AppColors.discoveryFieldHint),
-      ),
-      items: values
-          .map((item) => DropdownMenuItem(value: item, child: Text(item)))
-          .toList(),
-      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-      onChanged: (item) {
-        _markDirty(label);
-        setState(() => change(item!));
-      },
-    ),
-  );
+    );
+  }
 
   Widget _multiSelectChips(
     String label,
@@ -556,14 +530,13 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
   }
 
   String? _labelForCode(Map<String, String> codes, Object? value) {
+    final normalized = DiscoveryCatalog.normalize(value);
+    if (normalized.isEmpty) return null;
     for (final entry in codes.entries) {
-      if (entry.value == value) return entry.key;
-    }
-    // Compatibilidad con registros previos que guardaron la etiqueta visible.
-    final text = value?.toString().trim().toLowerCase();
-    if (text == null || text.isEmpty) return null;
-    for (final entry in codes.entries) {
-      if (entry.key.toLowerCase() == text) return entry.key;
+      if (DiscoveryCatalog.normalize(entry.value) == normalized ||
+          DiscoveryCatalog.normalize(entry.key) == normalized) {
+        return entry.key;
+      }
     }
     return null;
   }
@@ -657,8 +630,15 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
         _property = _labelForCode(_propertyCodes, data['tipo_propiedad']);
         _locations
           ..clear()
-          ..addAll(_listValue(data['ubicacion']));
-        _purpose = data['motivo_propiedad'] as String?;
+          ..addAll(
+            _listValue(data['ubicacion'])
+                .map(DiscoveryCatalog.locationLabel)
+                .whereType<String>(),
+          );
+        final rawPurpose = data['motivo_propiedad']?.toString().trim();
+        _purpose =
+            DiscoveryCatalog.purposeLabel(rawPurpose) ??
+            (rawPurpose == null || rawPurpose.isEmpty ? null : rawPurpose);
         _knowsArea = data['conoce_zona'] == true || data['conoce_zona'] == 1;
         _areaNotes.text = data['notas_zona'] as String? ?? '';
         _budget.text = data['presupuesto']?.toString() ?? '';
@@ -671,7 +651,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
           ..clear()
           ..addAll(
             _listValue(data['motivo_compra'])
-                .map((value) => _labelForCode(_factorCodes, value))
+                .map(DiscoveryCatalog.keyFactorLabel)
                 .whereType<String>(),
           );
         _otherFactor.text = data['otro_motivo_compra'] as String? ?? '';
@@ -692,7 +672,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
           ..clear()
           ..addAll(
             _listValue(data['participantes_decision'])
-                .map((value) => _labelForCode(_participantCodes, value))
+                .map(DiscoveryCatalog.participantLabel)
                 .whereType<String>(),
           );
         _participantsOther.text = data['participantes_otro'] as String? ?? '';
@@ -850,7 +830,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
     }
     final saved = await _persist('motivadores_compra', {
       'motivo_compra': _keyFactors
-          .map((factor) => _factorCodes[factor])
+          .map(DiscoveryCatalog.keyFactorCode)
           .whereType<String>()
           .toList(),
       'otro_motivo_compra': _keyFactors.contains('Otro')
@@ -929,7 +909,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
       'desarrollo_interes_id': _selectedDevelopmentId,
       'terreno_interes_id': _hasSpecificLot ? _selectedLotId : null,
       'participantes_decision': _decisionMakers
-          .map((participant) => _participantCodes[participant])
+          .map(DiscoveryCatalog.participantCode)
           .whereType<String>()
           .toList(),
       'participantes_otro': _decisionMakers.contains('Otro')
@@ -1018,7 +998,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                 ),
                 _multiSelectChips(
                   '¿Ubicación preferida? *',
-                  _locationOptions,
+                  DiscoveryCatalog.locations,
                   _locations,
                   errorText: _showNeedErrors && _locations.isEmpty
                       ? 'Seleccione al menos una ubicación.'
@@ -1027,15 +1007,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                 _select(
                   '¿Para qué fin? *',
                   _purpose,
-                  [
-                    'Vivienda',
-                    'Inversión',
-                    'Segunda residencia',
-                    'Retiro',
-                    'Negocio',
-                    'Renta vacacional',
-                    'Solo para madurar su dinero y revender',
-                  ],
+                  DiscoveryCatalog.purposes,
                   (value) => _purpose = value,
                   errorText: _showNeedErrors && _purpose == null
                       ? 'Seleccione el objetivo de compra.'
@@ -1131,7 +1103,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
               children: [
                 _multiSelectChips(
                   'Selección múltiple *',
-                  _keyFactorOptions,
+                  DiscoveryCatalog.keyFactors,
                   _keyFactors,
                   errorText: _showMotivatorErrors && _keyFactors.isEmpty
                       ? 'Seleccione al menos un factor.'
@@ -1456,7 +1428,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                 ],
                 _multiSelectChips(
                   '¿Quién más interviene en la decisión? *',
-                  _participantOptions,
+                  DiscoveryCatalog.participants,
                   _decisionMakers,
                   errorText: _showProcessErrors && _decisionMakers.isEmpty
                       ? 'Seleccione al menos un participante.'

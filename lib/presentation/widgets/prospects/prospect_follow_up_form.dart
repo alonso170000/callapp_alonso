@@ -51,6 +51,7 @@ class ProspectFollowUpForm extends StatefulWidget {
   final int? llamadaId;
   final int callResultRevision;
   final ValueChanged<bool>? onDirtyChanged;
+  final int refreshRevision;
   const ProspectFollowUpForm({
     super.key,
     required this.prospect,
@@ -71,6 +72,7 @@ class ProspectFollowUpForm extends StatefulWidget {
     this.llamadaId,
     this.callResultRevision = 0,
     this.onDirtyChanged,
+    this.refreshRevision = 0,
   });
   @override
   State<ProspectFollowUpForm> createState() => _ProspectFollowUpFormState();
@@ -164,6 +166,10 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
     if (widget.llamadaId != null) _method = 'Llamada telefónica';
     if (oldWidget.callResultRevision != widget.callResultRevision) {
       _success = widget.initialContactSuccess;
+    }
+    final statuses = ProspectStatus.availableFrom(widget.prospect.status);
+    if (!statuses.contains(_status)) {
+      _status = ProspectStatus.followUpInitial(widget.prospect.status);
     }
     _notifyCurrentMedium();
   }

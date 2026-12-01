@@ -145,6 +145,42 @@ void main() {
     expect(updatedStatus.initialValue, 'Seguimiento');
   });
 
+  testWidgets('ajusta el selector cuando el estatus remoto avanza', (
+    tester,
+  ) async {
+    var current = prospect;
+    late StateSetter updateHost;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (context, setState) {
+              updateHost = setState;
+              return SingleChildScrollView(
+                child: ProspectFollowUpForm(
+                  prospect: current,
+                  prospectsService: _RecordingProspectsService(),
+                  loadActivities: () async => [],
+                  onSaved: (_) {},
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    updateHost(() => current = prospect.copyWith(status: 'Seguimiento'));
+    await tester.pump();
+
+    final statusField = tester.widget<DropdownButtonFormField<String>>(
+      find.byType(DropdownButtonFormField<String>).first,
+    );
+    expect(statusField.initialValue, 'Seguimiento');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('cancelar conserva el medio de la actividad de llamada', (
     tester,
   ) async {

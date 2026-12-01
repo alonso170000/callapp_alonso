@@ -6,6 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 class _RecordingProspectsService extends ProspectsService {
   Map<String, dynamic>? fields;
+  Map<String, dynamic>? discoveryData;
+  final List<Map<String, dynamic>?> discoveryResponses = [];
+  int discoveryCalls = 0;
   List<Map<String, dynamic>> lots = [
     {
       'id': 12,
@@ -31,7 +34,11 @@ class _RecordingProspectsService extends ProspectsService {
   ];
 
   @override
-  Future<Map<String, dynamic>?> discovery(int prospectId) async => null;
+  Future<Map<String, dynamic>?> discovery(int prospectId) async {
+    final index = discoveryCalls++;
+    if (index < discoveryResponses.length) return discoveryResponses[index];
+    return discoveryData;
+  }
 
   @override
   Future<List<Map<String, dynamic>>> availableDevelopments() async =>
@@ -182,9 +189,12 @@ void main() {
 
     final price = find.widgetWithText(FilterChip, 'Precio');
     final security = find.widgetWithText(FilterChip, 'Seguridad');
+    final nearSea = find.widgetWithText(FilterChip, 'Cercanía al mar');
     await tester.ensureVisible(price);
     await tester.tap(price);
     await tester.tap(security);
+    await tester.ensureVisible(nearSea);
+    await tester.tap(nearSea);
     final save = find.widgetWithText(FilledButton, 'GUARDAR').at(2);
     await tester.ensureVisible(save);
     await tester.tap(save);
@@ -192,9 +202,147 @@ void main() {
 
     expect(service.fields, {
       'seccion': 'motivadores_compra',
-      'motivo_compra': ['precio', 'seguridad'],
+      'motivo_compra': ['precio', 'seguridad', 'cercania_al_mar'],
       'otro_motivo_compra': null,
     });
+  });
+
+  testWidgets('carga un discovery guardado desde el CRM web', (tester) async {
+    final service = _RecordingProspectsService()
+      ..discoveryData = {
+        'tipo_propiedad': 'casa',
+        'ubicacion': ['Quintana Roo'],
+        'motivo_propiedad': 'segunda residencia',
+        'conoce_zona': 1,
+        'notas_zona': 'Esta muy bien',
+        'presupuesto': 10000,
+        'forma_pago': 'credito_empresa',
+        'tiempo_inversion': '2 años en adelante',
+        'motivo_compra': [
+          'Seguridad',
+          'certeza juridica',
+          'plusvalia',
+          'precio',
+          'ubicacion',
+          'amenidades',
+          'cercanía al mar',
+          'exclusividad',
+          'cuidado del medio ambiente',
+          'retorno de inversion',
+          'otro',
+        ],
+        'otro_motivo_compra': 'familia',
+        'ha_comprado_inmuebles': 1,
+        'donde_comprado': 'Chiapas',
+        'experiencia_previa': 'regular',
+        'detalles_experiencia': 'Habia mucho chiapaneco',
+        'acepta_promociones': 1,
+        'participantes_decision': ['otro'],
+        'participantes_otro': 'vecina',
+        'notas_adicionales': null,
+      };
+    await tester.pumpWidget(_buildDiscovery(service));
+    await tester.pumpAndSettle();
+
+    for (final label in [
+      'Cercanía al mar',
+      'Cuidado del medio ambiente',
+      'Certeza jurídica',
+      'Retorno de inversión',
+      'Seguridad',
+      'Plusvalía',
+      'Precio',
+      'Ubicación',
+      'Amenidades',
+      'Exclusividad',
+      'Otro',
+    ]) {
+      expect(
+        tester
+            .widget<FilterChip>(find.widgetWithText(FilterChip, label).first)
+            .selected,
+        isTrue,
+      );
+    }
+    final purpose = tester.widget<DropdownButtonFormField<String>>(
+      find.byKey(const ValueKey('¿Para qué fin? *-Segunda residencia')),
+    );
+    expect(purpose.initialValue, 'Segunda residencia');
+  });
+
+  testWidgets('carga los códigos históricos guardados desde la app', (
+    tester,
+  ) async {
+    final service = _RecordingProspectsService()
+      ..discoveryData = {
+        'motivo_compra': [
+          'plusvalia',
+          'cercania_al_mar',
+          'medio_ambiente',
+          'certeza_juridica',
+          'retorno_inversion',
+          'otro',
+        ],
+      };
+    await tester.pumpWidget(_buildDiscovery(service));
+    await tester.pumpAndSettle();
+
+    for (final label in [
+      'Plusvalía',
+      'Cercanía al mar',
+      'Cuidado del medio ambiente',
+      'Certeza jurídica',
+      'Retorno de inversión',
+      'Otro',
+    ]) {
+      expect(
+        tester
+            .widget<FilterChip>(find.widgetWithText(FilterChip, label).first)
+            .selected,
+        isTrue,
+      );
+    }
+  });
+
+  testWidgets('reload vuelve a leer el discovery', (tester) async {
+    final key = GlobalKey();
+    final service = _RecordingProspectsService()
+      ..discoveryResponses.addAll([
+        {'notas_adicionales': 'Valor anterior'},
+        {'notas_adicionales': 'Valor remoto'},
+      ]);
+    await tester.pumpWidget(_buildDiscovery(service, key: key));
+    await tester.pumpAndSettle();
+    expect(find.text('Valor anterior'), findsOneWidget);
+
+    await (key.currentState as dynamic).reload();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Valor remoto'), findsOneWidget);
+    expect(service.discoveryCalls, 2);
+  });
+
+  testWidgets('reload no pisa cambios sin guardar', (tester) async {
+    final key = GlobalKey();
+    final service = _RecordingProspectsService()
+      ..discoveryResponses.addAll([
+        {'notas_adicionales': 'Valor anterior'},
+        {'notas_adicionales': 'Valor remoto'},
+      ]);
+    await tester.pumpWidget(_buildDiscovery(service, key: key));
+    await tester.pumpAndSettle();
+    final notes = find.byWidgetPredicate(
+      (widget) =>
+          widget is TextField && widget.controller?.text == 'Valor anterior',
+    );
+    await tester.ensureVisible(notes);
+    await tester.enterText(notes, 'Texto sin guardar');
+
+    await (key.currentState as dynamic).reload();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Texto sin guardar'), findsOneWidget);
+    expect(service.discoveryCalls, 1);
   });
 
   for (final investmentCase in <(String, String?)>[
@@ -466,6 +614,10 @@ class _CatalogRepository extends ProspectsRepository {
   final _RecordingProspectsService service;
 
   @override
+  Future<Map<String, dynamic>?> loadDiscovery(int prospectId) =>
+      service.discovery(prospectId);
+
+  @override
   Future<List<Map<String, dynamic>>> loadDevelopments() =>
       service.availableDevelopments();
 
@@ -473,3 +625,18 @@ class _CatalogRepository extends ProspectsRepository {
   Future<List<Map<String, dynamic>>> loadLots(int developmentId) =>
       service.availableLots(developmentId);
 }
+
+Widget _buildDiscovery(_RecordingProspectsService service, {Key? key}) =>
+    MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: ProspectDiscoveryForm(
+            key: key,
+            prospectId: 17,
+            prospectsService: service,
+            repository: _CatalogRepository(service),
+            onSaved: (_) {},
+          ),
+        ),
+      ),
+    );

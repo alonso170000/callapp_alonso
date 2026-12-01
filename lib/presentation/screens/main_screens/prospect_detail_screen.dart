@@ -41,6 +41,7 @@ import 'package:callerapp_frontend/services/business_clock.dart';
 import 'package:callerapp_frontend/presentation/models/call_models.dart';
 import 'package:callerapp_frontend/services/call_session_controller.dart';
 import 'package:callerapp_frontend/services/notification_service.dart';
+import 'package:callerapp_frontend/services/data_change_bus.dart';
 import 'package:callerapp_frontend/data/local/pending_operations_store.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
@@ -122,6 +123,8 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
   String? _scriptsError;
   bool _scriptsOffline = false;
   int _scriptsRequestRevision = 0;
+  int _remoteRevision = 0;
+  bool _refreshingRemote = false;
   AgendaActivity? _sourceActivity;
   AgendaActivity? _pendingReminderActivity;
   AgendaActivity? _pendingFollowUpActivity;
@@ -352,6 +355,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
     _callRegistered = widget.callStarted;
     _lastCallId = widget.callId;
     _callSession.addListener(_callSessionChanged);
+    DataChangeBus.instance.addListener(_dataChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) unawaited(_detectCompletedCall());
     });
@@ -446,6 +450,47 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
       }
     });
     if (developmentChanged) unawaited(_loadScripts());
+  }
+
+  void _dataChanged() {
+    if (!mounted) return;
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    if (_openingCallResult || _refreshingRemote) return;
+    unawaited(_refreshDetail(silent: true));
+  }
+
+  Future<void> _refreshProspectFromServer({bool silent = false}) async {
+    final id = _prospect.id;
+    if (id == null) return;
+    if (id < 1) {
+      final cached = await _prospectsRepository.cachedById(id);
+      if (cached != null && mounted) _applyProspectUpdate(cached);
+      return;
+    }
+    try {
+      final updated = await _prospectsRepository.refreshById(id);
+      if (!mounted || updated == null) return;
+      _applyProspectUpdate(updated);
+      setState(() => _remoteRevision++);
+    } on ProspectsException catch (error) {
+      if (!mounted || silent) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
+    }
+  }
+
+  Future<void> _refreshDetail({bool silent = false}) async {
+    if (_refreshingRemote) return;
+    _refreshingRemote = true;
+    try {
+      await _loadScripts(force: true);
+      await _commentsKey.currentState?.refresh();
+      await _loadEmails();
+      await _loadCalls();
+      await _refreshProspectFromServer(silent: silent);
+    } finally {
+      _refreshingRemote = false;
+    }
   }
 
   void _pendingActivityChanged(AgendaActivity? activity) {
@@ -715,6 +760,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _callSession.removeListener(_callSessionChanged);
+    DataChangeBus.instance.removeListener(_dataChanged);
     _emailService.dispose();
     if (_ownsProspectsRepository) _prospectsRepository.dispose();
     if (_ownsAgendaRepository) _agendaRepository.dispose();
@@ -1314,20 +1360,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
                               p.id != null &&
                               _commentsKey.currentState != null &&
                               notification.depth == 0,
-                          onRefresh: () async {
-                            await _loadScripts(force: true);
-                            await _commentsKey.currentState?.refresh();
-                            await _loadEmails();
-                            await _loadCalls();
-                            final id = _prospect.id;
-                            if (id != null) {
-                              final cached = await _prospectsRepository
-                                  .cachedById(id);
-                              if (cached != null && mounted) {
-                                setState(() => _prospect = cached);
-                              }
-                            }
-                          },
+                          onRefresh: _refreshDetail,
                           child: SingleChildScrollView(
                             physics: const AlwaysScrollableScrollPhysics(
                               parent: BouncingScrollPhysics(),
@@ -1347,6 +1380,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
                                           _telephoneCallCompleted,
                                       callInProgress: callVerified,
                                       callResultRevision: _callResultRevision,
+                                      refreshRevision: _remoteRevision,
                                       llamadaId: _lastCallId,
                                       initialContactSuccess:
                                           _telephoneCallSuccessful,
@@ -1391,6 +1425,8 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
                                     ProspectDiscoveryForm(
                                       prospectId: p.id,
                                       prospect: p,
+                                      repository: _prospectsRepository,
+                                      refreshRevision: _remoteRevision,
                                       readOnly: _formsReadOnly,
                                       canAssignCloser:
                                           !AuthService.instance.isCloser,
@@ -1426,6 +1462,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
                                     ProspectDataForm(
                                       prospect: p,
                                       repository: _prospectsRepository,
+                                      refreshRevision: _remoteRevision,
                                       onProspectUpdated: _applyProspectUpdate,
                                       readOnly: _formsReadOnly,
                                       onDirtyChanged: (dirty) => _setFormDirty(

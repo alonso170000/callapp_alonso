@@ -1,4 +1,5 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:callerapp_frontend/presentation/models/guion_models.dart';
@@ -67,7 +68,10 @@ class ScriptStepView extends StatelessWidget {
                   child: IconButton(
                     tooltip: 'Volver al paso anterior',
                     onPressed: onBack,
-                    icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+                    icon: Icon(
+                      Icons.arrow_back_ios_new,
+                      color: AppPalette.of(context).scriptSurfaceInk,
+                    ),
                   ),
                 ),
               ),
@@ -77,7 +81,7 @@ class ScriptStepView extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white
+                  color: AppPalette.of(context).scriptSurfaceInk,
                 ),
               ),
             ),
@@ -155,7 +159,10 @@ class ScriptStepView extends StatelessWidget {
                 AppPressBounce(
                   child: TextButton(
                     onPressed: onRestart,
-                    child: const Text('Volver al inicio', style: TextStyle(color: Colors.white),),
+                    child: const Text(
+                      'Volver al inicio',
+                      style: TextStyle(color: Colors.white),
+                    ),
                   ),
                 ),
               ],

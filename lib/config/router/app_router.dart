@@ -10,25 +10,38 @@ import 'package:callerapp_frontend/presentation/screens/main_screens/search_scre
 import 'package:callerapp_frontend/presentation/screens/onboarding/onboarding_screen.dart';
 import 'package:callerapp_frontend/services/onboarding_controller.dart';
 
+/// Decide a qué ruta llevar al usuario tras cada cambio de navegación.
+///
+/// El onboarding de permisos tiene prioridad sobre la sesión: mientras no se
+/// complete (o falte algún permiso requerido) no se entra a la app. Al
+/// terminarlo se continúa a `/home` si hay sesión activa o a `/login` si no.
+String? appRedirect({
+  required String location,
+  required bool onboardingCompleted,
+  required bool authenticated,
+}) {
+  if (!onboardingCompleted) {
+    return location == '/onboarding' ? null : '/onboarding';
+  }
+  if (location == '/onboarding') {
+    return authenticated ? '/home' : '/login';
+  }
+  if (!authenticated && location != '/login') return '/login';
+  if (authenticated && location == '/login') return '/home';
+  return null;
+}
+
 final appRouter = GoRouter(
   initialLocation: '/login',
   refreshListenable: Listenable.merge([
     AuthService.instance,
     OnboardingController.instance,
   ]),
-  redirect: (context, state) {
-    final location = state.matchedLocation;
-    if (!OnboardingController.instance.completed) {
-      return location == '/onboarding' ? null : '/onboarding';
-    }
-    if (location == '/onboarding') {
-      return AuthService.instance.isAuthenticated ? '/home' : '/login';
-    }
-    final authenticated = AuthService.instance.isAuthenticated;
-    if (!authenticated && location != '/login') return '/login';
-    if (authenticated && location == '/login') return '/home';
-    return null;
-  },
+  redirect: (context, state) => appRedirect(
+    location: state.matchedLocation,
+    onboardingCompleted: OnboardingController.instance.completed,
+    authenticated: AuthService.instance.isAuthenticated,
+  ),
 
   // errorBuilder: (context, state) =>
   //     NotFoundScreen(onGoHome: () => context.go('/')),

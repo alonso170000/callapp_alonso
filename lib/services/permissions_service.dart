@@ -27,6 +27,9 @@ class PermissionSnapshot {
   final bool phoneState;
 
   bool get callsGranted => callLog && phoneState;
+
+  /// Todos los accesos que el onboarding exige para continuar.
+  bool get allGranted => notifications && callsGranted && exactAlarms;
 }
 
 class PermissionsService {

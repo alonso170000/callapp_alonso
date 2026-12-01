@@ -1,4 +1,7 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
+
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
@@ -20,6 +23,7 @@ class ProspectDataForm extends StatefulWidget {
   final bool readOnly;
   final ValueChanged<ProspectRecord>? onProspectUpdated;
   final ValueChanged<bool>? onDirtyChanged;
+  final int refreshRevision;
 
   const ProspectDataForm({
     super.key,
@@ -30,6 +34,7 @@ class ProspectDataForm extends StatefulWidget {
     this.readOnly = false,
     this.onProspectUpdated,
     this.onDirtyChanged,
+    this.refreshRevision = 0,
   });
 
   @override
@@ -103,6 +108,28 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
   @override
   void didUpdateWidget(covariant ProspectDataForm oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.refreshRevision != widget.refreshRevision &&
+        _dirtyControls.isEmpty) {
+      final prospect = widget.prospect;
+      _name.text = prospect.name;
+      _city.text = prospect.city;
+      _phone.text = prospect.phone;
+      _email.text = prospect.email;
+      _company.text = prospect.company;
+      _occupation.text = prospect.occupation;
+      _origin.text = prospect.origin;
+      _prospectType.text = prospectTypeLabel(prospect.tipoProspecto);
+      _comment.text = prospect.comments ?? '';
+      _developmentId = prospect.interestDevelopmentId;
+      _lotId = prospect.interestLotId;
+      _savedDevelopmentId = _developmentId;
+      _savedLotId = _lotId;
+      _saved = null;
+      _stageId = 0;
+      _lots = const [];
+      unawaited(_loadInterests());
+      return;
+    }
     final developmentChanged =
         oldWidget.prospect.interestDevelopmentId !=
         widget.prospect.interestDevelopmentId;
@@ -274,7 +301,10 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
           decoration: _decoration(_dirtyControls.contains(label)),
           dropdownColor: const Color(0xFFAD393E),
           style: const TextStyle(color: Colors.white, fontSize: 18),
-          icon: const Icon(Icons.keyboard_arrow_down_rounded, color: Colors.white),
+          icon: const Icon(
+            Icons.keyboard_arrow_down_rounded,
+            color: Colors.white,
+          ),
           hint: openFromFirstItem && items.any((item) => item['id'] == value)
               ? Text(
                   style: const TextStyle(
@@ -342,8 +372,7 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
         widget.prospect.statusId == null ||
         _developmentId == null) {
       setState(
-        () => _error =
-            'Faltan datos para guardar. Actualiza el prospecto.',
+        () => _error = 'Faltan datos para guardar. Actualiza el prospecto.',
       );
       return;
     }

@@ -5,7 +5,6 @@ import 'package:callerapp_frontend/services/cube_acr_audio_service.dart';
 import 'package:callerapp_frontend/services/onboarding_controller.dart';
 import 'package:callerapp_frontend/services/permissions_service.dart';
 import 'package:flutter/material.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 class OnboardingScreen extends StatefulWidget {
   static const name = 'onboarding';
@@ -143,9 +142,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   }
 
   bool _allPermissionsGranted(PermissionSnapshot? permissions) =>
-      permissions?.notifications == true &&
-      permissions?.callsGranted == true &&
-      permissions?.exactAlarms == true;
+      permissions?.allGranted ?? false;
 
   Future<void> _requestNotifications() async {
     setState(() {
@@ -286,12 +283,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   Widget _welcomePage() => _page([
     Center(
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(28.0), 
+        borderRadius: BorderRadius.circular(28.0),
         child: Image.asset(
-          'lib/resources/images/callapp_logo.png', 
-          width: 100, 
-          height: 100, 
-          fit: BoxFit.cover, 
+          'lib/resources/images/callapp_logo.png',
+          width: 100,
+          height: 100,
+          fit: BoxFit.cover,
         ),
       ),
     ),
