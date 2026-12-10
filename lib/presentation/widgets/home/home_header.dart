@@ -2,6 +2,8 @@ import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/widgets/notifications/notifications_sheet.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
 import 'package:callerapp_frontend/services/notification_service.dart';
@@ -14,14 +16,14 @@ class HomeHeader extends StatelessWidget {
   const HomeHeader({
     super.key,
     required this.userName,
-    this.title = 'BIENVENIDO',
+    this.title = 'Bienvenido',
     this.onNotificationActivity,
   });
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
           child: Column(
@@ -29,43 +31,37 @@ class HomeHeader extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontFamily: 'BebasNeue',
-                  fontSize: 34,
-                  height: 0.9,
+                style: AppTypography.headline.copyWith(
+                  color: AppColors.accentColor,
+                  height: 31 / 24,
+                  fontSize: 24,
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSpacing.x1),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.x3,
+                  vertical: AppSpacing.x1,
+                ),
                 decoration: BoxDecoration(
-                  color: AppColors.homeDeepTeal,
-                  borderRadius: BorderRadius.circular(5),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x33000000),
-                      blurRadius: 0,
-                      offset: Offset(0, 4),
-                    ),
-                  ],
+                  color: AppColors.primaryColor,
+                  borderRadius: BorderRadius.circular(AppSpacing.radius8),
                 ),
                 child: Text(
-                  userName.toUpperCase().split(' ').take(2).join(' '),
+                  userName.split(' ').take(2).join(' '),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppColors.homeWarmText,
-                    fontFamily: 'BebasNeue',
-                    fontSize: 30,
-                    height: 0.95,
+                  style: AppTypography.headline.copyWith(
+                    color: AppColors.whiteColor,
+                    height: 31 / 24,
+                    fontSize: 20,
                   ),
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppSpacing.x1),
         _UserAvatar(onNotificationActivity: onNotificationActivity),
       ],
     );
@@ -89,23 +85,23 @@ class _UserAvatar extends StatelessWidget {
       builder: (context, _) {
         final unread = NotificationService.instance.unreadCount;
         return SizedBox(
-          width: 72,
-          height: 72,
+          width: 76,
+          height: 76,
           child: Stack(
             clipBehavior: Clip.none,
             children: [
               Positioned.fill(
-                right: 8,
+                right: AppSpacing.x1,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: Color(0xFFE9573F),
+                    color: AppColors.primaryColor,
                     shape: BoxShape.circle,
                   ),
                   child: const Center(
                     child: Icon(
                       Icons.person_rounded,
-                      color: Color(0xFFFFD486),
-                      size: 60,
+                      color: AppColors.verdePastelColor,
+                      size: 56,
                     ),
                   ),
                 ),
@@ -117,12 +113,12 @@ class _UserAvatar extends StatelessWidget {
                 right: 0,
                 bottom: 0,
                 child: Container(
-                  width: 32,
-                  height: 32,
+                  width: 28,
+                  height: 28,
                   decoration: BoxDecoration(
                     color: unread > 0
                         ? AppColors.homeNotificationBadge
-                        : AppColors.homeDeepTeal,
+                        : AppColors.accentColor,
                     shape: BoxShape.circle,
                     border: Border.fromBorderSide(
                       BorderSide(
@@ -141,16 +137,16 @@ class _UserAvatar extends StatelessWidget {
                               unread > 99 ? '99+' : '$unread',
                               textAlign: TextAlign.center,
                               style: const TextStyle(
-                                color: Colors.white,
-                                fontFamily: 'BebasNeue',
-                                fontSize: 17,
+                                color: AppColors.whiteColor,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
                                 height: 1,
                               ),
                             )
                           : const Icon(
                               Iconsax.notification,
-                              color: AppColors.homeWarmText,
-                              size: 20,
+                              color: AppColors.whiteColor,
+                              size: AppSpacing.icon16,
                             ),
                     ),
                   ),

@@ -25,6 +25,8 @@ import 'package:go_router/go_router.dart';
 
 import 'package:callerapp_frontend/presentation/widgets/navigation_bar_widget.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_bottom_sheet.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
 
 class HomeScreen extends StatefulWidget {
   static const name = 'home-screen';
@@ -349,7 +351,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final activeCall = _callSession.activeCall;
     final callVerified = activeCall?.verified == true;
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.darkCanvas,
       body: DecoratedBox(
         decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface),
         child: Stack(
@@ -414,7 +416,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             Positioned(
               left: 0,
               right: 0,
-              bottom: 18,
+              bottom: AppSpacing.x4,
               child: SafeArea(
                 top: false,
                 child: NavigationBarWidget(

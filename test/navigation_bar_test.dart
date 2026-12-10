@@ -7,9 +7,8 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 void main() {
   setUpAll(() async {
-    final loader = FontLoader(
-      'SulphurPoint',
-    )..addFont(rootBundle.load('lib/resources/fonts/SulphurPoint-Regular.ttf'));
+    final loader = FontLoader('NotoSans')
+      ..addFont(rootBundle.load('lib/resources/fonts/NotoSans-Variable.ttf'));
     await loader.load();
   });
 

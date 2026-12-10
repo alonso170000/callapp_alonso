@@ -79,7 +79,7 @@ class CustomButton extends StatelessWidget {
     );
 
     final Widget contenido = Material(
-      color: Colors.transparent,
+      color: AppColors.transparentColor,
       child: InkWell(
         onTap: accion,
         borderRadius: borderRadius,
@@ -172,7 +172,7 @@ class OutlinedAuthButton extends StatelessWidget {
       child: Opacity(
         opacity: enabled ? 1 : 0.65,
         child: Material(
-          color: Colors.transparent,
+          color: AppColors.transparentColor,
           child: InkWell(
             onTap: onPressed,
             borderRadius: BorderRadius.circular(10),

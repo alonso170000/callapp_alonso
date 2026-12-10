@@ -733,8 +733,8 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                                 ?.toString()
                                 .toLowerCase() ==
                             'admin'
-                        ? 'PROSPECTOS DEL DESARROLLO'
-                        : 'MIS PROSPECTOS',
+                        ? 'Todos los prospectos'
+                        : 'Mis prospectos',
                   ),
                   const SizedBox(height: 22),
                   TextField(
@@ -742,7 +742,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                     onChanged: (_) => setState(() {}),
                     style: TextStyle(
                       fontFamily: 'SulphurPoint',
-                      fontSize: 14,
+                      fontSize: 8,
                       color: palette.fieldForeground,
                     ),
                     decoration: InputDecoration(

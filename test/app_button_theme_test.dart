@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('todos los botones de texto usan BebasNeue y radio 8', (
+  testWidgets('todos los botones de texto usan NotoSans y radio 8', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -32,8 +32,8 @@ void main() {
       final textStyle = style.textStyle!.resolve(const <WidgetState>{})!;
       final shape = style.shape!.resolve(const <WidgetState>{});
       final minimumSize = style.minimumSize!.resolve(const <WidgetState>{})!;
-      expect(textStyle.fontFamily, 'BebasNeue');
-      expect(textStyle.fontSize, 18);
+      expect(textStyle.fontFamily, 'NotoSans');
+      expect(textStyle.fontSize, 15);
       expect(minimumSize.height, 44);
       expect(shape, isA<RoundedRectangleBorder>());
       expect(

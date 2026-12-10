@@ -19,17 +19,24 @@ class AppColors {
   static const Color scriptBenefitText = Color(0xFF243C32);
   static const Color scriptNoteText = Color(0xFFFFFBC6);
 
-  static const Color loginBackground = Color(0xFFE0FFF9);
-  static const Color loginField = Color(0xFF439D98);
-  static const Color primaryColor = Color.fromRGBO(5, 100, 95, 1);
-  static const Color secondaryColor = Color.fromRGBO(172, 239, 226, 114);
-  static const Color accentColor = Color.fromRGBO(248, 219, 157, 1);
+  static const Color lightCanvas = Color(0xFFFFFFFF);
+  static const Color lightAlternateSurface = Color(0xFFD4F5EA);
+  static const Color lightField = Color(0xFFE4E4E4);
+  static const Color darkCanvas = Color(0xFF111111);
+  static const Color darkSurface = Color(0xFF1A1A1A);
+  static const Color darkField = Color(0xFF282828);
+  static const Color darkPrimaryInk = Color(0xFF7FD1C7);
+  static const Color secondaryColor = Color(0xFF033F3F);
+  static const Color destructiveColor = Color(0xFF9F4C4C);
+  static const Color loginBackground = Color(0xFFB0EADF);
+  static const Color loginField = lightField;
+  static const Color primaryColor = Color(0xFF05645F);
+  static const Color verdePastelColor = lightAlternateSurface;
+  static const Color accentColor = Color(0xFFD98121);
   static const Color transparentColor = Color(0x00000000);
   static const Color brandColor = Color.fromARGB(255, 103, 204, 255);
 
-  static const Color backgroundColor = Color(0xFF121212);
-  // Superficie base del tema oscuro; también da tono a las flechas de navegación.
-  static const Color darkSurface = Color(0xFF112521);
+  static const Color backgroundColor = darkCanvas;
   static const Color textPrimaryColor = Color(0xFFFFFFFF);
   static const Color textSecondaryColor = Color.fromRGBO(229, 229, 229, 1);
 
@@ -152,6 +159,13 @@ class AppColors {
   static const Color authPanelBottom = Color(0xFF030916);
   static const Color authFieldLabel = Color(0xFFBD8DDA);
   static const Color authButtonShadow = Color(0xFF6BB2F6);
+  static const Color authTitleShadow = Color(0xAA8D1CFF);
+  static const Color authGlowCyan = Color(0xFF00D9FF);
+  static const Color authGlowPurple = Color(0xFF9B20FF);
+  static const Color authGlowBlue = Color(0xFF2858FF);
+  static const Color fieldError = Color(0xFFFF8A9B);
+  static const Color fieldErrorStrong = Color(0xFFFF5F78);
+  static const Color fieldErrorSoft = Color(0xFFFFA0AE);
 
   static const LinearGradient authBackgroundGradient = LinearGradient(
     begin: Alignment.topCenter,

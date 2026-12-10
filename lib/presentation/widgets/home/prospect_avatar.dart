@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/models/home_models.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 class ProspectAvatar extends StatelessWidget {
   final ProspectItem item;
@@ -9,25 +11,36 @@ class ProspectAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const fallback = Icon(
-      Icons.person,
-      color: AppColors.homeWarmText,
-      size: 32,
+    final initials = item.name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((part) => part.isNotEmpty)
+        .take(2)
+        .map((part) => part[0].toUpperCase())
+        .join();
+    final fallback = Center(
+      child: Text(
+        initials,
+        style: AppTypography.headline.copyWith(
+          color: AppColors.verdePastelColor,
+          fontSize: 20,
+        ),
+      ),
     );
     return SizedBox.square(
-      dimension: 56,
+      dimension: 64,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           ClipOval(
             child: ColoredBox(
-              color: item.avatarColor,
+            color: AppColors.verdePastelColor,
               child: item.avatarUrl == null || item.avatarUrl!.isEmpty
-                  ? fallback 
+                  ? fallback
                   : Image.network(
                       item.avatarUrl!,
-                      width: 56,
-                      height: 56,
+                      width: 64,
+                      height: 64,
                       fit: BoxFit.cover,
                       errorBuilder: (_, _, _) => fallback,
                     ),
@@ -43,16 +56,16 @@ class ProspectAvatar extends StatelessWidget {
                     : 'Actividad pendiente',
                 child: Container(
                   key: Key('prospect-activity-marker-${item.name}'),
-                  width: 16,
-                  height: 16,
+                  width: AppSpacing.icon20,
+                  height: AppSpacing.icon20,
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(
-                    color: AppColors.homeOrangeSection,
+                    color: AppColors.primaryColor,
                     shape: BoxShape.circle,
                   ),
                   child: Container(
-                    width: 14,
-                    height: 14,
+                    width: AppSpacing.icon16,
+                    height: AppSpacing.icon16,
                     decoration: BoxDecoration(
                       color: marker == ProspectActivityMarker.overdue
                           ? AppColors.homeActivityOverdue

@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
@@ -293,7 +295,7 @@ class _NavMetrics {
       text: TextSpan(
         text: 'Prospectos',
         style: TextStyle(
-          fontFamily: 'SulphurPoint',
+          fontFamily: AppTypography.fontFamily,
           fontSize: fontSize,
           height: 1,
           fontWeight: FontWeight.w700,
@@ -333,7 +335,9 @@ class _NavigationOption extends StatelessWidget {
           horizontal: isSelected ? _NavMetrics.pillPadding : 0,
         ),
         decoration: BoxDecoration(
-          color: isSelected ? palette.navSelectedFill : Colors.transparent,
+          color: isSelected
+              ? palette.navSelectedFill
+              : AppColors.transparentColor,
           borderRadius: BorderRadius.circular(metrics.pillHeight / 2),
         ),
         child: Row(
@@ -355,7 +359,7 @@ class _NavigationOption extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: palette.navSelectedForeground,
-                    fontFamily: 'SulphurPoint',
+                    fontFamily: AppTypography.fontFamily,
                     fontSize: metrics.fontSize,
                     height: 1,
                     fontWeight: FontWeight.w700,
@@ -449,7 +453,7 @@ class _NavigationSurface extends StatelessWidget {
         width: width,
         height: height,
         child: Material(
-          color: Colors.transparent,
+          color: AppColors.transparentColor,
           borderRadius: borderRadius,
           clipBehavior: Clip.antiAlias,
           child: Ink(

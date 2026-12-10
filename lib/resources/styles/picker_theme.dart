@@ -5,30 +5,32 @@ const _pickerShape = RoundedRectangleBorder(
   borderRadius: BorderRadius.all(Radius.circular(24)),
 );
 const _pickerText = TextStyle(
-  fontFamily: 'SulphurPoint',
   color: AppColors.agendaProspectBackground,
   fontSize: 15,
 );
-const _pickerHeaderHeadline = TextStyle(fontFamily: 'BebasNeue', fontSize: 36);
-const _pickerHeaderHelp = TextStyle(fontFamily: 'BebasNeue', fontSize: 16);
+const _pickerHeaderHeadline = TextStyle(
+  fontSize: 32,
+  fontWeight: FontWeight.w700,
+);
+const _pickerHeaderHelp = TextStyle(fontSize: 14, fontWeight: FontWeight.w600);
 
 final _pickerAction = TextButton.styleFrom(
   foregroundColor: AppColors.primaryColor,
-  textStyle: const TextStyle(fontFamily: 'BebasNeue', fontSize: 16),
+  textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
   minimumSize: const Size(80, 44),
   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
 );
 
 final appDatePickerTheme = DatePickerThemeData(
   backgroundColor: AppColors.homeBackground,
-  surfaceTintColor: Colors.transparent,
+  surfaceTintColor: AppColors.transparentColor,
   shape: _pickerShape,
   headerBackgroundColor: AppColors.primaryColor,
   headerForegroundColor: AppColors.profileSincronizacion,
   headerHeadlineStyle: _pickerHeaderHeadline,
   headerHelpStyle: _pickerHeaderHelp,
   rangePickerBackgroundColor: AppColors.homeBackground,
-  rangePickerSurfaceTintColor: Colors.transparent,
+  rangePickerSurfaceTintColor: AppColors.transparentColor,
   rangePickerShape: _pickerShape,
   rangePickerHeaderBackgroundColor: AppColors.primaryColor,
   rangePickerHeaderForegroundColor: AppColors.profileSincronizacion,
@@ -88,18 +90,21 @@ final appTimePickerTheme = TimePickerThemeData(
   hourMinuteColor: WidgetStateColor.resolveWith((states) {
     return states.contains(WidgetState.selected)
         ? AppColors.primaryColor
-        : Colors.white;
+        : AppColors.whiteColor;
   }),
   hourMinuteTextColor: WidgetStateColor.resolveWith((states) {
     return states.contains(WidgetState.selected)
         ? AppColors.profileSincronizacion
         : AppColors.primaryColor;
   }),
-  hourMinuteTextStyle: const TextStyle(fontFamily: 'BebasNeue', fontSize: 52),
+  hourMinuteTextStyle: const TextStyle(
+    fontSize: 46,
+    fontWeight: FontWeight.w700,
+  ),
   dayPeriodColor: WidgetStateColor.resolveWith((states) {
     return states.contains(WidgetState.selected)
         ? AppColors.profileSincronizacion
-        : Colors.white;
+        : AppColors.whiteColor;
   }),
   dayPeriodTextColor: AppColors.primaryColor,
   dayPeriodTextStyle: _pickerText.copyWith(fontWeight: FontWeight.w700),
@@ -107,7 +112,7 @@ final appTimePickerTheme = TimePickerThemeData(
   dayPeriodShape: RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(12),
   ),
-  dialBackgroundColor: Colors.white,
+  dialBackgroundColor: AppColors.whiteColor,
   dialHandColor: AppColors.primaryColor,
   dialTextColor: WidgetStateColor.resolveWith((states) {
     return states.contains(WidgetState.selected)

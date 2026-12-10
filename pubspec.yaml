@@ -57,12 +57,18 @@ flutter:
     - lib/resources/images/
 
   fonts:
-    - family: BebasNeue
+    - family: NotoSans
       fonts:
-      - asset: lib/resources/fonts/BebasNeue-Regular.ttf
-    - family: SulphurPoint
-      fonts:
-      - asset: lib/resources/fonts/SulphurPoint-Regular.ttf
+      - asset: lib/resources/fonts/NotoSans-Variable.ttf
+        weight: 400
+      - asset: lib/resources/fonts/NotoSans-Variable.ttf
+        weight: 500
+      - asset: lib/resources/fonts/NotoSans-Variable.ttf
+        weight: 600
+      - asset: lib/resources/fonts/NotoSans-Variable.ttf
+        weight: 700
+      - asset: lib/resources/fonts/NotoSans-Variable.ttf
+        weight: 800
     
   
   # To add assets to your application, add an assets section, like this:

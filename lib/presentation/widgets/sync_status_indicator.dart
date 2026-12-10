@@ -1,6 +1,7 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:flutter/material.dart';
-import 'package:callerapp_frontend/resources/styles/styles.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 class SyncStatusIndicator extends StatelessWidget {
   const SyncStatusIndicator({
@@ -35,23 +36,20 @@ class SyncStatusIndicator extends StatelessWidget {
       label: title,
       child: Card(
         color: hasConflicts ? colors.errorContainer : colors.primaryContainer,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radius12),
+        ),
         child: Padding(
-          padding: EdgeInsets.all(
-            hasConflicts
-                ? AppStyles.spacingMedium(context)
-                : AppStyles.spacingSmall(context),
-          ),
+          padding: const EdgeInsets.all(AppSpacing.x3),
           child: Wrap(
-            spacing: AppStyles.spacingSmall(context),
-            runSpacing: AppStyles.spacingSmall(context),
+            spacing: AppSpacing.x2,
+            runSpacing: AppSpacing.x2,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (syncing)
                 SizedBox.square(
-                  dimension: AppStyles.spacingLarge(context),
-                  child: CircularProgressIndicator(
-                    strokeWidth: AppStyles.spacingTiny(context) / 2,
-                  ),
+                  dimension: AppSpacing.icon20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 )
               else
                 Icon(
@@ -64,8 +62,7 @@ class SyncStatusIndicator extends StatelessWidget {
                 ),
               Text(
                 title,
-                style: TextStyle(
-                  fontFamily: 'SulphurPoint',
+                style: AppTypography.bodySmall.copyWith(
                   fontWeight: FontWeight.w800,
                   color: hasConflicts
                       ? colors.onErrorContainer

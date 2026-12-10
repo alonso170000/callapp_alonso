@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
 
 class HomeCardArrow extends StatelessWidget {
   const HomeCardArrow({super.key});
@@ -52,7 +53,7 @@ class HomeTappableCard extends StatelessWidget {
       height: height,
       child: Material(
         color: color,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppSpacing.radius16),
         clipBehavior: Clip.antiAlias,
         child: InkWell(onTap: onTap, child: child),
       ),

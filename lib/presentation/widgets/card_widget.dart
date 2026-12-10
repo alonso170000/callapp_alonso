@@ -43,7 +43,7 @@ class _AuthScreenLayoutState extends State<AuthScreenLayout> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.darkCanvas,
       resizeToAvoidBottomInset: true,
       body: Stack(
         children: [
@@ -88,13 +88,12 @@ class _AuthScreenLayoutState extends State<AuthScreenLayout> {
                             widget.title,
                             style: const TextStyle(
                               color: AppColors.whiteColor,
-                              fontFamily: 'Oswald',
                               fontSize: AppStyles.authHeaderFontSize,
                               fontWeight: FontWeight.w500,
                               height: 0.92,
                               shadows: [
                                 Shadow(
-                                  color: Color(0xAA8D1CFF),
+                                  color: AppColors.authTitleShadow,
                                   blurRadius: 18,
                                   offset: Offset(0, 10),
                                 ),
@@ -177,17 +176,17 @@ class _AuthBackground extends StatelessWidget {
           Positioned(
             top: 18,
             right: -30,
-            child: _AuthGlow(size: 170, color: Color(0xFF00D9FF)),
+            child: _AuthGlow(size: 170, color: AppColors.authGlowCyan),
           ),
           Positioned(
             top: 34,
             right: 32,
-            child: _AuthGlow(size: 105, color: Color(0xFF9B20FF)),
+            child: _AuthGlow(size: 105, color: AppColors.authGlowPurple),
           ),
           Positioned(
             top: 8,
             left: 80,
-            child: _AuthGlow(size: 74, color: Color(0xFF2858FF)),
+            child: _AuthGlow(size: 74, color: AppColors.authGlowBlue),
           ),
         ],
       ),
@@ -212,7 +211,7 @@ class _AuthGlow extends StatelessWidget {
             colors: [
               color.withValues(alpha: 0.74),
               color.withValues(alpha: 0.18),
-              Colors.transparent,
+              AppColors.transparentColor,
             ],
           ),
         ),

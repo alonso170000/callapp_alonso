@@ -13,6 +13,7 @@ import 'package:callerapp_frontend/presentation/models/home_dashboard_data.dart'
 import 'package:callerapp_frontend/presentation/widgets/agenda/agenda_widgets.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
 import 'package:callerapp_frontend/services/business_clock.dart';
 import 'package:callerapp_frontend/services/data_change_bus.dart';
 
@@ -241,7 +242,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
   }) => ProspectSection(
     title: title,
     color: color,
-    height: 136,
+    height: 140,
     showAddButton: add,
     onOpen: () => widget.onProspects(
       records.map((p) => p.id).whereType<int>().toSet(),
@@ -290,7 +291,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
     return ProspectSection(
       title: title,
       color: color,
-      height: 136,
+      height: 140,
       onOpen: () => widget.onProspects(
         entries.map((entry) => entry.prospect.id).whereType<int>().toSet(),
         '$title · ${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
@@ -313,8 +314,8 @@ class _HomeDashboardState extends State<HomeDashboard> {
     final entries = data.todayEntries;
     return ProspectSection(
       title: 'Prospectos del día',
-      color: AppColors.homeOrangeSection,
-      height: 136,
+      color: AppColors.primaryColor,
+      height: 140,
       onOpen: () => widget.onProspects(
         entries.map((entry) => entry.prospect.id).whereType<int>().toSet(),
         'Prospectos del día · ${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
@@ -356,21 +357,26 @@ class _HomeDashboardState extends State<HomeDashboard> {
         ),
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 118),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.x4,
+              AppSpacing.x4,
+              AppSpacing.x4,
+              112,
+            ),
             sliver: SliverList.list(
               children: [
                 HomeHeader(
                   userName: AuthService.instance.userName,
                   onNotificationActivity: widget.onActivity,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.x4),
                 if (widget.syncStatus != null) widget.syncStatus!,
                 if (_loading)
                   LinearProgressIndicator(
                     color: Theme.of(context).colorScheme.primary,
                     backgroundColor: Theme.of(context).colorScheme.surface,
                   ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSpacing.x4),
                 if (_error != null) ...[
                   Text(_error!),
                   AppPressBounce(
@@ -434,13 +440,13 @@ class _HomeDashboardState extends State<HomeDashboard> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.x2),
                   AgendaWeekSelector(
                     selectedDate: _selectedDate,
                     activities: data.activities,
                     onSelected: _selectDate,
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: AppSpacing.x4),
                   Row(
                     children: [
                       Expanded(
@@ -463,7 +469,7 @@ class _HomeDashboardState extends State<HomeDashboard> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 14),
+                      const SizedBox(width: AppSpacing.x4),
                       Expanded(
                         child: MetricSummaryCard(
                           onTap: () => widget.onAgenda(
@@ -484,19 +490,19 @@ class _HomeDashboardState extends State<HomeDashboard> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AppSpacing.x4),
                   _todaySection(data),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AppSpacing.x4),
                   _section(
                     'Prospectos nuevos',
-                    AppColors.homeBlueSection,
+                    AppColors.primaryColor,
                     data.newProspects,
                     add: true,
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AppSpacing.x4),
                   _activitySection(
                     'Seguimientos atrasados',
-                    AppColors.homeRedSection,
+                    AppColors.primaryColor,
                     data.overdueFollowUps,
                     data,
                   ),

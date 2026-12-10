@@ -980,7 +980,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
               children: [
                 HomeHeader(
                   userName: AuthService.instance.userName,
-                  title: 'MI AGENDA',
+                  title: 'Mi agenda',
                   onNotificationActivity:
                       widget.onNotificationActivity ?? _showCurrentActivity,
                 ),

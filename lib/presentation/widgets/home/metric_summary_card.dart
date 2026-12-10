@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/models/home_models.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 import 'home_card_components.dart';
 
@@ -12,41 +15,42 @@ class MetricSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HomeTappableCard(
-      color: metric.backgroundColor,
-      height: 154,
+      color: AppColors.primaryColor,
+      height: 168,
       onTap: onTap,
       child: Stack(
         children: [
-          const Positioned(top: 8, right: 8, child: HomeCardArrow()),
+          const Positioned(
+            top: AppSpacing.x3,
+            right: AppSpacing.x3,
+            child: HomeCardArrow(),
+          ),
           Positioned.fill(
-            left: 10,
-            right: 12,
-            bottom: 14,
+            left: AppSpacing.x3,
+            right: AppSpacing.x3,
+            bottom: AppSpacing.x4,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   metric.value.toString(),
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontFamily: 'SulphurPoint',
-                    fontSize: 54,
+                  style: AppTypography.display.copyWith(
+                    color: AppColors.whiteColor,
+                    fontSize: 48,
                     fontWeight: FontWeight.w700,
-                    height: 0.8,
+                    height: 0.5,
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSpacing.x4),
                 Text(
                   metric.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontFamily: 'SulphurPoint',
-                    fontSize: 23,
+                  style: AppTypography.body.copyWith(
+                    color: AppColors.whiteColor,
                     fontWeight: FontWeight.w500,
-                    height: 0.9,
+                    height: 1.25,
                   ),
                 ),
               ],

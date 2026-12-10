@@ -24,25 +24,25 @@ BoxDecoration _arrowDecoration(WidgetTester tester) {
 }
 
 void main() {
-  test('la paleta conserva la flecha de Inicio y la invierte en oscuro', () {
-    expect(AppPalette.light.cardArrowFill, AppColors.textDarkColor);
+  test('la paleta usa la flecha naranja de Inicio en ambos modos', () {
+    expect(AppPalette.light.cardArrowFill, AppColors.accentColor);
     expect(AppPalette.light.cardArrowForeground, AppColors.whiteColor);
 
-    expect(AppPalette.dark.cardArrowForeground, AppColors.darkSurface);
-    expect(AppPalette.dark.cardArrowFill, AppColors.whiteColor);
+    expect(AppPalette.dark.cardArrowFill, AppColors.accentColor);
+    expect(AppPalette.dark.cardArrowForeground, AppColors.whiteColor);
   });
 
   testWidgets('en modo claro la flecha de Inicio no cambia', (tester) async {
     await tester.pumpWidget(_app(const HomeCardArrow(), Brightness.light));
-    expect(_arrowDecoration(tester).color, AppColors.textDarkColor);
+    expect(_arrowDecoration(tester).color, AppColors.accentColor);
     expect(tester.widget<Icon>(find.byType(Icon)).color, AppColors.whiteColor);
   });
 
-  testWidgets('en modo oscuro la flecha de Inicio muestra cuadro oscuro', (
+  testWidgets('en modo oscuro la flecha de Inicio conserva el acento', (
     tester,
   ) async {
     await tester.pumpWidget(_app(const HomeCardArrow(), Brightness.dark));
-    expect(_arrowDecoration(tester).color, AppColors.whiteColor);
-    expect(tester.widget<Icon>(find.byType(Icon)).color, AppColors.darkSurface);
+    expect(_arrowDecoration(tester).color, AppColors.accentColor);
+    expect(tester.widget<Icon>(find.byType(Icon)).color, AppColors.whiteColor);
   });
 }

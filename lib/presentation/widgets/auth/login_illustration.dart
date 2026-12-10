@@ -50,21 +50,6 @@ class LoginIllustration extends StatelessWidget {
             ),
           ),
         ),
-        Positioned.fill(
-          child: Align(
-            alignment: characterAlignment,
-            child: FractionallySizedBox(
-              heightFactor: _characterHeightFactor,
-              child: AspectRatio(
-                aspectRatio: 1,
-                child: Image.asset(
-                  'lib/resources/images/Frame.png',
-                  excludeFromSemantics: true,
-                ),
-              ),
-            ),
-          ),
-        ),
       ],
     );
   }

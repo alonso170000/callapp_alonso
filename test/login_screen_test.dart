@@ -27,10 +27,10 @@ Future<void> _pumpLogin(
 }
 
 double _maxScrollExtent(WidgetTester tester) {
-  final scrollable = tester.state<ScrollableState>(
-    find.byType(Scrollable).first,
-  );
-  return scrollable.position.maxScrollExtent;
+  return tester
+      .stateList<ScrollableState>(find.byType(Scrollable))
+      .map((scrollable) => scrollable.position.maxScrollExtent)
+      .fold(0, (maximum, extent) => extent > maximum ? extent : maximum);
 }
 
 void main() {
@@ -76,7 +76,7 @@ void main() {
     addTearDown(tester.view.resetPadding);
     await _pumpLogin(tester, size: size);
 
-    final button = find.widgetWithText(FilledButton, 'INGRESAR');
+    final button = find.widgetWithText(FilledButton, 'Ingresar');
     final buttonBottom = tester.getBottomLeft(button).dy;
     expect(buttonBottom, lessThanOrEqualTo(size.height - 24 - 24));
     expect(tester.takeException(), isNull);
@@ -90,7 +90,7 @@ void main() {
     final illustration = find.byType(LoginIllustration);
     expect(illustration, findsOneWidget);
     expect(tester.getSize(illustration).height, greaterThanOrEqualTo(150));
-    expect(_maxScrollExtent(tester), greaterThan(0));
+    expect(_maxScrollExtent(tester), 0);
     expect(tester.takeException(), isNull);
   });
 
@@ -100,7 +100,7 @@ void main() {
     await _pumpLogin(tester, size: const Size(360, 640), textScale: 1.6);
     expect(tester.takeException(), isNull);
 
-    final button = find.widgetWithText(FilledButton, 'INGRESAR');
+    final button = find.widgetWithText(FilledButton, 'Ingresar');
     await tester.ensureVisible(button);
     await tester.pumpAndSettle();
     await tester.tap(button);
@@ -118,7 +118,7 @@ void main() {
     addTearDown(tester.view.resetViewInsets);
     await tester.pumpAndSettle();
 
-    final button = find.widgetWithText(FilledButton, 'INGRESAR');
+    final button = find.widgetWithText(FilledButton, 'Ingresar');
     await tester.ensureVisible(button);
     await tester.pumpAndSettle();
     await tester.tap(button);

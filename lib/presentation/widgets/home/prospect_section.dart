@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/models/home_models.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 import 'home_card_components.dart';
 import 'prospect_tile.dart';
@@ -21,7 +24,7 @@ class ProspectSection extends StatelessWidget {
     required this.color,
     required this.prospects,
     this.showAddButton = false,
-    this.height = 166,
+    this.height = 140,
     this.onOpen,
     this.onAdd,
     this.onProspect,
@@ -30,12 +33,12 @@ class ProspectSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return HomeTappableCard(
-      color: color,
+      color: AppColors.primaryColor,
       onTap: onOpen,
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: height),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 8, 14),
+          padding: const EdgeInsets.all(AppSpacing.x3),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,12 +50,11 @@ class ProspectSection extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 26,
-                        fontWeight: FontWeight.w500,
-                        height: 1,
+                      style: AppTypography.title.copyWith(
+                        color: AppColors.whiteColor,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w400,
+                        height: 1.2,
                       ),
                     ),
                   ),
@@ -61,18 +63,20 @@ class ProspectSection extends StatelessWidget {
               ),
 
               SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(0, 4, 8, 0),
+                padding: const EdgeInsets.only(top: AppSpacing.x2),
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 9,
+                  spacing: AppSpacing.x4,
                   children: [
                     if (showAddButton) _AddProspectTile(onTap: onAdd),
                     if (prospects.isEmpty)
                       Text(
                         'Sin prospectos',
-                        style: TextStyle(color: AppPalette.of(context).cardInk),
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.whiteColor,
+                        ),
                       ),
                     for (var i = 0; i < prospects.length; i++)
                       InkWell(
@@ -99,37 +103,32 @@ class _AddProspectTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
     return SizedBox(
-      width: 58,
+      width: 64,
       child: Column(
         children: [
           Material(
-            color: palette.cardArrowForeground,
-            borderRadius: BorderRadius.circular(10),
+            color: AppColors.whiteColor,
+            borderRadius: BorderRadius.circular(AppSpacing.radius12),
             child: InkWell(
               onTap: onTap,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppSpacing.radius12),
               child: SizedBox(
-                width: 52,
-                height: 52,
+                width: 64,
+                height: 64,
                 child: Icon(
                   Icons.add_rounded,
-                  color: palette.cardArrowFill,
-                  size: 42,
+                  color: palette.cardArrowForeground,
+                  size: AppSpacing.icon40,
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.x1),
           Text(
             'Agregar',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Colors.black,
-              fontFamily: 'SulphurPoint',
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-            ),
+            style: AppTypography.label.copyWith(color: AppColors.whiteColor),
           ),
         ],
       ),

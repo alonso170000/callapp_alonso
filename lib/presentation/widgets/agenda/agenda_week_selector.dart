@@ -98,8 +98,7 @@ class AgendaWeekSelector extends StatelessWidget {
                           Text(
                             labels[index],
                             style: TextStyle(
-                              fontFamily: 'SulphurPoint',
-                              fontSize: 14,
+                              fontSize: 12,
                               color: foreground,
                             ),
                           ),
@@ -107,8 +106,7 @@ class AgendaWeekSelector extends StatelessWidget {
                           Text(
                             '${date.day}',
                             style: TextStyle(
-                              fontFamily: 'BebasNeue',
-                              fontSize: 23,
+                              fontSize: 16,
                               height: 1.1,
                               color: foreground,
                             ),

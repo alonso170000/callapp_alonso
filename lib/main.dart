@@ -17,11 +17,10 @@ import 'package:callerapp_frontend/services/push_notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  try {dde
+  try {
     await Firebase.initializeApp();
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
   } catch (_) {
-    // La app conserva las notificaciones locales si Firebase no está configurado.
   }
   await AuthService.instance.restoreSession();
   await OnboardingController.instance.load();

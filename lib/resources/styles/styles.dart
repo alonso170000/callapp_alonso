@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 
+import 'app_typography.dart';
+
 class AppStyles {
   static const double sheetRadius = 24;
   static const double agendaInfoCardHeight = 168;
   static const double authContentTop = 120;
   static const double authCharacterTop = 42;
   static const double authCharacterSize = 130;
-  static const double authHeaderFontSize = 42;
+  static const double authHeaderFontSize = 37;
   static const double authPanelRadius = 26;
   static const double authPanelPadding = 20;
 
@@ -18,6 +20,9 @@ class AppStyles {
   static const double loginPanelPaddingBottom = 32;
   static const double loginPanelPaddingBottomCompact = 24;
   static const double loginCompactHeight = 640;
+  static const double loginReferenceHeight = 955;
+  static const double loginHeroHeight = 504;
+  static const double loginPanelTop = 444;
 
   // Altura y ancho de pantalla
   static double screenWidth(BuildContext context) {
@@ -170,21 +175,16 @@ class AppStyles {
   }
 }
 
-const sheetHeadingStyle = TextStyle(
-  fontFamily: 'SulphurPoint',
-  fontSize: 22,
-  fontWeight: FontWeight.w700,
+const sheetHeadingStyle = TextStyle(fontSize: 22, fontWeight: FontWeight.w700);
+
+const sheetSectionStyle = TextStyle(fontSize: 19, fontWeight: FontWeight.w700);
+
+const sheetActionTextStyle = TextStyle(
+  fontSize: 16,
+  fontWeight: FontWeight.w600,
 );
 
-const sheetSectionStyle = TextStyle(
-  fontFamily: 'SulphurPoint',
-  fontSize: 19,
-  fontWeight: FontWeight.w700,
-);
-
-const sheetActionTextStyle = TextStyle(fontFamily: 'BebasNeue', fontSize: 18);
-
-const appButtonTextStyle = TextStyle(fontFamily: 'BebasNeue', fontSize: 18);
+const appButtonTextStyle = AppTypography.button;
 
 const appButtonMinimumSize = Size(0, 44);
 
@@ -192,23 +192,23 @@ RoundedRectangleBorder appButtonShape() =>
     RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
 
 const agendaHeadingStyle = TextStyle(
-  fontFamily: 'BebasNeue',
-  fontSize: 21,
+  fontSize: 16,
+  fontWeight: FontWeight.w700,
   color: AppColors.primaryColor,
 );
 
 const profileHeading = TextStyle(
-  fontFamily: 'BebasNeue',
-  fontSize: 20,
+  fontSize: 18,
+  fontWeight: FontWeight.w700,
   color: AppColors.primaryColor,
 );
 
 ButtonStyle callScriptButtonStyle(Color color) => FilledButton.styleFrom(
   backgroundColor: color,
-  foregroundColor: Colors.white,
+  foregroundColor: AppColors.whiteColor,
   minimumSize: const Size(0, 44),
   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-  textStyle: const TextStyle(fontFamily: 'BebasNeue', fontSize: 18),
+  textStyle: AppTypography.button,
   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
   side: BorderSide(color: color),
 );

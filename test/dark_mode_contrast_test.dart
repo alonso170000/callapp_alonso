@@ -43,8 +43,8 @@ void main() {
 
   test('dark palette keeps text readable on surfaces and pastel cards', () {
     final dark = AppPalette.dark;
-    const surface = Color(0xFF112521);
-    const foreground = Color(0xFFE1F5EE);
+    const surface = Color(0xFF1A1A1A);
+    const foreground = Color(0xFFFFFFFF);
 
     _expectContrast('foreground/surface', foreground, surface, 4.5);
     _expectContrast('accent/surface', dark.navForeground, surface, 4.5);
@@ -111,7 +111,7 @@ void main() {
 
   test('dark palette keeps the prospect detail readable', () {
     final dark = AppPalette.dark;
-    const onSurface = Color(0xFFE1F5EE);
+    const onSurface = Color(0xFFFFFFFF);
 
     _expectContrast(
       'detail header title',
@@ -232,9 +232,9 @@ void main() {
     );
     final theme = Theme.of(context);
     expect(theme.brightness, Brightness.dark);
-    expect(theme.colorScheme.primary, const Color(0xFF91E5D6));
-    expect(theme.colorScheme.onPrimary, const Color(0xFF06211D));
-    expect(theme.colorScheme.surface, const Color(0xFF112521));
+    expect(theme.colorScheme.primary, const Color(0xFF7FD1C7));
+    expect(theme.colorScheme.onPrimary, const Color(0xFF111111));
+    expect(theme.colorScheme.surface, const Color(0xFF1A1A1A));
     final palette = AppPalette.of(context);
     expect(palette.selectedFill, AppPalette.dark.selectedFill);
     expect(palette.navGradient, AppPalette.dark.navGradient);

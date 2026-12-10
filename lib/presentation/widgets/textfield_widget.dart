@@ -75,7 +75,7 @@ class CustomTextField extends StatefulWidget {
     this.onChanged,
     this.inputFormatters,
     this.textCapitalization = TextCapitalization.none,
-  }) : fillColor = Colors.transparent,
+  }) : fillColor = AppColors.transparentColor,
        textColor = AppColors.whiteColor,
        labelColor = AppColors.authFieldLabel,
        focusedLabelColor = AppColors.authCyan,
@@ -168,7 +168,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
     final bool tieneBordeDegradado =
         widget.gradienteBorde != null || widget.gradienteBordeEnfocado != null;
     final Gradient? gradienteActual = widget.errorText != null
-        ? const LinearGradient(colors: [Color(0xFFFF5F78), Color(0xFFFFA0AE)])
+        ? const LinearGradient(
+            colors: [AppColors.fieldErrorStrong, AppColors.fieldErrorSoft],
+          )
         : _focusNode.hasFocus
         ? widget.gradienteBordeEnfocado ?? widget.gradienteBorde
         : widget.gradienteBorde;
@@ -310,7 +312,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               supportingText,
               style: TextStyle(
                 color: hasError
-                    ? const Color(0xFFFF8A9B)
+                    ? AppColors.fieldError
                     : AppColors.whiteColor.withValues(alpha: 0.72),
                 fontSize: 12,
                 fontWeight: hasError ? FontWeight.w600 : FontWeight.normal,

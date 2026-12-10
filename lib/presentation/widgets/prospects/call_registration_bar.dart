@@ -1,6 +1,7 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
-import 'package:callerapp_frontend/resources/styles/styles.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
@@ -35,7 +36,7 @@ class CallRegistrationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
-    final gap = AppStyles.spacingSmall(context);
+    const gap = AppSpacing.x2;
     return Material(
       color: palette.callbar,
       child: SafeArea(
@@ -56,16 +57,18 @@ class CallRegistrationBar extends StatelessWidget {
                       'LLAMADA CON ${name.toUpperCase()}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: AppTypography.bodySmall.copyWith(
                         color: palette.onBrand,
-                        fontFamily: 'BebasNeue',
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     Text(
                       'Registra el resultado cuando termines.',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: palette.onBrand, fontSize: 12),
+                      style: AppTypography.label.copyWith(
+                        color: palette.onBrand,
+                      ),
                     ),
                   ],
                 ),
@@ -78,15 +81,15 @@ class CallRegistrationBar extends StatelessWidget {
                     icon: Icon(Icons.delete_outline, color: palette.onBrand),
                   ),
                 ),
-              const SizedBox(width: 4),
+              const SizedBox(width: AppSpacing.x1),
               AppPressBounce(
                 child: FilledButton.icon(
                   onPressed: onRegister,
-                  icon: const Icon(Iconsax.note_1_copy, size: 18),
-                  label: const Text(
-                    'REGISTRAR',
-                    style: TextStyle(fontFamily: 'BebasNeue'),
+                  icon: const Icon(
+                    Iconsax.note_1_copy,
+                    size: AppSpacing.icon16,
                   ),
+                  label: const Text('REGISTRAR'),
                   style: FilledButton.styleFrom(
                     backgroundColor: palette.onBrand,
                     foregroundColor: palette.callbar,

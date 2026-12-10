@@ -21,7 +21,7 @@ class ActiveFilter {
 
 class ProspectFilters {
   factory ProspectFilters.all() => ProspectFilters();
-  factory ProspectFilters.forSeller() => ProspectFilters();
+  factory ProspectFilters.forSeller() => ProspectFilters(); 
 
   ProspectFilters({
     Set<int>? prospectIds,

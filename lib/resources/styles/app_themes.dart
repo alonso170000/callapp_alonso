@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../colors/colors.dart';
 import 'app_palette.dart';
+import 'app_typography.dart';
 import 'picker_theme.dart';
 import 'styles.dart';
 
 class AppThemes {
   static ThemeData build(Brightness brightness) {
     final dark = brightness == Brightness.dark;
-    final surface = dark ? const Color(0xFF112521) : AppColors.homeBackground;
-    final foreground = dark ? const Color(0xFFE1F5EE) : AppColors.textDarkColor;
-    final accent = dark ? const Color(0xFF91E5D6) : AppColors.primaryColor;
+    final canvas = dark ? AppColors.darkCanvas : AppColors.lightCanvas;
+    final surface = dark ? AppColors.darkSurface : AppColors.lightCanvas;
+    final foreground = dark ? AppColors.whiteColor : AppColors.textDarkColor;
+    final accent = dark ? AppColors.darkPrimaryInk : AppColors.primaryColor;
     final scheme =
         ColorScheme.fromSeed(
           seedColor: AppColors.primaryColor,
@@ -19,25 +21,28 @@ class AppThemes {
           surface: surface,
           onSurface: foreground,
           primary: accent,
-          onPrimary: dark ? const Color(0xFF06211D) : AppColors.whiteColor,
+          onPrimary: dark ? AppColors.darkCanvas : AppColors.whiteColor,
           primaryContainer: dark
-              ? const Color(0xFF1E4A43)
+              ? AppColors.darkField
               : AppColors.homeGreenToday,
           onPrimaryContainer: dark ? foreground : AppColors.primaryColor,
           surfaceContainerHighest: dark
-              ? const Color(0xFF173B35)
+              ? AppColors.darkField
               : const Color(0xFFC3E7DF),
           onSurfaceVariant: dark
-              ? const Color(0xFFB7D8D0)
+              ? AppColors.textSecondaryColor
               : const Color(0xFF3F5F5A),
-          outline: dark ? const Color(0xFF3C6F66) : const Color(0xFF6FA39A),
+          outline: dark ? AppColors.darkPrimaryInk : AppColors.primaryColor,
+          error: AppColors.destructiveColor,
+          onError: AppColors.whiteColor,
         );
     return ThemeData(
       brightness: brightness,
       colorScheme: scheme,
       primaryColor: AppColors.primaryColor,
-      scaffoldBackgroundColor: surface,
-      fontFamily: 'SulphurPoint',
+      scaffoldBackgroundColor: canvas,
+      fontFamily: AppTypography.fontFamily,
+      textTheme: AppTypography.textTheme(foreground),
       extensions: [dark ? AppPalette.dark : AppPalette.light],
       appBarTheme: AppBarTheme(
         backgroundColor: surface,
@@ -45,6 +50,8 @@ class AppThemes {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          backgroundColor: AppColors.primaryColor,
+          foregroundColor: AppColors.whiteColor,
           minimumSize: appButtonMinimumSize,
           textStyle: appButtonTextStyle,
           shape: appButtonShape(),
@@ -92,20 +99,17 @@ class AppThemes {
       timePickerTheme: dark
           ? appTimePickerTheme.copyWith(
               backgroundColor: surface,
-              dialBackgroundColor: const Color(0xFF243F38),
+              dialBackgroundColor: AppColors.darkField,
               dialHandColor: accent,
               dialTextColor: WidgetStateColor.resolveWith(
                 (states) => states.contains(WidgetState.selected)
-                    ? const Color(0xFF112521)
+                    ? AppColors.darkCanvas
                     : foreground,
               ),
-              helpTextStyle: TextStyle(
-                color: foreground,
-                fontFamily: 'SulphurPoint',
-              ),
+              helpTextStyle: TextStyle(color: foreground),
               hourMinuteTextColor: foreground,
-              hourMinuteColor: const Color(0xFF243F38),
-              dayPeriodColor: const Color(0xFF243F38),
+              hourMinuteColor: AppColors.darkField,
+              dayPeriodColor: AppColors.darkField,
               dayPeriodTextColor: foreground,
               dayPeriodBorderSide: BorderSide(color: accent),
               entryModeIconColor: accent,

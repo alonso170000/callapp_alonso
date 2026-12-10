@@ -113,12 +113,12 @@ void main() {
       );
       await tester.pumpAndSettle();
       final header = tester.widget<Text>(find.text('BIENVENIDO'));
-      expect(header.style!.color, const Color(0xFF91E5D6));
+      expect(header.style!.color, const Color(0xFF7FD1C7));
       await tester.tap(find.bySemanticsLabel('Perfil').last);
       await tester.pumpAndSettle();
       expect(
         tester.widget<Text>(find.text('MI PERFIL')).style!.color,
-        const Color(0xFF91E5D6),
+        const Color(0xFF7FD1C7),
       );
       expect(tester.takeException(), isNull);
     });
@@ -174,7 +174,7 @@ void main() {
         );
         expect(
           Theme.of(tester.element(find.text('Cambiar'))).colorScheme.surface,
-          const Color(0xFF112521),
+          const Color(0xFF1A1A1A),
         );
         await tester.tap(find.text('Cambiar'));
         await tester.pumpAndSettle();

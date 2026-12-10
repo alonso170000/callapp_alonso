@@ -236,7 +236,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           children: [
             Expanded(
               child: Text(
-                'MI PERFIL',
+                'Mi perfil',
                 style: profileHeading.copyWith(
                   fontSize: 30,
                   color: Theme.of(context).colorScheme.primary,
