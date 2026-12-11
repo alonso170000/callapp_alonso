@@ -52,14 +52,15 @@ class ProspectCommentsPanelState extends State<ProspectCommentsPanel> {
   @override
   Widget build(BuildContext context) => ProspectDetailPanel(
     title: 'Historial de contactos previos',
-    color: const Color(0xFF713080),
+    headerColor: const Color(0xFF713080),
+    bodyColor: const Color(0xFF713080),
     nested: true,
     initiallyExpanded: true,
     child: Container(
       width: double.infinity,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppPalette.of(context).historySurfaceFill,
+        color: AppPalette.of(context).nestedSurfaceFill,
         borderRadius: BorderRadius.circular(10),
       ),
       child: FutureBuilder<List<ProspectHistoryComment>>(
@@ -67,7 +68,7 @@ class ProspectCommentsPanelState extends State<ProspectCommentsPanel> {
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Center(
-              child: CircularProgressIndicator(color: AppColors.authPanelTop),
+              child: CircularProgressIndicator(color: AppColors.primaryColor),
             );
           }
           if (snapshot.hasError) {
@@ -94,7 +95,7 @@ class ProspectCommentsPanelState extends State<ProspectCommentsPanel> {
             return Text(
               'Sin comentarios registrados.',
               style: TextStyle(
-                color: AppPalette.of(context).historySurfaceInk,
+                color: AppPalette.of(context).nestedSurfaceInk,
                 fontFamily: 'SulphurPoint',
               ),
             );

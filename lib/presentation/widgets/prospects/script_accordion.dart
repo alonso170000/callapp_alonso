@@ -69,7 +69,8 @@ class _ScriptAccordionState extends State<ScriptAccordion> {
         : widget.guion.pasoPorId(_currentId!);
     return ProspectDetailPanel(
       title: widget.guion.titulo,
-      color: AppColors.scriptPanel,
+      headerColor: AppColors.scriptPanel,
+      bodyColor: AppColors.scriptPanel,
       nested: true,
       initiallyExpanded: widget.index == 0,
       child: Container(

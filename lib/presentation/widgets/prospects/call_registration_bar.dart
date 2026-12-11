@@ -38,7 +38,7 @@ class CallRegistrationBar extends StatelessWidget {
     final palette = AppPalette.of(context);
     const gap = AppSpacing.x2;
     return Material(
-      color: palette.callbar,
+      color: palette.dangerFill,
       child: SafeArea(
         bottom: false,
         child: Padding(
@@ -54,7 +54,7 @@ class CallRegistrationBar extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'LLAMADA CON ${name.toUpperCase()}',
+                      'Llamada con $name',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.bodySmall.copyWith(
@@ -92,7 +92,7 @@ class CallRegistrationBar extends StatelessWidget {
                   label: const Text('REGISTRAR'),
                   style: FilledButton.styleFrom(
                     backgroundColor: palette.onBrand,
-                    foregroundColor: palette.callbar,
+                    foregroundColor: palette.dangerFill,
                     visualDensity: VisualDensity.compact,
                   ),
                 ),

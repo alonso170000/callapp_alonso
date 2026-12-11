@@ -17,7 +17,7 @@ class ProspectSummarySheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              prospect.name.toUpperCase(),
+              prospect.name,
               style: TextStyle(
                 fontFamily: 'BebasNeue',
                 fontSize: 28,

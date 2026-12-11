@@ -1,4 +1,7 @@
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/resources/colors/prospect_tag_colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
 
 class ProspectTag extends StatelessWidget {
@@ -15,17 +18,12 @@ class ProspectTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-    color: background,
-    child: Text(
-      label,
-      style: TextStyle(
-        fontFamily: 'BebasNeue',
-        fontSize: 16,
-        height: 1.1,
-        color: foreground,
-      ),
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.x2,
+      vertical: AppSpacing.x1,
     ),
+    color: background,
+    child: Text(label, style: AppTypography.tag.copyWith(color: foreground)),
   );
 }
 
@@ -35,7 +33,7 @@ class ProspectStatusTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ProspectTag(
-    label: status == 'Atrasados' ? 'ATRASADO' : status.toUpperCase(),
+    label: labelCase(status),
     background: ProspectTagColors.status(status),
     foreground: ProspectTagColors.foreground(status),
   );

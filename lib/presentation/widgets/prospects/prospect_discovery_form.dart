@@ -223,7 +223,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
       borderSide: changed
-          ? BorderSide(color: AppPalette.of(context).contrasteCampos, width: 2)
+          ? BorderSide(color: AppPalette.of(context).fieldForeground, width: 2)
           : BorderSide.none,
     ),
   );
@@ -237,7 +237,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
           text,
           style: TextStyle(
             fontSize: 14,
-            color: AppPalette.of(context).textColor,
+            color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
         const SizedBox(height: 3),
@@ -316,7 +316,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                 backgroundColor: AppColors.discoveryField,
                 side: _dirtyControls.contains(label)
                     ? BorderSide(
-                        color: AppPalette.of(context).contrasteCampos,
+                        color: AppPalette.of(context).fieldForeground,
                         width: 2,
                       )
                     : BorderSide.none,
@@ -392,7 +392,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                 label,
                 style: TextStyle(
                   fontSize: 14,
-                  color: AppPalette.of(context).textColor,
+                  color: AppPalette.of(context).nestedSurfaceInk,
                 ),
               ),
             ),
@@ -421,7 +421,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                     borderRadius: BorderRadius.circular(7),
                     border: _dirtyControls.contains(label)
                         ? Border.all(
-                            color: AppPalette.of(context).contrasteCampos,
+                            color: AppPalette.of(context).fieldForeground,
                             width: 2,
                           )
                         : null,
@@ -970,13 +970,14 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
           ),
         ProspectDetailPanel(
           title: 'Necesidad y objetivo',
-          color: AppColors.discoveryHeader,
+          headerColor: AppColors.discoveryHeader,
+          bodyColor: AppColors.discoveryHeader,
           nested: true,
           initiallyExpanded: true,
           child: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppPalette.of(context).discoverySurfaceFill,
+              color: AppPalette.of(context).nestedSurfaceFill,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Column(
@@ -1028,13 +1029,14 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
           const SizedBox(height: 14),
           ProspectDetailPanel(
             title: 'Capacidad y forma de pago',
-            color: AppColors.discoveryHeader,
+            headerColor: AppColors.discoveryHeader,
+            bodyColor: AppColors.discoveryHeader,
             nested: true,
             initiallyExpanded: true,
             child: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: AppPalette.of(context).discoverySurfaceFill,
+                color: AppPalette.of(context).nestedSurfaceFill,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Column(
@@ -1090,13 +1092,14 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
         const SizedBox(height: 14),
         ProspectDetailPanel(
           title: 'Motivadores de compra',
-          color: AppColors.discoveryHeader,
+          headerColor: AppColors.discoveryHeader,
+          bodyColor: AppColors.discoveryHeader,
           nested: true,
           initiallyExpanded: true,
           child: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppPalette.of(context).discoverySurfaceFill,
+              color: AppPalette.of(context).nestedSurfaceFill,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Column(
@@ -1139,13 +1142,14 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
         const SizedBox(height: 14),
         ProspectDetailPanel(
           title: 'Experiencia previa',
-          color: AppColors.discoveryHeader,
+          headerColor: AppColors.discoveryHeader,
+          bodyColor: AppColors.discoveryHeader,
           nested: true,
           initiallyExpanded: true,
           child: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppPalette.of(context).discoverySurfaceFill,
+              color: AppPalette.of(context).nestedSurfaceFill,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Column(
@@ -1182,13 +1186,14 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
         const SizedBox(height: 14),
         ProspectDetailPanel(
           title: 'Proceso y seguimiento',
-          color: AppColors.discoveryHeader,
+          headerColor: AppColors.discoveryHeader,
+          bodyColor: AppColors.discoveryHeader,
           nested: true,
           initiallyExpanded: true,
           child: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppPalette.of(context).discoverySurfaceFill,
+              color: AppPalette.of(context).nestedSurfaceFill,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Column(
@@ -1453,13 +1458,14 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
         const SizedBox(height: 14),
         ProspectDetailPanel(
           title: 'Asignación a cerrador',
-          color: AppColors.discoveryHeader,
+          headerColor: AppColors.discoveryHeader,
+          bodyColor: AppColors.discoveryHeader,
           nested: true,
           initiallyExpanded: true,
           child: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppPalette.of(context).discoverySurfaceFill,
+              color: AppPalette.of(context).nestedSurfaceFill,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Column(

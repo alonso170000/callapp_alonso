@@ -75,7 +75,7 @@ class _ProspectContactOptionsSheetState
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              widget.prospect.name.toUpperCase(),
+              widget.prospect.name,
               style: TextStyle(
                 fontFamily: 'BebasNeue',
                 fontSize: 28,

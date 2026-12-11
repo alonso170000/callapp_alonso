@@ -7,7 +7,9 @@ class AppSpacing {
   static const double x6 = 24;
   static const double x7 = 28;
   static const double x8 = 32;
+  static const double x9 = 36;
   static const double x10 = 40;
+  static const double x11 = 44;
   static const double x12 = 48;
 
   static const double radius4 = 4;

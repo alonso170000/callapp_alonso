@@ -107,7 +107,7 @@ class _AddProspectTile extends StatelessWidget {
       child: Column(
         children: [
           Material(
-            color: AppColors.whiteColor,
+            color: palette.cardAddFill,
             borderRadius: BorderRadius.circular(AppSpacing.radius12),
             child: InkWell(
               onTap: onTap,
@@ -117,7 +117,7 @@ class _AddProspectTile extends StatelessWidget {
                 height: 64,
                 child: Icon(
                   Icons.add_rounded,
-                  color: palette.cardArrowForeground,
+                  color: palette.cardAddForeground,
                   size: AppSpacing.icon40,
                 ),
               ),
@@ -128,7 +128,10 @@ class _AddProspectTile extends StatelessWidget {
             'Agregar',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.label.copyWith(color: AppColors.whiteColor),
+            style: AppTypography.label.copyWith(
+              color: AppColors.whiteColor,
+              height: 10 / 12,
+            ),
           ),
         ],
       ),

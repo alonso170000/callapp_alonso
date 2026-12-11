@@ -16,7 +16,7 @@ class ProfileIdentity extends StatelessWidget {
           borderRadius: BorderRadius.circular(4),
         ),
         child: Text(
-          text.toUpperCase(),
+          text,
           textAlign: TextAlign.center,
           style: profileHeading.copyWith(fontSize: size, color: color),
         ),

@@ -33,7 +33,7 @@ class ProfileSettingRow extends StatelessWidget {
               style: profileHeading.copyWith(color: titleColor, fontSize: 18),
             ),
             Text(
-              value.toUpperCase(),
+              value,
               style: const TextStyle(
                 fontFamily: 'BebasNeue',
                 color: Colors.white,
@@ -52,14 +52,13 @@ class ProfileSettingRow extends StatelessWidget {
             icon: Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: AppPalette.of(context).actionProfileBackground
-                    .withValues(alpha: 0.2),
+                color: AppPalette.of(context).accentFill.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
                 icon,
                 size: 34,
-                color: AppPalette.of(context).actionProfileForeground,
+                color: AppPalette.of(context).accentInk,
               ),
             ),
           ),

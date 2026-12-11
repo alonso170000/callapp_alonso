@@ -369,14 +369,14 @@ class _HomeDashboardState extends State<HomeDashboard> {
                   userName: AuthService.instance.userName,
                   onNotificationActivity: widget.onActivity,
                 ),
-                const SizedBox(height: AppSpacing.x4),
+                const SizedBox(height: AppSpacing.x2),
                 if (widget.syncStatus != null) widget.syncStatus!,
                 if (_loading)
                   LinearProgressIndicator(
                     color: Theme.of(context).colorScheme.primary,
                     backgroundColor: Theme.of(context).colorScheme.surface,
                   ),
-                const SizedBox(height: AppSpacing.x4),
+                const SizedBox(height: AppSpacing.x2),
                 if (_error != null) ...[
                   Text(_error!),
                   AppPressBounce(
@@ -392,8 +392,8 @@ class _HomeDashboardState extends State<HomeDashboard> {
                       AppPressBounce(
                         child: IconButton.filled(
                           style: IconButton.styleFrom(
-                            backgroundColor: palette.navSelectedFill,
-                            foregroundColor: palette.navSelectedForeground,
+                            backgroundColor: AppColors.primaryColor,
+                            foregroundColor: AppColors.whiteColor,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -414,15 +414,16 @@ class _HomeDashboardState extends State<HomeDashboard> {
                           _weekLabel,
                           textAlign: TextAlign.center,
                           style: agendaHeadingStyle.copyWith(
-                            color: Theme.of(context).colorScheme.primary,
+                            color: palette.todayForeground,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
                       AppPressBounce(
                         child: IconButton.filled(
                           style: IconButton.styleFrom(
-                            backgroundColor: palette.navSelectedFill,
-                            foregroundColor: palette.navSelectedForeground,
+                            backgroundColor: AppColors.primaryColor,
+                            foregroundColor: AppColors.whiteColor,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),

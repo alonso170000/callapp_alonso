@@ -250,7 +250,7 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
           label,
           style: TextStyle(
             fontSize: 15,
-            color: AppPalette.of(context).textColor,
+            color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
         const SizedBox(height: 3),
@@ -287,7 +287,7 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
           label,
           style: TextStyle(
             fontSize: 15,
-            color: AppPalette.of(context).textColor,
+            color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
         const SizedBox(height: 3),
@@ -476,7 +476,7 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(9),
     decoration: BoxDecoration(
-      color: AppPalette.of(context).dataSurfaceFill,
+      color: AppPalette.of(context).nestedSurfaceFill,
       borderRadius: BorderRadius.circular(11),
     ),
     child: Form(

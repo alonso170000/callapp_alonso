@@ -1,3 +1,4 @@
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/resources/colors/prospect_tag_colors.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +45,7 @@ class ProspectCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                prospect.name.toUpperCase(),
+                prospect.name,
                 style: TextStyle(
                   fontFamily: 'BebasNeue',
                   fontSize: 28,
@@ -137,7 +138,7 @@ class ProspectCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        prospect.name.toUpperCase(),
+                        prospect.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -189,7 +190,7 @@ class ProspectCard extends StatelessWidget {
               children: [
                 ProspectStatusTag(status: prospect.status),
                 _tag(
-                  prospect.temperature.toUpperCase(),
+                  labelCase(prospect.temperature),
                   temperatureColor,
                   foreground: Colors.white,
                 ),

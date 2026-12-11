@@ -985,8 +985,8 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
         child: ProspectDetailPanel(
           key: ValueKey(section.label),
           title: title ?? section.title,
-          color: section.fill(palette),
-          foreground: palette.headerForeground,
+          headerColor: palette.panelHeaderFill,
+          bodyColor: palette.panelBodyFill,
           initiallyExpanded:
               section == ProspectSection.followUp || revision > 0,
           expansionRevision: revision,

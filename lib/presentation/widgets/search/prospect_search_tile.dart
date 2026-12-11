@@ -56,7 +56,7 @@ class ProspectSearchTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        prospect.name.toUpperCase(),
+                        prospect.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

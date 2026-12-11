@@ -1,3 +1,4 @@
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:flutter/material.dart';
 
@@ -23,7 +24,7 @@ class SearchSectionHeader extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            title.toUpperCase(),
+            labelCase(title),
             style: TextStyle(
               fontFamily: 'BebasNeue',
               fontSize: 22,

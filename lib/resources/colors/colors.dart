@@ -1,6 +1,35 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
+  // --- Paleta de marca HADA (docs/ColoresCallApp.txt) ---
+  static const Color primaryColor = Color(0xFF05645F);
+  static const Color secondaryColor = Color(0xFF033F3F);
+  static const Color accentColor = Color(0xFFD98121);
+  static const Color verdePastelColor = Color(0xFFD4F5EA);
+  static const Color lightCanvas = Color(0xFFFFFFFF);
+  static const Color lightField = Color(0xFFE4E4E4);
+  static const Color darkCanvas = Color(0xFF000000);
+  static const Color darkSurface = Color(0xFF111111);
+  static const Color darkField = Color(0xFF282828);
+  static const Color destructiveColor = Color(0xFF9F4C4C);
+  static const Color whiteColor = Color(0xFFFFFFFF);
+  static const Color textDarkColor = Color(0xFF000000);
+
+  // Tonos auxiliares verificados de la capa semántica HADA.
+  static const Color mutedLightColor = Color(0xB305645F);
+  static const Color mutedDarkColor = Color(0xFFB8C7C4);
+  static const Color fieldHintLight = Color(0xFF6F6F6F);
+  static const Color fieldHintDark = Color(0xFFA3A3A3);
+  static const Color chipBorderDark = Color(0xFF04403C);
+  static const Color sectionFollowUp = Color(0xFF96E3F4);
+  static const Color sectionDiscovery = Color(0xFFF7A8C4);
+  static const Color sectionScripts = Color(0xFFFFF18A);
+  static const Color sectionData = Color(0xFF8DE58A);
+  static const Color sectionHistory = Color(0xFF96C9F4);
+  static const Color activityDot = Color(0xFF368774);
+  static const Color fieldErrorDark = Color(0xFFF3C9C9);
+  static const Color panelSyncAlertDark = Color(0xFFFFD1D1);
+
   // Paleta compartida de los guiones de llamada.
   static const Color scriptPanel = Color(0xFF786B20);
   static const Color scriptBackground = Color(0xFFFFFBC6);
@@ -19,30 +48,17 @@ class AppColors {
   static const Color scriptBenefitText = Color(0xFF243C32);
   static const Color scriptNoteText = Color(0xFFFFFBC6);
 
-  static const Color lightCanvas = Color(0xFFFFFFFF);
   static const Color lightAlternateSurface = Color(0xFFD4F5EA);
-  static const Color lightField = Color(0xFFE4E4E4);
-  static const Color darkCanvas = Color(0xFF111111);
-  static const Color darkSurface = Color(0xFF1A1A1A);
-  static const Color darkField = Color(0xFF282828);
   static const Color darkPrimaryInk = Color(0xFF7FD1C7);
-  static const Color secondaryColor = Color(0xFF033F3F);
-  static const Color destructiveColor = Color(0xFF9F4C4C);
   static const Color loginBackground = Color(0xFFB0EADF);
   static const Color loginField = lightField;
-  static const Color primaryColor = Color(0xFF05645F);
-  static const Color verdePastelColor = lightAlternateSurface;
-  static const Color accentColor = Color(0xFFD98121);
   static const Color transparentColor = Color(0x00000000);
-  static const Color brandColor = Color.fromARGB(255, 103, 204, 255);
 
   static const Color backgroundColor = darkCanvas;
   static const Color textPrimaryColor = Color(0xFFFFFFFF);
   static const Color textSecondaryColor = Color.fromRGBO(229, 229, 229, 1);
 
   static const Color googleRed = Color(0xFFDB4437);
-  static const Color whiteColor = Color(0xFFFFFFFF);
-  static const Color textDarkColor = Color(0xDD000000);
   static const Color textMutedColor = Color(0x73000000);
 
   // Paleta principal para la pantalla Home.
@@ -152,106 +168,7 @@ class AppColors {
   static const Color profileNotificaciones = Color.fromRGBO(248, 236, 157, 1);
   static const Color profileConfiguracion = Color.fromRGBO(242, 176, 255, 1);
 
-  // Colores compartidos por las pantallas de autenticación.
-  static const Color authCyan = Color(0xFF1DEBFF);
-  static const Color authPurple = Color(0xFF8D1CFF);
-  static const Color authPanelTop = Color(0xFF4B006D);
-  static const Color authPanelBottom = Color(0xFF030916);
-  static const Color authFieldLabel = Color(0xFFBD8DDA);
-  static const Color authButtonShadow = Color(0xFF6BB2F6);
-  static const Color authTitleShadow = Color(0xAA8D1CFF);
-  static const Color authGlowCyan = Color(0xFF00D9FF);
-  static const Color authGlowPurple = Color(0xFF9B20FF);
-  static const Color authGlowBlue = Color(0xFF2858FF);
   static const Color fieldError = Color(0xFFFF8A9B);
   static const Color fieldErrorStrong = Color(0xFFFF5F78);
   static const Color fieldErrorSoft = Color(0xFFFFA0AE);
-
-  static const LinearGradient authBackgroundGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color(0xFF02050A), Color(0xFF10001F), Color(0xFF020916)],
-  );
-
-  static const LinearGradient authPanelGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [authPanelTop, authPanelBottom],
-  );
-
-  static const LinearGradient authPanelBorderGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [authPurple, authCyan, Color(0xFF000000)],
-  );
-
-  static const LinearGradient authFieldFocusedGradient = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [authCyan, authPurple],
-  );
-
-  static const LinearGradient mainGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color(0xFF8400B4), Color(0xFF6BB2F6)],
-  );
-
-  static const LinearGradient verticalGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFF6BB2F6), Color(0xFF8400B4)],
-  );
-
-  static const LinearGradient cardGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color(0xFF6BB2F6), Color(0xFF8400B4)],
-  );
-
-  static const LinearGradient genreGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color.fromARGB(0, 0, 0, 0), Color(0xFF6BB2F6)],
-  );
-
-  static const LinearGradient verTrailer = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color.fromARGB(255, 255, 255, 255), Color(0xFF6BB2F6)],
-  );
-
-  static const RadialGradient buttomGradient = RadialGradient(
-    center: Alignment(0.3, 0.2),
-    radius: 0.8,
-    colors: [
-      Color.fromARGB(255, 255, 242, 196),
-      Color.fromARGB(255, 255, 247, 25),
-    ],
-  );
-
-  static const LinearGradient homeScreenGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [
-      Color.fromARGB(255, 0, 0, 0),
-      Color.fromARGB(255, 18, 6, 49),
-      Color.fromARGB(255, 0, 36, 47),
-    ],
-  );
-
-  static const LinearGradient cardOpinionGradient = LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [Color.fromARGB(79, 0, 0, 0), Color.fromARGB(55, 80, 0, 107)],
-  );
-
-  static const LinearGradient navigationGradient = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [
-      Color.fromRGBO(172, 239, 226, 1),
-      Color.fromRGBO(172, 239, 226, 1),
-    ],
-  );
 }

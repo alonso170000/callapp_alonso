@@ -517,14 +517,14 @@ class _SearchNotice extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
         decoration: BoxDecoration(
-          color: palette.noticeSurfaceFill,
+          color: palette.noticeFill,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
             Icon(
               Icons.info_outline_rounded,
-              color: palette.noticeSurfaceInk,
+              color: palette.noticeInk,
               size: 20,
             ),
             const SizedBox(width: 8),
@@ -534,7 +534,7 @@ class _SearchNotice extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: 'SulphurPoint',
                   fontSize: 13,
-                  color: palette.noticeSurfaceInk,
+                  color: palette.noticeInk,
                 ),
               ),
             ),

@@ -46,7 +46,8 @@ class ProspectFollowUpCallScript extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ProspectDetailPanel(
     title: 'Llamada 2',
-    color: AppColors.scriptPanel,
+    headerColor: AppColors.scriptPanel,
+    bodyColor: AppColors.scriptPanel,
     nested: true,
     initiallyExpanded: true,
     child: Container(

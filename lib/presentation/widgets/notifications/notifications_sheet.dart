@@ -1,3 +1,4 @@
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 
 import 'dart:async';
@@ -206,7 +207,7 @@ class _NotificationsSheetState extends State<_NotificationsSheet> {
                     margin: const EdgeInsets.fromLTRB(12, 8, 12, 12),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: palette.warmBannerFill,
+                      color: palette.noticeFill,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
@@ -217,7 +218,7 @@ class _NotificationsSheetState extends State<_NotificationsSheet> {
                       style: TextStyle(
                         fontFamily: 'SulphurPoint',
                         fontSize: 15,
-                        color: palette.warmBannerForeground,
+                        color: palette.noticeInk,
                       ),
                     ),
                   ),
@@ -386,7 +387,7 @@ class _NotificationCard extends StatelessWidget {
                             key: ValueKey(
                               'notification-title-${notification.activityId}',
                             ),
-                            notification.title.toUpperCase(),
+                            labelCase(notification.title),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -435,7 +436,7 @@ class _NotificationCard extends StatelessWidget {
                           border: Border.all(color: Colors.white, width: 1.3),
                         ),
                         child: Text(
-                          activity.prospect.toUpperCase(),
+                          activity.prospect,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(

@@ -1,3 +1,4 @@
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/services/agenda_service.dart';
 import 'package:callerapp_frontend/repositories/agenda_repository.dart';
@@ -213,7 +214,7 @@ class _NewAgendaActivityDialogState extends State<NewAgendaActivityDialog> {
             prospectId: _prospect == 0 ? null : _prospect,
             type: _type,
             medium: _type == 'seguimiento' ? _medium : null,
-            title: _type.replaceAll('_', ' ').toUpperCase(),
+            title: labelCase(_type.replaceAll('_', ' ')),
             prospect: _prospectLabel(_prospect),
             description: _descriptionController.text.trim().isEmpty
                 ? 'Sin descripción'
@@ -254,7 +255,7 @@ class _NewAgendaActivityDialogState extends State<NewAgendaActivityDialog> {
     return current.copyWith(
       type: _type,
       medium: _type == 'seguimiento' ? _medium : null,
-      title: _type.replaceAll('_', ' ').toUpperCase(),
+      title: labelCase(_type.replaceAll('_', ' ')),
       prospect: _prospectLabel(_prospect),
       description: _descriptionController.text.trim().isEmpty
           ? 'Sin descripción'

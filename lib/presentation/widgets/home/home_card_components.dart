@@ -10,24 +10,27 @@ class HomeCardArrow extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
     return SizedBox.square(
-      dimension: 52,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: palette.cardArrowFill,
-              borderRadius: BorderRadius.circular(6),
+      dimension: AppSpacing.x10,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppSpacing.radius12),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              width: AppSpacing.x8,
+              height: AppSpacing.x8,
+              color: palette.accentInk,
             ),
-          ),
-          Icon(
-            FluentIcons.arrow_square_up_right_24_filled,
-            color: palette.cardArrowForeground,
-            size: 52,
-          ),
-        ],
+            Transform.scale(
+              scale: 1.3,
+              child: Icon(
+                FluentIcons.arrow_square_up_right_24_filled,
+                color: palette.accentFill,
+                size: AppSpacing.x10,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -59,14 +59,15 @@ class ProspectHistory extends StatelessWidget {
     final palette = AppPalette.of(context);
     return ProspectDetailPanel(
       title: 'Historial de correos',
-      color: _panelColor,
+      headerColor: _panelColor,
+      bodyColor: _panelColor,
       nested: true,
       initiallyExpanded: true,
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(9),
         decoration: BoxDecoration(
-          color: palette.historySurfaceFill,
+          color: palette.nestedSurfaceFill,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
@@ -78,7 +79,7 @@ class ProspectHistory extends StatelessWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.all(9),
                     decoration: BoxDecoration(
-                      color: palette.historyCardFill,
+                      color: palette.nestedSurfaceFill,
                       borderRadius: BorderRadius.circular(9),
                     ),
                     child: Row(
@@ -86,7 +87,7 @@ class ProspectHistory extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.mail_outline,
-                          color: palette.historyCardInk,
+                          color: palette.nestedSurfaceInk,
                           size: 20,
                         ),
                         const SizedBox(width: 7),
@@ -99,7 +100,7 @@ class ProspectHistory extends StatelessWidget {
                                 style: TextStyle(
                                   fontFamily: 'BebasNeue',
                                   fontSize: 14,
-                                  color: palette.historyCardInk,
+                                  color: palette.nestedSurfaceInk,
                                 ),
                               ),
                               Text(
@@ -151,14 +152,15 @@ class ProspectHistory extends StatelessWidget {
     const days = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa', 'Do'];
     return ProspectDetailPanel(
       title: 'Historial de llamadas por horario',
-      color: _panelColor,
+      headerColor: _panelColor,
+      bodyColor: _panelColor,
       nested: true,
       initiallyExpanded: true,
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(8, 9, 8, 10),
         decoration: BoxDecoration(
-          color: AppPalette.of(context).historySurfaceFill,
+          color: AppPalette.of(context).nestedSurfaceFill,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
@@ -281,13 +283,14 @@ class ProspectHistory extends StatelessWidget {
     children: [
       ProspectDetailPanel(
         title: 'Historial de comentarios',
-        color: _panelColor,
+        headerColor: _panelColor,
+        bodyColor: _panelColor,
         nested: true,
         initiallyExpanded: true,
         child: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: AppPalette.of(context).historySurfaceFill,
+            color: AppPalette.of(context).nestedSurfaceFill,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
@@ -303,14 +306,15 @@ class ProspectHistory extends StatelessWidget {
       const SizedBox(height: 10),
       ProspectDetailPanel(
         title: 'Resumen de discovery',
-        color: _panelColor,
+        headerColor: _panelColor,
+        bodyColor: _panelColor,
         nested: true,
         initiallyExpanded: true,
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.fromLTRB(8, 8, 8, 2),
           decoration: BoxDecoration(
-            color: AppPalette.of(context).historySurfaceFill,
+            color: AppPalette.of(context).nestedSurfaceFill,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
@@ -336,13 +340,14 @@ class ProspectHistory extends StatelessWidget {
         const SizedBox(height: 10),
         ProspectDetailPanel(
           title: 'Registros de esta sesión',
-          color: _panelColor,
+          headerColor: _panelColor,
+          bodyColor: _panelColor,
           nested: true,
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: AppPalette.of(context).historySurfaceFill,
+              color: AppPalette.of(context).nestedSurfaceFill,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Column(
@@ -404,7 +409,7 @@ class ProspectHistoryCommentCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(8, 10, 8, 7),
         decoration: BoxDecoration(
-          color: AppPalette.of(context).historyCardFill,
+          color: AppPalette.of(context).nestedSurfaceFill,
           borderRadius: BorderRadius.circular(11),
         ),
         child: Column(
@@ -457,7 +462,7 @@ class ProspectHistoryCommentCard extends StatelessWidget {
               '${_date(comment.createdAt)}   ${_time(comment.createdAt)}',
               style: TextStyle(
                 fontSize: 13,
-                color: AppPalette.of(context).historyCardInk,
+                color: AppPalette.of(context).nestedSurfaceInk,
                 fontWeight: FontWeight.w600,
               ),
             ),

@@ -2,6 +2,7 @@ import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/widgets/notifications/notifications_sheet.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
 import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
 import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
@@ -22,6 +23,7 @@ class HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -32,9 +34,7 @@ class HomeHeader extends StatelessWidget {
               Text(
                 title,
                 style: AppTypography.headline.copyWith(
-                  color: AppColors.accentColor,
-                  height: 31 / 24,
-                  fontSize: 24,
+                  color: palette.pageTitle,
                 ),
               ),
               const SizedBox(height: AppSpacing.x1),
@@ -44,18 +44,14 @@ class HomeHeader extends StatelessWidget {
                   vertical: AppSpacing.x1,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryColor,
+                  color: palette.greetingPillFill,
                   borderRadius: BorderRadius.circular(AppSpacing.radius8),
                 ),
                 child: Text(
                   userName.split(' ').take(2).join(' '),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTypography.headline.copyWith(
-                    color: AppColors.whiteColor,
-                    height: 31 / 24,
-                    fontSize: 20,
-                  ),
+                  style: AppTypography.title.copyWith(color: palette.onBrand),
                 ),
               ),
             ],

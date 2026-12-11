@@ -430,7 +430,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    prospect.name.toUpperCase(),
+                    prospect.name,
                     style: TextStyle(
                       fontFamily: 'BebasNeue',
                       fontSize: 28,
@@ -773,10 +773,10 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                             style: TextStyle(
                               fontFamily: 'SulphurPoint',
                               fontSize: 10,
-                              color: palette.textColor,
+                              color: palette.nestedSurfaceInk,
                             ),
                           ),
-                          backgroundColor: AppColors.brandColor,
+                          backgroundColor: AppColors.primaryColor,
                           child: Semantics(
                             container: true,
                             value: '${activeFilters.length} filtros activos',
@@ -819,7 +819,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                             : ProspectTagColors.status(filter);
                         final selectedInk = isAll
                             ? palette.chipSelectedForeground
-                            : palette.cardInk;
+                            : palette.nestedSurfaceInk;
                         return ChoiceChip(
                           label: Text(filter),
                           selected: selected,

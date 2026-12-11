@@ -1,3 +1,4 @@
+import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
 import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
@@ -57,10 +58,10 @@ class AgendaWeekSelector extends StatelessWidget {
             daily.isNotEmpty &&
             daily.every((item) => item.status == AgendaStatus.completed);
         final foreground = selected
-            ? palette.selectedForeground
+            ? AppColors.whiteColor
             : isToday
             ? palette.todayForeground
-            : Theme.of(context).colorScheme.primary;
+            : palette.todayForeground;
         return Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -73,7 +74,7 @@ class AgendaWeekSelector extends StatelessWidget {
               child: Material(
                 key: isToday ? const ValueKey('agenda-week-today') : null,
                 color: selected
-                    ? palette.selectedFill
+                    ? AppColors.primaryColor
                     : isToday
                     ? palette.todayFill
                     : Colors.transparent,
@@ -100,6 +101,9 @@ class AgendaWeekSelector extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12,
                               color: foreground,
+                              fontWeight: selected
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
                             ),
                           ),
                           const SizedBox(height: 3),
@@ -109,6 +113,9 @@ class AgendaWeekSelector extends StatelessWidget {
                               fontSize: 16,
                               height: 1.1,
                               color: foreground,
+                              fontWeight: selected
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
                             ),
                           ),
                           const SizedBox(height: 5),
@@ -122,7 +129,7 @@ class AgendaWeekSelector extends StatelessWidget {
                                   : Icons.update_rounded,
                               size: 17,
                               color: selected
-                                  ? palette.activityDotSelected
+                                  ? AppColors.whiteColor
                                   : completed
                                   ? palette.completedIcon
                                   : palette.pendingIcon,

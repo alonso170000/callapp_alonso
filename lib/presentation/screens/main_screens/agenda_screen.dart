@@ -1,6 +1,7 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/repositories/agenda_repository.dart';
 import 'package:callerapp_frontend/repositories/prospects_repository.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
 import 'package:callerapp_frontend/services/auth_service.dart';
 import 'package:callerapp_frontend/services/agenda_service.dart';
 import 'package:callerapp_frontend/services/business_clock.dart';
@@ -1027,6 +1028,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
                         textAlign: TextAlign.center,
                         style: agendaHeadingStyle.copyWith(
                           color: Theme.of(context).colorScheme.primary,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
@@ -1056,7 +1058,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
                   const SizedBox(height: 16),
                 ],
                 if (_period == AgendaPeriod.week) ...[
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.x2),
                   AgendaWeekSelector(
                     selectedDate: _date,
                     activities: filteredActivities,

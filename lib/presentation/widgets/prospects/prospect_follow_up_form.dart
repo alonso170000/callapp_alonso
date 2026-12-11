@@ -441,7 +441,7 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
       borderSide: changed
-          ? BorderSide(color: AppPalette.of(context).contrasteCampos, width: 2)
+          ? BorderSide(color: AppPalette.of(context).fieldForeground, width: 2)
           : BorderSide.none,
     ),
   );
@@ -454,7 +454,7 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
           label,
           style: TextStyle(
             fontSize: 14,
-            color: AppPalette.of(context).textColor,
+            color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
         const SizedBox(height: 3),
@@ -523,7 +523,7 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
             label,
             style: TextStyle(
               fontSize: 14,
-              color: AppPalette.of(context).textColor,
+              color: AppPalette.of(context).nestedSurfaceInk,
             ),
           ),
         ),
@@ -550,7 +550,7 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                 borderRadius: BorderRadius.circular(6),
                 border: _dirtyControls.contains(label)
                     ? Border.all(
-                        color: AppPalette.of(context).contrasteCampos,
+                        color: AppPalette.of(context).fieldForeground,
                         width: 2,
                       )
                     : null,
@@ -592,7 +592,10 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
             textStyle: const TextStyle(fontFamily: 'BebasNeue', fontSize: 18),
           ),
           onPressed: widget.readOnly ? null : onPressed,
-          child: Text(label, style: const TextStyle(fontFamily: 'SulphurPoint', fontSize: 16)),
+          child: Text(
+            label,
+            style: const TextStyle(fontFamily: 'SulphurPoint', fontSize: 16),
+          ),
         ),
       );
 
@@ -1038,16 +1041,13 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: AppPalette.of(context).noticeSurfaceFill,
+        color: AppPalette.of(context).noticeFill,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          Icon(
-            Icons.info_outline,
-            color: AppPalette.of(context).noticeSurfaceInk,
-          ),
+          Icon(Icons.info_outline, color: AppPalette.of(context).noticeInk),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -1055,10 +1055,7 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
             ),
           ),
           if (widget.onOpenActivity != null)
-            Icon(
-              Icons.chevron_right,
-              color: AppPalette.of(context).noticeSurfaceInk,
-            ),
+            Icon(Icons.chevron_right, color: AppPalette.of(context).noticeInk),
         ],
       ),
     ),
@@ -1070,7 +1067,8 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
       ProspectDetailPanel(
         initiallyExpanded: true,
         nested: true,
-        color: const Color.fromARGB(255, 33, 117, 140),
+        headerColor: const Color.fromARGB(255, 33, 117, 140),
+        bodyColor: const Color.fromARGB(255, 33, 117, 140),
         title: 'Acerca del seguimiento',
         child: Container(
           padding: const EdgeInsets.all(8),
@@ -1108,14 +1106,12 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppPalette.of(context).noticeSurfaceFill,
+                    color: AppPalette.of(context).noticeFill,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     'Sin teléfono ni correo registrados',
-                    style: TextStyle(
-                      color: AppPalette.of(context).noticeSurfaceInk,
-                    ),
+                    style: TextStyle(color: AppPalette.of(context).noticeInk),
                   ),
                 ),
               _select('Prioridad del prospecto', _priority, [

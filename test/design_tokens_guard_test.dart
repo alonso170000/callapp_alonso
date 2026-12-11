@@ -8,21 +8,31 @@ void main() {
       'lib/presentation/screens/auth/login_screen.dart',
       'lib/presentation/widgets/auth/login_field.dart',
       'lib/presentation/widgets/auth/login_illustration.dart',
-      'lib/presentation/widgets/button_widget.dart',
-      'lib/presentation/widgets/textfield_widget.dart',
-      'lib/presentation/widgets/card_widget.dart',
       'lib/presentation/widgets/app_bottom_sheet.dart',
+      'lib/resources/styles/app_palette.dart',
+      'lib/resources/styles/app_themes.dart',
+      'lib/resources/styles/app_typography.dart',
+      'lib/presentation/formatters/label_case.dart',
+      'lib/presentation/widgets/home/home_header.dart',
+      'lib/presentation/widgets/prospects/prospect_detail_widgets.dart',
     };
-    final forbidden = RegExp(
-      r'Color\(0x|Color\.fromARGB|Color\.fromRGBO|fontFamily\s*:',
-    );
+    final hardcodedColor = RegExp(r'Color\(0x|Color\.fromARGB|Color\.fromRGBO');
+    final hardcodedFont = RegExp(r'fontFamily\s*:');
     final violations = <String>[];
 
     for (final entity in Directory('lib').listSync(recursive: true)) {
       if (entity is! File || !entity.path.endsWith('.dart')) continue;
       final path = entity.path.replaceAll('\\', '/');
       if (!guarded.contains(path)) continue;
-      if (forbidden.hasMatch(entity.readAsStringSync())) violations.add(path);
+      final source = entity.readAsStringSync();
+      final definesTypography = path.endsWith('/app_typography.dart');
+      final definesTheme = path.endsWith('/app_themes.dart');
+      if (hardcodedColor.hasMatch(source) ||
+          (!definesTypography &&
+              !definesTheme &&
+              hardcodedFont.hasMatch(source))) {
+        violations.add(path);
+      }
     }
 
     expect(

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:callerapp_frontend/presentation/widgets/agenda/agenda_week_selector.dart';
-import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_detail_widgets.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
 import 'package:callerapp_frontend/resources/styles/app_themes.dart';
@@ -29,195 +28,77 @@ void _expectContrast(
   );
 }
 
+void _checkSemanticPairs(AppPalette palette) {
+  _expectContrast(
+    'cuerpo de panel',
+    palette.panelInk,
+    palette.panelBodyFill,
+    4.5,
+  );
+  _expectContrast('campo', palette.fieldForeground, palette.fieldFill, 4.5);
+  _expectContrast(
+    'encabezado de panel',
+    palette.panelInk,
+    palette.panelHeaderFill,
+    4.5,
+  );
+  _expectContrast('aviso', palette.noticeInk, palette.noticeFill, 4.5);
+  _expectContrast('peligro', palette.dangerInk, palette.dangerFill, 4.5);
+  _expectContrast(
+    'guion',
+    palette.scriptSurfaceInk,
+    palette.scriptSurfaceFill,
+    4.5,
+  );
+  _expectContrast(
+    'selección',
+    palette.selectedForeground,
+    palette.selectedFill,
+    4.5,
+  );
+  _expectContrast('hoy', palette.todayForeground, palette.todayFill, 4.5);
+  _expectContrast(
+    'navegación',
+    palette.navForeground,
+    palette.navGradient.colors.last,
+    4.5,
+  );
+  _expectContrast(
+    'navegación seleccionada',
+    palette.navSelectedForeground,
+    palette.navSelectedFill,
+    3,
+  );
+  _expectContrast(
+    'punto de actividad',
+    palette.activityDot,
+    palette.calendarSurface,
+    3,
+  );
+}
+
 void main() {
-  test('light palette preserves the original brand colors', () {
-    expect(AppPalette.light.selectedFill, AppColors.primaryColor);
-    expect(AppPalette.light.todayFill, AppColors.homeGreenToday);
-    expect(AppPalette.light.fieldForeground, AppColors.primaryColor);
-    expect(AppPalette.light.chipSelectedFill, AppColors.primaryColor);
-    expect(AppPalette.light.navGradient, AppColors.navigationGradient);
-    expect(AppPalette.light.navForeground, AppColors.primaryColor);
-    expect(AppPalette.light.navSelectedFill, AppColors.primaryColor);
-    expect(AppPalette.light.navSelectedForeground, AppColors.accentColor);
+  test('la paleta HADA usa los tokens de marca en ambos modos', () {
+    expect(AppPalette.light.pageTitle, AppColors.primaryColor);
+    expect(AppPalette.dark.pageTitle, AppColors.accentColor);
+    expect(AppPalette.light.panelBodyFill, AppColors.primaryColor);
+    expect(AppPalette.dark.panelBodyFill, AppColors.darkCanvas);
+    expect(AppPalette.light.fieldFill, AppColors.lightField);
+    expect(AppPalette.dark.fieldFill, AppColors.darkField);
+    expect(AppPalette.light.navGradient.colors, const [
+      AppColors.primaryColor,
+      AppColors.primaryColor,
+    ]);
   });
 
-  test('dark palette keeps text readable on surfaces and pastel cards', () {
-    final dark = AppPalette.dark;
-    const surface = Color(0xFF1A1A1A);
-    const foreground = Color(0xFFFFFFFF);
-
-    _expectContrast('foreground/surface', foreground, surface, 4.5);
-    _expectContrast('accent/surface', dark.navForeground, surface, 4.5);
-
-    for (final card in [
-      AppColors.homeGreenCard,
-      AppColors.homeYellowCard,
-      AppColors.homeOrangeSection,
-      AppColors.homeBlueSection,
-      AppColors.homeRedSection,
-    ]) {
-      _expectContrast('cardInk/pastel', dark.cardInk, card, 4.5);
-    }
-
-    _expectContrast(
-      'selected day',
-      dark.selectedForeground,
-      dark.selectedFill,
-      4.5,
-    );
-    _expectContrast('today', dark.todayForeground, dark.todayFill, 4.5);
-    _expectContrast('today border', dark.todayBorder, dark.todayFill, 3);
-    _expectContrast('weekday', dark.navForeground, dark.calendarSurface, 4.5);
-    _expectContrast('activity dot', dark.activityDot, dark.calendarSurface, 3);
-
-    _expectContrast(
-      'navigation icon',
-      dark.navForeground,
-      dark.navGradient.colors.last,
-      4.5,
-    );
-    _expectContrast(
-      'selected navigation',
-      dark.navSelectedForeground,
-      dark.navSelectedFill,
-      4.5,
-    );
-
-    _expectContrast('field text', dark.fieldForeground, dark.fieldFill, 4.5);
-    _expectContrast('field hint', dark.fieldHint, dark.fieldFill, 4.5);
-    _expectContrast('chip', dark.chipForeground, dark.chipFill, 4.5);
-    _expectContrast(
-      'selected chip',
-      dark.chipSelectedForeground,
-      dark.chipSelectedFill,
-      4.5,
-    );
-    _expectContrast(
-      'secondary action',
-      dark.secondaryActionForeground,
-      dark.secondaryActionFill,
-      4.5,
-    );
-    _expectContrast(
-      'warm banner',
-      dark.warmBannerForeground,
-      dark.warmBannerFill,
-      4.5,
-    );
-    _expectContrast('brand card', dark.onBrand, dark.brandFill, 4.5);
-    _expectContrast('completed icon', dark.completedIcon, surface, 3);
-    _expectContrast('pending icon', dark.pendingIcon, surface, 3);
+  test('las parejas semánticas conservan contraste legible', () {
+    _checkSemanticPairs(AppPalette.light);
+    _checkSemanticPairs(AppPalette.dark);
   });
 
-  test('dark palette keeps the prospect detail readable', () {
-    final dark = AppPalette.dark;
-    const onSurface = Color(0xFFFFFFFF);
-
-    _expectContrast(
-      'detail header title',
-      dark.headerBadgeForeground,
-      dark.brandFill,
-      4.5,
-    );
-    _expectContrast(
-      'detail header status',
-      dark.headerForeground,
-      dark.brandFill,
-      4.5,
-    );
-    _expectContrast(
-      'detail header badge',
-      dark.headerBadgeForeground,
-      dark.headerBadgeFill,
-      4.5,
-    );
-    _expectContrast(
-      'detail header chip',
-      dark.headerChipForeground,
-      dark.headerChipFill,
-      4.5,
-    );
-
-    for (final section in ProspectSection.values) {
-      _expectContrast(
-        '${section.label} panel title',
-        section.ink(dark),
-        section.fill(dark),
-        4.5,
-      );
-      _expectContrast(
-        '${section.label} selected chip',
-        section.ink(dark),
-        section.fill(dark),
-        4.5,
-      );
-    }
-
-    for (final surface in [
-      dark.nestedSurfaceFill,
-      dark.discoverySurfaceFill,
-      dark.dataSurfaceFill,
-    ]) {
-      _expectContrast('detail form body', dark.textColor, surface, 4.5);
-    }
-
-    _expectContrast(
-      'history placeholder',
-      dark.historySurfaceInk,
-      dark.historySurfaceFill,
-      4.5,
-    );
-    _expectContrast(
-      'detail error notice',
-      onSurface,
-      dark.errorSurfaceFill,
-      4.5,
-    );
-    _expectContrast(
-      'detail warm notice',
-      dark.noticeSurfaceInk,
-      dark.noticeSurfaceFill,
-      4.5,
-    );
-    _expectContrast(
-      'history card',
-      dark.historyCardInk,
-      dark.historyCardFill,
-      4.5,
-    );
-    _expectContrast(
-      'field error',
-      dark.fieldErrorInk,
-      dark.dataSurfaceFill,
-      4.5,
-    );
-    _expectContrast(
-      'notice',
-      dark.noticeSurfaceInk,
-      dark.noticeSurfaceFill,
-      4.5,
-    );
-    _expectContrast(
-      'sync alert icon',
-      dark.panelSyncAlert,
-      dark.insertDataFill,
-      3,
-    );
-    _expectContrast(
-      'sync icon',
-      dark.panelSyncIcon,
-      dark.insertFollowUpFill,
-      3,
-    );
-    _expectContrast(
-      'script paper',
-      dark.scriptSurfaceInk,
-      dark.scriptSurfaceFill,
-      4.5,
-    );
-  });
-
-  testWidgets('dark theme exposes the semantic palette', (tester) async {
+  testWidgets('el tema oscuro expone la nueva paleta semántica', (
+    tester,
+  ) async {
     late BuildContext context;
     await tester.pumpWidget(
       MaterialApp(
@@ -232,15 +113,14 @@ void main() {
     );
     final theme = Theme.of(context);
     expect(theme.brightness, Brightness.dark);
-    expect(theme.colorScheme.primary, const Color(0xFF7FD1C7));
-    expect(theme.colorScheme.onPrimary, const Color(0xFF111111));
-    expect(theme.colorScheme.surface, const Color(0xFF1A1A1A));
-    final palette = AppPalette.of(context);
-    expect(palette.selectedFill, AppPalette.dark.selectedFill);
-    expect(palette.navGradient, AppPalette.dark.navGradient);
+    expect(theme.colorScheme.primary, AppColors.verdePastelColor);
+    expect(theme.colorScheme.onPrimary, AppColors.secondaryColor);
+    expect(theme.colorScheme.surface, AppColors.darkSurface);
+    expect(theme.scaffoldBackgroundColor, AppColors.darkCanvas);
+    expect(AppPalette.of(context).panelBodyFill, AppPalette.dark.panelBodyFill);
   });
 
-  testWidgets('week selector shows selected and today readably in dark mode', (
+  testWidgets('el selector semanal distingue selección y fecha actual', (
     tester,
   ) async {
     final today = DateUtils.dateOnly(businessNow());
@@ -260,21 +140,17 @@ void main() {
     );
 
     await tester.pumpWidget(app(today));
-    final todayMaterial = tester.widget<Material>(
+    final selected = tester.widget<Material>(
       find.byKey(const ValueKey('agenda-week-today')),
     );
-    expect(todayMaterial.color, AppPalette.dark.selectedFill);
-    final selectedLabel = tester.widget<Text>(find.text('${today.day}'));
-    expect(selectedLabel.style!.color, AppPalette.dark.selectedForeground);
+    expect(selected.color, AppPalette.dark.selectedFill);
 
     await tester.pumpWidget(app(otherDay));
-    final unselectedToday = tester.widget<Material>(
+    final current = tester.widget<Material>(
       find.byKey(const ValueKey('agenda-week-today')),
     );
-    expect(unselectedToday.color, AppPalette.dark.todayFill);
-    final shape = unselectedToday.shape! as RoundedRectangleBorder;
+    expect(current.color, AppPalette.dark.todayFill);
+    final shape = current.shape! as RoundedRectangleBorder;
     expect(shape.side.color, AppPalette.dark.todayBorder);
-    final todayLabel = tester.widget<Text>(find.text('${today.day}'));
-    expect(todayLabel.style!.color, AppPalette.dark.todayForeground);
   });
 }

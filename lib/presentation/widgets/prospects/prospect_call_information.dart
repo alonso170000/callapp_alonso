@@ -24,7 +24,7 @@ class ProspectCallInformation extends StatelessWidget {
           label,
           style: TextStyle(
             fontSize: 14,
-            color: AppPalette.of(context).textColor,
+            color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
         const SizedBox(height: 5),
@@ -58,7 +58,8 @@ class ProspectCallInformation extends StatelessWidget {
     final callAt = prospect.lastCallAt;
     return ProspectDetailPanel(
       title: 'Información de la llamada',
-      color: const Color.fromARGB(255, 33, 117, 140),
+      headerColor: const Color.fromARGB(255, 33, 117, 140),
+      bodyColor: const Color.fromARGB(255, 33, 117, 140),
       nested: true,
       initiallyExpanded: true,
       child: Container(
@@ -75,7 +76,7 @@ class ProspectCallInformation extends StatelessWidget {
                   'Sin llamada registrada.',
                   style: TextStyle(
                     fontSize: 17,
-                    color: AppPalette.of(context).textColor,
+                    color: AppPalette.of(context).nestedSurfaceInk,
                   ),
                 ),
               )

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:callerapp_frontend/services/auth_service.dart';
 import 'package:callerapp_frontend/services/business_clock.dart';
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_status.dart';
 import 'package:callerapp_frontend/services/notification_service.dart';
@@ -219,7 +220,7 @@ class AgendaService {
           prospectId: fields['prospecto_id'] as int?,
           type: type,
           medium: fields['medio'] as String?,
-          title: type.toUpperCase(),
+          title: labelCase(type),
           prospect: fields['prospecto_id'] == null
               ? 'Actividad personal'
               : 'Prospecto',

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 
+import 'app_spacing.dart';
 import 'app_typography.dart';
 
 class AppStyles {
@@ -175,40 +176,43 @@ class AppStyles {
   }
 }
 
-const sheetHeadingStyle = TextStyle(fontSize: 22, fontWeight: FontWeight.w700);
-
-const sheetSectionStyle = TextStyle(fontSize: 19, fontWeight: FontWeight.w700);
-
-const sheetActionTextStyle = TextStyle(
-  fontSize: 16,
-  fontWeight: FontWeight.w600,
+final sheetHeadingStyle = AppTypography.title.copyWith(
+  fontWeight: FontWeight.w700,
 );
+
+final sheetSectionStyle = AppTypography.subtitle.copyWith(
+  fontWeight: FontWeight.w700,
+);
+
+const sheetActionTextStyle = AppTypography.bodyStrong;
 
 const appButtonTextStyle = AppTypography.button;
 
-const appButtonMinimumSize = Size(0, 44);
+const appButtonMinimumSize = Size(0, AppSpacing.x11);
 
-RoundedRectangleBorder appButtonShape() =>
-    RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
+RoundedRectangleBorder appButtonShape() => RoundedRectangleBorder(
+  borderRadius: BorderRadius.circular(AppSpacing.radius8),
+);
 
-const agendaHeadingStyle = TextStyle(
-  fontSize: 16,
-  fontWeight: FontWeight.w700,
+final agendaHeadingStyle = AppTypography.bodyStrong.copyWith(
   color: AppColors.primaryColor,
 );
 
-const profileHeading = TextStyle(
-  fontSize: 18,
-  fontWeight: FontWeight.w700,
+final profileHeading = AppTypography.subtitle.copyWith(
   color: AppColors.primaryColor,
 );
 
 ButtonStyle callScriptButtonStyle(Color color) => FilledButton.styleFrom(
   backgroundColor: color,
   foregroundColor: AppColors.whiteColor,
-  minimumSize: const Size(0, 44),
-  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+  minimumSize: const Size(0, AppSpacing.x11),
+  padding: const EdgeInsets.symmetric(
+    horizontal: AppSpacing.x3,
+    vertical: AppSpacing.x2,
+  ),
   textStyle: AppTypography.button,
-  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+  shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(AppSpacing.radius8),
+  ),
   side: BorderSide(color: color),
 );

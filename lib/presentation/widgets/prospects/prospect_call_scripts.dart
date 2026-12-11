@@ -33,7 +33,7 @@ class _ProspectCallScriptsState extends State<ProspectCallScripts> {
   void _advance(CallScriptStep step) => setState(() => _history.add(step));
 
   String _personalize(String text) =>
-      text.replaceAll('{prospectName}', widget.prospectName.toUpperCase());
+      text.replaceAll('{prospectName}', widget.prospectName);
 
   Widget _speech(String text) => CallScriptSpeech(text: _personalize(text));
 
@@ -53,7 +53,8 @@ class _ProspectCallScriptsState extends State<ProspectCallScripts> {
 
     return ProspectDetailPanel(
       title: widget.script.title,
-      color: AppColors.scriptPanel,
+      headerColor: AppColors.scriptPanel,
+      bodyColor: AppColors.scriptPanel,
       nested: true,
       initiallyExpanded: true,
       child: Container(

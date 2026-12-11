@@ -1,3 +1,4 @@
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/resources/colors/prospect_tag_colors.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/reactivation_tag.dart';
@@ -328,7 +329,7 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                 children: [
                   ...activity.tags.map(
                     (tag) => ProspectTag(
-                      label: tag.toUpperCase(),
+                      label: labelCase(tag),
                       background: ProspectTagColors.background(tag),
                       foreground: ProspectTagColors.foreground(tag),
                     ),
@@ -542,7 +543,7 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                           if (_showLocation)
                             Expanded(
                               child: _infoCard(
-                                activity.location.toUpperCase(),
+                                activity.location,
                                 'Ubicación',
                                 'Lugar de la actividad',
                                 AppColors.homeOrangeSection,
@@ -623,13 +624,13 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppPalette.of(context).warmBannerFill,
+                    color: AppPalette.of(context).noticeFill,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
                     'Llamada en curso con ${activity.prospect}. No puedes editar, reprogramar, completar ni cancelar esta actividad hasta registrar o descartar la llamada.',
                     style: TextStyle(
-                      color: AppPalette.of(context).warmBannerForeground,
+                      color: AppPalette.of(context).noticeInk,
                       fontFamily: 'SulphurPoint',
                       fontSize: 14,
                     ),

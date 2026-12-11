@@ -1,3 +1,4 @@
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/resources/colors/prospect_tag_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
@@ -92,7 +93,7 @@ class AgendaActivityTile extends StatelessWidget {
                               fontFamily: 'SulphurPoint',
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color: palette.cardInk,
+                              color: palette.nestedSurfaceInk,
                             ),
                           ),
                         ),
@@ -136,7 +137,7 @@ class AgendaActivityTile extends StatelessWidget {
                         children: [
                           ...activity.tags.map(
                             (tag) => ProspectTag(
-                              label: tag.toUpperCase(),
+                              label: labelCase(tag),
                               background: ProspectTagColors.background(tag),
                               foreground: ProspectTagColors.foreground(tag),
                             ),

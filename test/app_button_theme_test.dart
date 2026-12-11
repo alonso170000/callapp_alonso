@@ -12,9 +12,9 @@ void main() {
         home: Scaffold(
           body: Column(
             children: [
-              FilledButton(onPressed: () {}, child: const Text('LLENO')),
-              OutlinedButton(onPressed: () {}, child: const Text('BORDE')),
-              TextButton(onPressed: () {}, child: const Text('TEXTO')),
+              FilledButton(onPressed: () {}, child: const Text('Lleno')),
+              OutlinedButton(onPressed: () {}, child: const Text('Borde')),
+              TextButton(onPressed: () {}, child: const Text('Texto')),
             ],
           ),
         ),
@@ -33,7 +33,7 @@ void main() {
       final shape = style.shape!.resolve(const <WidgetState>{});
       final minimumSize = style.minimumSize!.resolve(const <WidgetState>{})!;
       expect(textStyle.fontFamily, 'NotoSans');
-      expect(textStyle.fontSize, 15);
+      expect(textStyle.fontSize, 16);
       expect(minimumSize.height, 44);
       expect(shape, isA<RoundedRectangleBorder>());
       expect(

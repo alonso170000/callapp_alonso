@@ -1,3 +1,4 @@
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_history_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_detail_widgets.dart';
@@ -24,14 +25,15 @@ class ProspectEmailHistoryPanel extends StatelessWidget {
     final palette = AppPalette.of(context);
     return ProspectDetailPanel(
       title: 'Historial de correos',
-      color: AppColors.prospectHistoryHeader,
+      headerColor: AppColors.prospectHistoryHeader,
+      bodyColor: AppColors.prospectHistoryHeader,
       nested: true,
       initiallyExpanded: true,
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(9),
         decoration: BoxDecoration(
-          color: palette.historySurfaceFill,
+          color: palette.nestedSurfaceFill,
           borderRadius: BorderRadius.circular(10),
         ),
         child: error != null
@@ -50,7 +52,7 @@ class ProspectEmailHistoryPanel extends StatelessWidget {
             : emails.isEmpty
             ? Text(
                 'Aún no se han enviado correos.',
-                style: TextStyle(color: palette.historySurfaceInk),
+                style: TextStyle(color: palette.nestedSurfaceInk),
               )
             : Column(
                 children: emails
@@ -61,7 +63,7 @@ class ProspectEmailHistoryPanel extends StatelessWidget {
                           width: double.infinity,
                           padding: const EdgeInsets.all(9),
                           decoration: BoxDecoration(
-                            color: palette.historyCardFill,
+                            color: palette.nestedSurfaceFill,
                             borderRadius: BorderRadius.circular(9),
                           ),
                           child: Row(
@@ -69,7 +71,7 @@ class ProspectEmailHistoryPanel extends StatelessWidget {
                             children: [
                               Icon(
                                 Icons.mail_outline,
-                                color: palette.historyCardInk,
+                                color: palette.nestedSurfaceInk,
                               ),
                               const SizedBox(width: 7),
                               Expanded(
@@ -77,14 +79,19 @@ class ProspectEmailHistoryPanel extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      email.templateName.toUpperCase(),
+                                      labelCase(email.templateName),
                                       style: TextStyle(
                                         fontFamily: 'BebasNeue',
                                         fontSize: 17,
-                                        color: palette.historyCardInk,
+                                        color: palette.nestedSurfaceInk,
                                       ),
                                     ),
-                                    Text(email.description, style: TextStyle(color: palette.historyCardInk)),
+                                    Text(
+                                      email.description,
+                                      style: TextStyle(
+                                        color: palette.nestedSurfaceInk,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),

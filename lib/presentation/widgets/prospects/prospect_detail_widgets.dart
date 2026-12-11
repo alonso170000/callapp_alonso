@@ -6,6 +6,8 @@ import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_tag.d
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/colors/prospect_tag_colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 /// Secciones plegables del detalle del prospecto: etiqueta del chip, título
 /// del panel y colores con los que se pintan (se adaptan al modo claro/oscuro).
@@ -28,20 +30,12 @@ enum ProspectSection {
     return null;
   }
 
-  Color fill(AppPalette palette) => switch (this) {
-    ProspectSection.followUp => palette.insertFollowUpFill,
-    ProspectSection.discovery => palette.insertDiscoveryFill,
-    ProspectSection.scripts => palette.insertScriptsFill,
-    ProspectSection.data => palette.insertDataFill,
-    ProspectSection.history => palette.insertHistoryFill,
-  };
-
-  Color ink(AppPalette palette) => switch (this) {
-    ProspectSection.followUp => palette.chipFollowUp,
-    ProspectSection.discovery => palette.chipDiscovery,
-    ProspectSection.scripts => palette.chipScripts,
-    ProspectSection.data => palette.chipData,
-    ProspectSection.history => palette.chipHistory,
+  Color accent(AppPalette palette) => switch (this) {
+    ProspectSection.followUp => palette.sectionFollowUp,
+    ProspectSection.discovery => palette.sectionDiscovery,
+    ProspectSection.scripts => palette.sectionScripts,
+    ProspectSection.data => palette.sectionData,
+    ProspectSection.history => palette.sectionHistory,
   };
 }
 
@@ -214,8 +208,7 @@ class ProspectDetailHeader extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: DefaultTextStyle(
-        style: TextStyle(
-          fontFamily: 'SulphurPoint',
+        style: AppTypography.bodySmall.copyWith(
           color: palette.headerBadgeForeground,
         ),
         child: child,
@@ -248,11 +241,7 @@ class ProspectDetailHeader extends StatelessWidget {
               label,
               textAlign: TextAlign.center,
               maxLines: 1,
-              style: TextStyle(
-                fontFamily: 'SulphurPoint',
-                fontSize: 13,
-                color: AppColors.whiteColor,
-              ),
+              style: AppTypography.tag.copyWith(color: AppColors.whiteColor),
             ),
           ),
   );
@@ -291,13 +280,11 @@ class ProspectDetailHeader extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        prospect.name.toUpperCase(),
+                        prospect.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'BebasNeue',
+                        style: AppTypography.title.copyWith(
                           color: palette.headerBadgeForeground,
-                          fontSize: 20,
                         ),
                       ),
                       Wrap(
@@ -306,7 +293,7 @@ class ProspectDetailHeader extends StatelessWidget {
                           ProspectStatusTag(status: prospect.status),
                           if (prospect.isClient)
                             ProspectTag(
-                              label: 'CLIENTE',
+                              label: 'Cliente',
                               background: ProspectTagColors.client,
                               foreground: ProspectTagColors.clientForeground,
                             ),
@@ -318,10 +305,8 @@ class ProspectDetailHeader extends StatelessWidget {
                           'Asignado por ${prospect.assignedBy?.split(' ').take(2).join(' ')}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
+                          style: AppTypography.caption.copyWith(
                             color: palette.headerForeground,
-                            fontFamily: 'SulphurPoint',
-                            fontSize: 11,
                           ),
                         ),
                     ],
@@ -438,14 +423,12 @@ class ProspectDetailHeader extends StatelessWidget {
                             vertical: 5,
                             horizontal: 7,
                           ),
-                          backgroundColor: palette.headerChipFill,
-                          selectedColor: section.ink(palette),
-                          labelStyle: TextStyle(
-                            fontFamily: 'SulphurPoint',
-                            fontSize: 12,
+                          backgroundColor: section.accent(palette),
+                          selectedColor: palette.chipSelectedFill,
+                          labelStyle: AppTypography.chip.copyWith(
                             color: selected.contains(section.label)
-                                ? section.fill(palette)
-                                : palette.headerChipForeground,
+                                ? palette.chipSelectedForeground
+                                : palette.nestedSurfaceInk,
                           ),
                         ),
                       ),
@@ -462,9 +445,10 @@ class ProspectDetailHeader extends StatelessWidget {
 
 class ProspectDetailPanel extends StatefulWidget {
   final String title;
-  final Color color;
+  final Color headerColor;
+  final Color bodyColor;
 
-  /// Tinta del título. Por defecto se resuelve según [nested].
+  /// Tinta del título y del contenido del encabezado.
   final Color? foreground;
   final Widget child;
   final bool initiallyExpanded;
@@ -473,7 +457,8 @@ class ProspectDetailPanel extends StatefulWidget {
   const ProspectDetailPanel({
     super.key,
     required this.title,
-    required this.color,
+    required this.headerColor,
+    required this.bodyColor,
     this.foreground,
     required this.child,
     this.initiallyExpanded = false,
@@ -499,46 +484,49 @@ class _ProspectDetailPanelState extends State<ProspectDetailPanel> {
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
     return Material(
-      color: widget.color,
-      borderRadius: BorderRadius.circular(13),
+      color: widget.bodyColor,
+      borderRadius: BorderRadius.circular(AppSpacing.radius12),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
-          InkWell(
-            onTap: () => setState(() => _expanded = !_expanded),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      widget.title,
-                      style: TextStyle(
-                        fontSize: widget.nested ? 16 : 18,
-                        fontFamily: 'SulphurPoint',
-                        fontWeight: FontWeight.w600,
-                        color:
-                            widget.foreground ??
+          Material(
+            color: widget.headerColor,
+            child: InkWell(
+              onTap: () => setState(() => _expanded = !_expanded),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.x3,
+                  vertical: AppSpacing.x2,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        widget.title,
+                        style:
                             (widget.nested
-                                ? palette.headerForeground
-                                : palette.cardInk),
+                                    ? AppTypography.bodyStrong
+                                    : AppTypography.subtitle)
+                                .copyWith(
+                                  color: widget.foreground ?? palette.panelInk,
+                                ),
                       ),
                     ),
-                  ),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: palette.panelArrowFill,
-                      borderRadius: BorderRadius.circular(6),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: palette.panelArrowFill,
+                        borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                      ),
+                      child: Icon(
+                        _expanded
+                            ? Icons.keyboard_arrow_up
+                            : Icons.keyboard_arrow_down,
+                        color: palette.panelArrowForeground,
+                        size: AppSpacing.icon24,
+                      ),
                     ),
-                    child: Icon(
-                      _expanded
-                          ? Icons.keyboard_arrow_up
-                          : Icons.keyboard_arrow_down,
-                      color: palette.cardArrowFill,
-                      size: 26,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -546,7 +534,12 @@ class _ProspectDetailPanelState extends State<ProspectDetailPanel> {
             visible: _expanded,
             maintainState: true,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.x2,
+                0,
+                AppSpacing.x2,
+                AppSpacing.x2,
+              ),
               child: widget.child,
             ),
           ),

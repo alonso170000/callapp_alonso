@@ -29,7 +29,7 @@ class ProspectCallEffectivenessCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: palette.historyCardFill,
+          color: palette.nestedSurfaceFill,
           borderRadius: BorderRadius.circular(11),
         ),
         child: Column(
@@ -63,7 +63,7 @@ class ProspectCallEffectivenessCard extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'BebasNeue',
                             fontSize: 18,
-                            color: palette.historyCardInk,
+                            color: palette.nestedSurfaceInk,
                           ),
                         ),
                       ),
@@ -72,7 +72,7 @@ class ProspectCallEffectivenessCard extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: 'SulphurPoint',
                           fontSize: 12,
-                          color: palette.historySurfaceInk,
+                          color: palette.nestedSurfaceInk,
                         ),
                       ),
                     ],
@@ -88,7 +88,7 @@ class ProspectCallEffectivenessCard extends StatelessWidget {
                     value: summary.answered,
                     label: 'Contestó',
                     color: AppColors.prospectCallAnswered,
-                    labelColor: palette.historySurfaceInk,
+                    labelColor: palette.nestedSurfaceInk,
                   ),
                 ),
                 Expanded(
@@ -96,7 +96,7 @@ class ProspectCallEffectivenessCard extends StatelessWidget {
                     value: summary.unanswered,
                     label: 'No contestó',
                     color: AppColors.prospectCallUnanswered,
-                    labelColor: palette.historySurfaceInk,
+                    labelColor: palette.nestedSurfaceInk,
                   ),
                 ),
               ],
@@ -110,7 +110,7 @@ class ProspectCallEffectivenessCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'SulphurPoint',
                     fontSize: 12,
-                    color: palette.historySurfaceInk,
+                    color: palette.nestedSurfaceInk,
                   ),
                 ),
                 Text(
@@ -118,7 +118,7 @@ class ProspectCallEffectivenessCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'SulphurPoint',
                     fontSize: 12,
-                    color: palette.historySurfaceInk,
+                    color: palette.nestedSurfaceInk,
                   ),
                 ),
               ],
@@ -129,7 +129,7 @@ class ProspectCallEffectivenessCard extends StatelessWidget {
               child: SizedBox(
                 height: 12,
                 child: summary.isEmpty
-                    ? ColoredBox(color: palette.historyCardFill)
+                    ? ColoredBox(color: palette.nestedSurfaceFill)
                     : Row(
                         children: [
                           if (summary.answered > 0)
@@ -220,14 +220,15 @@ class ProspectCallHistoryPanel extends StatelessWidget {
     final palette = AppPalette.of(context);
     return ProspectDetailPanel(
       title: 'Efectividad de contactos',
-      color: AppColors.prospectHistoryHeader,
+      headerColor: AppColors.prospectHistoryHeader,
+      bodyColor: AppColors.prospectHistoryHeader,
       nested: true,
       initiallyExpanded: initiallyExpanded,
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(9),
         decoration: BoxDecoration(
-          color: palette.historySurfaceFill,
+          color: palette.nestedSurfaceFill,
           borderRadius: BorderRadius.circular(10),
         ),
         child: _content(palette),
@@ -240,14 +241,14 @@ class ProspectCallHistoryPanel extends StatelessWidget {
       return const SizedBox(
         height: 90,
         child: Center(
-          child: CircularProgressIndicator(color: AppColors.authPanelTop),
+          child: CircularProgressIndicator(color: AppColors.primaryColor),
         ),
       );
     }
     if (error != null) {
       return Column(
         children: [
-          Text(error!, style: TextStyle(color: palette.historySurfaceInk)),
+          Text(error!, style: TextStyle(color: palette.nestedSurfaceInk)),
           if (onRetry != null)
             AppPressBounce(
               child: TextButton(
@@ -261,7 +262,7 @@ class ProspectCallHistoryPanel extends StatelessWidget {
     if (calls.isEmpty) {
       return Text(
         'Aún no se han registrado llamadas.',
-        style: TextStyle(color: palette.historySurfaceInk),
+        style: TextStyle(color: palette.nestedSurfaceInk),
       );
     }
     return ProspectCallEffectivenessCard(
