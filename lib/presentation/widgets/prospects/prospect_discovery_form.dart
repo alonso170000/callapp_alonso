@@ -14,6 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_detail_widgets.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 class ProspectDiscoveryForm extends StatefulWidget {
   final ValueChanged<String> onSaved;
@@ -211,17 +213,17 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
     fillColor: changed
         ? Color.alphaBlend(
             AppPalette.of(context).headerBadgeForeground.withValues(alpha: .2),
-            AppColors.discoveryField,
+            AppPalette.of(context).nestedFieldFill,
           )
-        : AppColors.discoveryField,
+        : AppPalette.of(context).nestedFieldFill,
     isDense: true,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+    contentPadding: const EdgeInsets.all(AppSpacing.x3),
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(AppSpacing.radius8),
       borderSide: BorderSide.none,
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(AppSpacing.radius8),
       borderSide: changed
           ? BorderSide(color: AppPalette.of(context).fieldForeground, width: 2)
           : BorderSide.none,
@@ -229,18 +231,18 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
   );
 
   Widget _label(String text, Widget child) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
+    padding: const EdgeInsets.only(bottom: AppSpacing.x2),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           text,
-          style: TextStyle(
-            fontSize: 14,
+          style: AppTypography.bodyStrong.copyWith(
+            fontWeight: FontWeight.w400,
             color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
-        const SizedBox(height: 3),
+        const SizedBox(height: AppSpacing.x1),
         child,
       ],
     ),
@@ -261,21 +263,24 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
         key: ValueKey('$label-$value'),
         initialValue: value,
         isExpanded: true,
-        dropdownColor: AppColors.discoveryField,
-        icon: const Icon(
+        dropdownColor: AppPalette.of(context).nestedFieldFill,
+        icon: Icon(
           Icons.keyboard_arrow_down,
-          color: AppColors.discoveryFieldText,
+          color: AppPalette.of(context).nestedSurfaceInk,
+          size: AppSpacing.icon24,
         ),
-        style: const TextStyle(
-          color: AppColors.discoveryFieldText,
-          fontFamily: 'SulphurPoint',
-          fontSize: 16,
+        style: AppTypography.bodyStrong.copyWith(
+          color: AppPalette.of(context).nestedSurfaceInk,
+          fontWeight: FontWeight.w400,
         ),
         decoration: _decoration(_dirtyControls.contains(label))
             .copyWith(errorText: errorText),
-        hint: const Text(
+        hint: Text(
           'Seleccione una opción',
-          style: TextStyle(color: AppColors.discoveryFieldHint),
+          style: AppTypography.bodyStrong.copyWith(
+            color: AppPalette.of(context).fieldHint,
+            fontWeight: FontWeight.w400,
+          ),
         ),
         items: items
             .map((item) => DropdownMenuItem(value: item, child: Text(item)))
@@ -303,29 +308,36 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
           width: double.infinity,
           child: Wrap(
             alignment: WrapAlignment.start,
-            spacing: 7,
-            runSpacing: 7,
+            spacing: AppSpacing.x2,
+            runSpacing: AppSpacing.x2,
             children: options.map((option) {
               final isSelected = selected.contains(option);
               return FilterChip(
                 label: Text(option),
                 selected: isSelected,
                 showCheckmark: true,
-                checkmarkColor: AppColors.discoveryFieldText,
-                selectedColor: AppColors.discoveryFieldSelected,
-                backgroundColor: AppColors.discoveryField,
+                checkmarkColor: AppColors.whiteColor,
+                selectedColor: AppColors.primaryColor,
+                backgroundColor: AppPalette.of(context).nestedFieldFill,
                 side: _dirtyControls.contains(label)
                     ? BorderSide(
                         color: AppPalette.of(context).fieldForeground,
                         width: 2,
                       )
                     : BorderSide.none,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                ),
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                padding: EdgeInsets.zero,
-                labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-                labelStyle: const TextStyle(
-                  color: AppColors.discoveryFieldText,
-                  fontFamily: 'SulphurPoint',
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.x2),
+                labelPadding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.x3,
+                ),
+                labelStyle: AppTypography.bodyStrong.copyWith(
+                  color: isSelected
+                      ? AppColors.whiteColor
+                      : AppPalette.of(context).nestedSurfaceInk,
+                  fontWeight: FontWeight.w400,
                 ),
                 onSelected: _savingSection != null
                     ? null
@@ -343,12 +355,11 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
           ),
         ),
         if (errorText != null) ...[
-          const SizedBox(height: 5),
+          const SizedBox(height: AppSpacing.x1),
           Text(
             errorText,
-            style: TextStyle(
+            style: AppTypography.caption.copyWith(
               color: Theme.of(context).colorScheme.error,
-              fontSize: 12,
             ),
           ),
         ],
@@ -363,20 +374,27 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
     List<TextInputFormatter>? inputFormatters,
     String? prefixText,
     String? errorText,
+    int minLines = 1,
   }) => _label(
     label,
     TextField(
       controller: controller,
       onChanged: (_) => _markDirty(label),
       onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
-      minLines: 1,
+      minLines: minLines,
       maxLines: 3,
       keyboardType: keyboardType,
       inputFormatters: inputFormatters,
-      style: const TextStyle(color: AppColors.discoveryFieldText),
+      style: AppTypography.bodyStrong.copyWith(
+        color: AppPalette.of(context).nestedSurfaceInk,
+        fontWeight: FontWeight.w400,
+      ),
       decoration: _decoration(_dirtyControls.contains(label)).copyWith(
         prefixText: prefixText,
-        prefixStyle: const TextStyle(color: AppColors.discoveryFieldText),
+        prefixStyle: AppTypography.bodyStrong.copyWith(
+          color: AppPalette.of(context).nestedSurfaceInk,
+          fontWeight: FontWeight.w400,
+        ),
         errorText: errorText,
       ),
     ),
@@ -390,8 +408,8 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
             Expanded(
               child: Text(
                 label,
-                style: TextStyle(
-                  fontSize: 14,
+                style: AppTypography.bodyStrong.copyWith(
+                  fontWeight: FontWeight.w400,
                   color: AppPalette.of(context).nestedSurfaceInk,
                 ),
               ),
@@ -406,19 +424,19 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                         onChanged(!value);
                       }
                     : null,
-                borderRadius: BorderRadius.circular(7),
+                borderRadius: BorderRadius.circular(AppSpacing.radius8),
                 child: Container(
-                  width: 62,
-                  height: 28,
+                  width: AppSpacing.x12 + AppSpacing.x6,
+                  height: AppSpacing.icon32,
                   alignment: value
                       ? Alignment.centerRight
                       : Alignment.centerLeft,
-                  padding: const EdgeInsets.all(4),
+                  padding: const EdgeInsets.all(AppSpacing.x1),
                   decoration: BoxDecoration(
                     color: value
-                        ? AppColors.discoverySave
-                        : AppColors.discoveryCancel,
-                    borderRadius: BorderRadius.circular(7),
+                        ? AppColors.primaryColor
+                        : AppColors.destructiveColor,
+                    borderRadius: BorderRadius.circular(AppSpacing.radius8),
                     border: _dirtyControls.contains(label)
                         ? Border.all(
                             color: AppPalette.of(context).fieldForeground,
@@ -427,17 +445,18 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                         : null,
                   ),
                   child: Container(
-                    width: 27,
+                    width: AppSpacing.icon32,
+                    height: AppSpacing.icon20,
                     decoration: BoxDecoration(
-                      color: value
-                          ? AppColors.discoveryToggleOnThumb
-                          : AppColors.discoveryToggleOffThumb,
-                      borderRadius: BorderRadius.circular(4),
+                      color: AppColors.whiteColor,
+                      borderRadius: BorderRadius.circular(AppSpacing.radius4),
                     ),
                     child: Icon(
                       value ? Icons.check : Icons.close,
-                      size: 17,
-                      color: AppColors.textDarkColor,
+                      size: AppSpacing.icon16,
+                      color: value
+                          ? AppColors.primaryColor
+                          : AppColors.destructiveColor,
                     ),
                   ),
                 ),
@@ -457,8 +476,18 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                 enabled: _savingSection != section,
                 child: FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.discoveryCancel,
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.destructiveColor,
+                    disabledBackgroundColor: AppColors.destructiveColor
+                        .withValues(alpha: .4),
+                    foregroundColor: AppColors.whiteColor,
+                    disabledForegroundColor: AppColors.whiteColor.withValues(
+                      alpha: .4,
+                    ),
+                    minimumSize: const Size.fromHeight(AppSpacing.x10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                    ),
+                    textStyle: AppTypography.button,
                   ),
                   onPressed: _savingSection == null
                       ? () {
@@ -466,26 +495,37 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                           _clearDirty();
                         }
                       : null,
-                  child: const Text('CANCELAR'),
+                  child: const Text('Cancelar', style: TextStyle(fontSize: 14)),
                 ),
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacing.x2),
             Expanded(
               child: AppPressBounce(
                 enabled: _savingSection == null,
                 child: FilledButton(
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.discoverySave,
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.primaryColor,
+                    disabledBackgroundColor: AppColors.primaryColor.withValues(
+                      alpha: .4,
+                    ),
+                    foregroundColor: AppColors.whiteColor,
+                    disabledForegroundColor: AppColors.whiteColor.withValues(
+                      alpha: .4,
+                    ),
+                    minimumSize: const Size.fromHeight(AppSpacing.x10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                    ),
+                    textStyle: AppTypography.button,
                   ),
                   onPressed: _savingSection == null ? save : null,
                   child: _savingSection == section
                       ? const SizedBox.square(
-                          dimension: 18,
+                          dimension: AppSpacing.icon20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('GUARDAR'),
+                      : const Text('Guardar', style: TextStyle(fontSize: 14)),
                 ),
               ),
             ),
@@ -962,7 +1002,7 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
         if (_loading) const LinearProgressIndicator(),
         if (_serviceError != null)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.only(bottom: AppSpacing.x2),
             child: Text(
               _serviceError!,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
@@ -970,15 +1010,15 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
           ),
         ProspectDetailPanel(
           title: 'Necesidad y objetivo',
-          headerColor: AppColors.discoveryHeader,
-          bodyColor: AppColors.discoveryHeader,
+          headerColor: AppPalette.of(context).panelHeaderFill,
+          bodyColor: AppPalette.of(context).panelBodyFill,
           nested: true,
           initiallyExpanded: true,
           child: Container(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(AppSpacing.x2),
             decoration: BoxDecoration(
               color: AppPalette.of(context).nestedSurfaceFill,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppSpacing.radius12),
             ),
             child: Column(
               children: [
@@ -1026,18 +1066,18 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
           ),
         ),
         if (widget.canAssignCloser) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: AppSpacing.x4),
           ProspectDetailPanel(
             title: 'Capacidad y forma de pago',
-            headerColor: AppColors.discoveryHeader,
-            bodyColor: AppColors.discoveryHeader,
+            headerColor: AppPalette.of(context).panelHeaderFill,
+            bodyColor: AppPalette.of(context).panelBodyFill,
             nested: true,
             initiallyExpanded: true,
             child: Container(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(AppSpacing.x2),
               decoration: BoxDecoration(
                 color: AppPalette.of(context).nestedSurfaceFill,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppSpacing.radius12),
               ),
               child: Column(
                 children: [
@@ -1089,18 +1129,18 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
             ),
           ),
         ],
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSpacing.x4),
         ProspectDetailPanel(
           title: 'Motivadores de compra',
-          headerColor: AppColors.discoveryHeader,
-          bodyColor: AppColors.discoveryHeader,
+          headerColor: AppPalette.of(context).panelHeaderFill,
+          bodyColor: AppPalette.of(context).panelBodyFill,
           nested: true,
           initiallyExpanded: true,
           child: Container(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(AppSpacing.x2),
             decoration: BoxDecoration(
               color: AppPalette.of(context).nestedSurfaceFill,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppSpacing.radius12),
             ),
             child: Column(
               children: [
@@ -1139,18 +1179,18 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
             ),
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSpacing.x4),
         ProspectDetailPanel(
           title: 'Experiencia previa',
-          headerColor: AppColors.discoveryHeader,
-          bodyColor: AppColors.discoveryHeader,
+          headerColor: AppPalette.of(context).panelHeaderFill,
+          bodyColor: AppPalette.of(context).panelBodyFill,
           nested: true,
           initiallyExpanded: true,
           child: Container(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(AppSpacing.x2),
             decoration: BoxDecoration(
               color: AppPalette.of(context).nestedSurfaceFill,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppSpacing.radius12),
             ),
             child: Column(
               children: [
@@ -1183,18 +1223,18 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
             ),
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSpacing.x4),
         ProspectDetailPanel(
           title: 'Proceso y seguimiento',
-          headerColor: AppColors.discoveryHeader,
-          bodyColor: AppColors.discoveryHeader,
+          headerColor: AppPalette.of(context).panelHeaderFill,
+          bodyColor: AppPalette.of(context).panelBodyFill,
           nested: true,
           initiallyExpanded: true,
           child: Container(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(AppSpacing.x2),
             decoration: BoxDecoration(
               color: AppPalette.of(context).nestedSurfaceFill,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppSpacing.radius12),
             ),
             child: Column(
               children: [
@@ -1217,15 +1257,15 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                         ? _developmentDropdownId
                         : null,
                     isExpanded: true,
-                    dropdownColor: AppColors.discoveryField,
-                    icon: const Icon(
+                    dropdownColor: AppPalette.of(context).nestedFieldFill,
+                    icon: Icon(
                       Icons.keyboard_arrow_down,
-                      color: AppColors.discoveryFieldText,
+                      color: AppPalette.of(context).nestedSurfaceInk,
+                      size: AppSpacing.icon24,
                     ),
-                    style: const TextStyle(
-                      color: AppColors.discoveryFieldText,
-                      fontFamily: 'SulphurPoint',
-                      fontSize: 16,
+                    style: AppTypography.bodyStrong.copyWith(
+                      color: AppPalette.of(context).nestedSurfaceInk,
+                      fontWeight: FontWeight.w400,
                     ),
                     decoration:
                         _decoration(
@@ -1237,10 +1277,11 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                               ? 'Seleccione un desarrollo.'
                               : null,
                           suffixIcon: _developments.length == 1
-                              ? const Icon(
+                              ? Icon(
                                   Icons.lock_outline,
-                                  color: AppColors.discoveryFieldText,
-                                  size: 18,
+                                  color: AppPalette.of(context)
+                                      .nestedSurfaceInk,
+                                  size: AppSpacing.icon20,
                                 )
                               : null,
                         ),
@@ -1248,8 +1289,9 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                       _developmentsLoading
                           ? 'Cargando desarrollos...'
                           : 'Seleccionar desarrollo',
-                      style: const TextStyle(
-                        color: AppColors.discoveryFieldHint,
+                      style: AppTypography.bodyStrong.copyWith(
+                        color: AppPalette.of(context).fieldHint,
+                        fontWeight: FontWeight.w400,
                       ),
                     ),
                     items: _developments
@@ -1258,8 +1300,9 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                             value: development['id'] as int,
                             child: Text(
                               development['nombre'] as String,
-                              style: const TextStyle(
-                                color: AppColors.discoveryFieldText,
+                              style: AppTypography.bodyStrong.copyWith(
+                                color: AppPalette.of(context).nestedSurfaceInk,
+                                fontWeight: FontWeight.w400,
                               ),
                             ),
                           ),
@@ -1291,17 +1334,16 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                 if (_hasSpecificLot && _selectedDevelopmentId != null) ...[
                   if (_lotsLoading)
                     const Padding(
-                      padding: EdgeInsets.only(bottom: 8),
+                      padding: EdgeInsets.only(bottom: AppSpacing.x2),
                       child: LinearProgressIndicator(),
                     ),
                   if (_lotsError != null)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsets.only(bottom: AppSpacing.x2),
                       child: Text(
                         _lotsError!,
-                        style: TextStyle(
+                        style: AppTypography.caption.copyWith(
                           color: Theme.of(context).colorScheme.error,
-                          fontSize: 12,
                         ),
                       ),
                     ),
@@ -1309,12 +1351,11 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                       _selectedLotId != null &&
                       _selectedLot == null)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsets.only(bottom: AppSpacing.x2),
                       child: Text(
                         'El lote guardado ya no está disponible. Selecciona otro.',
-                        style: TextStyle(
+                        style: AppTypography.caption.copyWith(
                           color: Theme.of(context).colorScheme.error,
-                          fontSize: 12,
                         ),
                       ),
                     ),
@@ -1327,11 +1368,15 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                         ),
                         initialValue: _selectedStageId,
                         isExpanded: true,
-                        dropdownColor: AppColors.discoveryField,
-                        style: const TextStyle(
-                          color: AppColors.discoveryFieldText,
-                          fontFamily: 'SulphurPoint',
-                          fontSize: 16,
+                        dropdownColor: AppPalette.of(context).nestedFieldFill,
+                        icon: Icon(
+                          Icons.keyboard_arrow_down,
+                          color: AppPalette.of(context).nestedSurfaceInk,
+                          size: AppSpacing.icon24,
+                        ),
+                        style: AppTypography.bodyStrong.copyWith(
+                          color: AppPalette.of(context).nestedSurfaceInk,
+                          fontWeight: FontWeight.w400,
                         ),
                         decoration: _decoration(
                           _dirtyControls.contains('Etapa'),
@@ -1372,15 +1417,15 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                       // lista siempre comienza en el primer lote disponible.
                       initialValue: null,
                       isExpanded: true,
-                      dropdownColor: AppColors.discoveryField,
-                      icon: const Icon(
+                      dropdownColor: AppPalette.of(context).nestedFieldFill,
+                      icon: Icon(
                         Icons.keyboard_arrow_down,
-                        color: AppColors.discoveryFieldText,
+                        color: AppPalette.of(context).nestedSurfaceInk,
+                        size: AppSpacing.icon24,
                       ),
-                      style: const TextStyle(
-                        color: AppColors.discoveryFieldText,
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 16,
+                      style: AppTypography.bodyStrong.copyWith(
+                        color: AppPalette.of(context).nestedSurfaceInk,
+                        fontWeight: FontWeight.w400,
                       ),
                       decoration:
                           _decoration(
@@ -1399,8 +1444,9 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                             : _lots.isEmpty
                             ? 'No hay lotes disponibles'
                             : 'Seleccione un lote',
-                        style: const TextStyle(
-                          color: AppColors.discoveryFieldHint,
+                        style: AppTypography.bodyStrong.copyWith(
+                          color: AppPalette.of(context).fieldHint,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                       items: LotCatalog.filterByStage(_lots, _selectedStageId)
@@ -1424,8 +1470,8 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                   if (_selectedLot case final lot?)
                     SelectedLotCard(
                       lot: lot,
-                      backgroundColor: AppColors.discoveryField,
-                      foregroundColor: AppColors.discoveryFieldText,
+                      backgroundColor: AppPalette.of(context).nestedFieldFill,
+                      foregroundColor: AppPalette.of(context).nestedSurfaceInk,
                       developmentFallback:
                           lot['desarrollo_nombre']?.toString() ??
                           _service.activeDevelopment?['nombre']?.toString(),
@@ -1449,24 +1495,24 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                         ? 'Especifique quién más interviene.'
                         : null,
                   ),
-                _text('Notas adicionales', _additionalNotes),
+                _text('Notas adicionales', _additionalNotes, minLines: 3),
                 _buttons('proceso_seguimiento', _restoreProcess, _saveProcess),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSpacing.x4),
         ProspectDetailPanel(
           title: 'Asignación a cerrador',
-          headerColor: AppColors.discoveryHeader,
-          bodyColor: AppColors.discoveryHeader,
+          headerColor: AppPalette.of(context).panelHeaderFill,
+          bodyColor: AppPalette.of(context).panelBodyFill,
           nested: true,
           initiallyExpanded: true,
           child: Container(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(AppSpacing.x2),
             decoration: BoxDecoration(
               color: AppPalette.of(context).nestedSurfaceFill,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppSpacing.radius12),
             ),
             child: Column(
               children: [
@@ -1495,15 +1541,15 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                           ? _selectedCloserId
                           : null,
                       isExpanded: true,
-                      dropdownColor: AppColors.discoveryField,
-                      icon: const Icon(
+                      dropdownColor: AppPalette.of(context).nestedFieldFill,
+                      icon: Icon(
                         Icons.keyboard_arrow_down,
-                        color: AppColors.discoveryFieldText,
+                        color: AppPalette.of(context).nestedSurfaceInk,
+                        size: AppSpacing.icon24,
                       ),
-                      style: const TextStyle(
-                        color: AppColors.discoveryFieldText,
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 16,
+                      style: AppTypography.bodyStrong.copyWith(
+                        color: AppPalette.of(context).nestedSurfaceInk,
+                        fontWeight: FontWeight.w400,
                       ),
                       decoration:
                           _decoration(
@@ -1520,8 +1566,9 @@ class _ProspectDiscoveryFormState extends State<ProspectDiscoveryForm> {
                             : _closers.isEmpty
                             ? 'No hay cerradores disponibles'
                             : 'Seleccionar cerrador',
-                        style: const TextStyle(
-                          color: AppColors.discoveryFieldHint,
+                        style: AppTypography.bodyStrong.copyWith(
+                          color: AppPalette.of(context).fieldHint,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                       items: _closers

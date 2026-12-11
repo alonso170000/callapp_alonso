@@ -3,10 +3,10 @@ import 'package:callerapp_frontend/presentation/models/prospect_type.dart';
 enum AgendaPeriod { day, week, month }
 
 enum AgendaStatus {
-  completed('COMPLETADA'),
-  overdue('ATRASADO'),
-  pending('PENDIENTE'),
-  cancelled('CANCELADA');
+  completed('Completada'),
+  overdue('Atrasado'),
+  pending('Pendiente'),
+  cancelled('Cancelada');
 
   const AgendaStatus(this.label);
   final String label;
@@ -94,7 +94,7 @@ class AgendaActivity {
 
 List<AgendaActivity> demoAgendaActivities(DateTime day) => [
   AgendaActivity(
-    title: 'SEGUIMIENTO',
+    title: 'Seguimiento',
     prospect: 'ALAN DORANTES',
     description: 'Llamada de seguimiento agendada para revisar la propuesta y confirmar la próxima cita.',
     date: DateTime(day.year, day.month, day.day, 9, 30),

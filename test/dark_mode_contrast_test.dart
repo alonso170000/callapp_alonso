@@ -60,7 +60,7 @@ void _checkSemanticPairs(AppPalette palette) {
   _expectContrast(
     'navegación',
     palette.navForeground,
-    palette.navGradient.colors.last,
+    palette.navBackground,
     4.5,
   );
   _expectContrast(
@@ -85,10 +85,8 @@ void main() {
     expect(AppPalette.dark.panelBodyFill, AppColors.darkCanvas);
     expect(AppPalette.light.fieldFill, AppColors.lightField);
     expect(AppPalette.dark.fieldFill, AppColors.darkField);
-    expect(AppPalette.light.navGradient.colors, const [
-      AppColors.primaryColor,
-      AppColors.primaryColor,
-    ]);
+    expect(AppPalette.light.navBackground, AppColors.secondaryColor);
+    expect(AppPalette.dark.navBackground, AppColors.secondaryColor);
   });
 
   test('las parejas semánticas conservan contraste legible', () {

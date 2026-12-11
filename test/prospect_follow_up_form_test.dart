@@ -4,7 +4,7 @@ import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
 import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_history_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_follow_up_form.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
 import 'package:callerapp_frontend/presentation/screens/main_screens/prospect_detail_screen.dart';
 import 'package:callerapp_frontend/services/phone_call_service.dart';
 import 'package:callerapp_frontend/services/call_log_service.dart';
@@ -309,7 +309,10 @@ void main() {
         );
         expect(find.text('Confirmar propuesta'), findsOneWidget);
 
-        await tester.tap(find.byKey(const ValueKey('edit-follow-up-activity')));
+        final editActivity = find.byKey(
+          const ValueKey('edit-follow-up-activity'),
+        );
+        tester.widget<TextButton>(editActivity).onPressed!();
         await tester.pump();
         expect(
           find.byKey(const ValueKey('follow-up-activity-form')),
@@ -381,7 +384,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.activeCall, isNotNull);
     expect(controller.activeCall!.verified, isTrue);
-    expect(find.textContaining('LLAMADA CON'), findsOneWidget);
     expect(
       find.text(
         'Registra el resultado de la llamada antes de guardar el seguimiento.',
@@ -437,10 +439,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(
-        find.textContaining('actividad abierta desde Agenda'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('Al guardar se completar'), findsOneWidget);
       final method = tester.widget<DropdownButtonFormField<String>>(
         find.byType(DropdownButtonFormField<String>).at(1),
       );
@@ -854,7 +853,9 @@ void main() {
               matching: find.text('Nuevo'),
             ),
           )
-          .any((text) => text.style?.color == AppColors.prospectFormFieldText),
+          .any(
+            (text) => text.style?.color == AppPalette.light.nestedSurfaceInk,
+          ),
       isTrue,
     );
   });

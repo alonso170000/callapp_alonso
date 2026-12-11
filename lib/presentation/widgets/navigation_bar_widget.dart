@@ -162,7 +162,7 @@ class _NavMetrics {
   static const iconOnlyPillWidth = 48.0;
   static const searchIconRatio = 30 / 64;
   static const addIconRatio = 40 / 64;
-  static const fontSizeTiers = [16.0, 14.0, 13.0];
+  static const fontSizeTiers = [14.0, 13.0, 12.0];
 
   final double availableWidth,
       surfaceWidth,
@@ -325,7 +325,7 @@ class _NavigationOption extends StatelessWidget {
     final palette = AppPalette.of(context);
     return Semantics(
       selected: isSelected,
-      button: true,
+      button: true, 
       label: itemsSelected.label,
       excludeSemantics: true,
       child: Container(
@@ -458,7 +458,7 @@ class _NavigationSurface extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: Ink(
             decoration: BoxDecoration(
-              gradient: AppPalette.of(context).navGradient,
+              color: AppPalette.of(context).navBackground,
               borderRadius: borderRadius,
             ),
             child: InkWell(

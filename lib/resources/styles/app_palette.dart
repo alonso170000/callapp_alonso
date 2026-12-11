@@ -21,6 +21,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.fieldHint,
     required this.fieldBorder,
     required this.nestedSurfaceFill,
+    required this.nestedFieldFill,
     required this.nestedSurfaceInk,
     required this.chipFill,
     required this.chipForeground,
@@ -32,12 +33,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.sectionScripts,
     required this.sectionData,
     required this.sectionHistory,
+    required this.sectionHistoryInk,
     required this.headerChipFill,
     required this.headerChipForeground,
     required this.headerBadgeFill,
     required this.headerBadgeForeground,
     required this.headerForeground,
-    required this.navGradient,
+    required this.navBackground,
     required this.navForeground,
     required this.navSelectedFill,
     required this.navSelectedForeground,
@@ -49,6 +51,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.todayForeground,
     required this.activityDot,
     required this.activityDotSelected,
+    required this.agendaSoftSurface,
+    required this.agendaInkPositive,
+    required this.agendaInkAlert,
+    required this.agendaInkWarning,
+    required this.agendaInkMuted,
+    required this.agendaMonthDotSelected,
+    required this.agendaEventTagInk,
     required this.completedIcon,
     required this.pendingIcon,
     required this.accentFill,
@@ -71,6 +80,17 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.scriptSurfaceFill,
     required this.scriptSurfaceInk,
     required this.scriptSpeechFill,
+    required this.scriptSpeechInk,
+    required this.scriptNoteFill,
+    required this.scriptActionFill,
+    required this.scriptActionInk,
+    required this.historyMediumIcon,
+    required this.historyPillAnswered,
+    required this.historyPillUnanswered,
+    required this.historyPillAppointment,
+    required this.historyPillInk,
+    required this.historyEffectivenessAnswered,
+    required this.historyEffectivenessUnanswered,
   });
 
   /// Relleno principal de marca.
@@ -118,6 +138,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Fondo de superficies anidadas.
   final Color nestedSurfaceFill;
 
+  /// Fondo de campos dentro de superficies anidadas.
+  final Color nestedFieldFill;
+
   /// Contenido de superficies anidadas.
   final Color nestedSurfaceInk;
 
@@ -151,6 +174,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Acento de Historial.
   final Color sectionHistory;
 
+  /// Contenido sobre el acento de Historial.
+  final Color sectionHistoryInk;
+
   /// Fondo de chips del encabezado.
   final Color headerChipFill;
 
@@ -167,7 +193,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color headerForeground;
 
   /// Fondo de la navegación.
-  final LinearGradient navGradient;
+  final Color navBackground;
 
   /// Contenido de navegación.
   final Color navForeground;
@@ -201,6 +227,27 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   /// Indicador de actividad seleccionado.
   final Color activityDotSelected;
+
+  /// Superficie tenue de los selectores de Agenda.
+  final Color agendaSoftSurface;
+
+  /// Contenido positivo de una actividad.
+  final Color agendaInkPositive;
+
+  /// Contenido de alerta de una actividad.
+  final Color agendaInkAlert;
+
+  /// Contenido de advertencia de una actividad.
+  final Color agendaInkWarning;
+
+  /// Contenido de una actividad cancelada.
+  final Color agendaInkMuted;
+
+  /// Punto de actividad del día seleccionado en el mes.
+  final Color agendaMonthDotSelected;
+
+  /// Contenido de las etiquetas de estado de Agenda.
+  final Color agendaEventTagInk;
 
   /// Icono de actividad completada.
   final Color completedIcon;
@@ -268,11 +315,33 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Fondo de parlamentos de guion.
   final Color scriptSpeechFill;
 
+  /// Contenido de parlamentos de guion.
+  final Color scriptSpeechInk;
+
+  /// Fondo de notas del asesor.
+  final Color scriptNoteFill;
+
+  /// Fondo de acciones principales de guion.
+  final Color scriptActionFill;
+
+  /// Contenido de acciones principales de guion.
+  final Color scriptActionInk;
+
+  /// Fondo del icono de medio en Historial.
+  final Color historyMediumIcon;
+
+  final Color historyPillAnswered;
+  final Color historyPillUnanswered;
+  final Color historyPillAppointment;
+  final Color historyPillInk;
+  final Color historyEffectivenessAnswered;
+  final Color historyEffectivenessUnanswered;
+
   static final AppPalette light = AppPalette(
     brandFill: AppColors.primaryColor,
     brandDeep: AppColors.secondaryColor,
     onBrand: AppColors.whiteColor,
-    onSurface: AppColors.textDarkColor,
+    onSurface: AppColors.primaryColor,
     mutedInk: AppColors.mutedLightColor,
     pageTitle: AppColors.primaryColor,
     greetingPillFill: AppColors.accentColor,
@@ -281,9 +350,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
     panelInk: AppColors.whiteColor,
     fieldFill: AppColors.lightField,
     fieldForeground: AppColors.textDarkColor,
-    fieldHint: AppColors.fieldHintLight,
+    fieldHint: AppColors.primaryColor,
     fieldBorder: AppColors.transparentColor,
-    nestedSurfaceFill: AppColors.lightField,
+    nestedSurfaceFill: AppColors.lightCanvas,
+    nestedFieldFill: AppColors.lightField,
     nestedSurfaceInk: AppColors.textDarkColor,
     chipFill: AppColors.verdePastelColor,
     chipForeground: AppColors.primaryColor,
@@ -295,14 +365,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     sectionScripts: AppColors.sectionScripts,
     sectionData: AppColors.sectionData,
     sectionHistory: AppColors.sectionHistory,
+    sectionHistoryInk: AppColors.sectionHistoryInk,
     headerChipFill: AppColors.secondaryColor,
     headerChipForeground: AppColors.verdePastelColor,
     headerBadgeFill: AppColors.secondaryColor,
     headerBadgeForeground: AppColors.accentColor,
     headerForeground: AppColors.whiteColor,
-    navGradient: const LinearGradient(
-      colors: [AppColors.primaryColor, AppColors.primaryColor],
-    ),
+    navBackground: AppColors.secondaryColor,
     navForeground: AppColors.whiteColor,
     navSelectedFill: AppColors.accentColor,
     navSelectedForeground: AppColors.whiteColor,
@@ -314,6 +383,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     todayForeground: AppColors.primaryColor,
     activityDot: AppColors.activityDot,
     activityDotSelected: AppColors.whiteColor,
+    agendaSoftSurface: AppColors.verdePastelColor,
+    agendaInkPositive: AppColors.agendaInkPositive,
+    agendaInkAlert: AppColors.agendaInkAlert,
+    agendaInkWarning: AppColors.agendaInkWarning,
+    agendaInkMuted: AppColors.agendaInkMuted,
+    agendaMonthDotSelected: AppColors.agendaMonthDotSelected,
+    agendaEventTagInk: AppColors.textDarkColor,
     completedIcon: AppColors.primaryColor,
     pendingIcon: AppColors.accentColor,
     accentFill: AppColors.accentColor,
@@ -336,43 +412,57 @@ class AppPalette extends ThemeExtension<AppPalette> {
     scriptSurfaceFill: AppColors.whiteColor,
     scriptSurfaceInk: AppColors.textDarkColor,
     scriptSpeechFill: AppColors.verdePastelColor,
+    scriptSpeechInk: AppColors.secondaryColor,
+    scriptNoteFill: Color.alphaBlend(
+      AppColors.accentColor.withValues(alpha: .18),
+      AppColors.lightCanvas,
+    ),
+    scriptActionFill: AppColors.primaryColor,
+    scriptActionInk: AppColors.whiteColor,
+    historyMediumIcon: AppColors.historyMediumIcon,
+    historyPillAnswered: AppColors.historyPillAnswered,
+    historyPillUnanswered: AppColors.historyPillUnanswered,
+    historyPillAppointment: AppColors.historyPillAppointment,
+    historyPillInk: AppColors.whiteColor,
+    historyEffectivenessAnswered: AppColors.historyEffectivenessAnswered,
+    historyEffectivenessUnanswered: AppColors.historyEffectivenessUnanswered,
   );
 
   static final AppPalette dark = AppPalette(
     brandFill: AppColors.primaryColor,
     brandDeep: AppColors.secondaryColor,
     onBrand: AppColors.whiteColor,
-    onSurface: AppColors.whiteColor,
+    onSurface: AppColors.verdePastelColor,
     mutedInk: AppColors.mutedDarkColor,
     pageTitle: AppColors.accentColor,
     greetingPillFill: AppColors.primaryColor,
-    panelHeaderFill: AppColors.primaryColor,
-    panelBodyFill: AppColors.darkCanvas,
+    panelHeaderFill: AppColors.secondaryColor,
+    panelBodyFill: AppColors.primaryColor,
     panelInk: AppColors.whiteColor,
     fieldFill: AppColors.darkField,
     fieldForeground: AppColors.whiteColor,
-    fieldHint: AppColors.fieldHintDark,
+    fieldHint: AppColors.verdePastelColor,
     fieldBorder: AppColors.transparentColor,
-    nestedSurfaceFill: AppColors.darkField,
+    nestedSurfaceFill: AppColors.darkCanvas,
+    nestedFieldFill: AppColors.darkField,
     nestedSurfaceInk: AppColors.whiteColor,
     chipFill: AppColors.secondaryColor,
     chipForeground: AppColors.verdePastelColor,
-    chipSelectedFill: AppColors.primaryColor,
-    chipSelectedForeground: AppColors.whiteColor,
+    chipSelectedFill: AppColors.verdePastelColor,
+    chipSelectedForeground: AppColors.secondaryColor,
     chipBorder: AppColors.chipBorderDark,
     sectionFollowUp: AppColors.sectionFollowUp,
     sectionDiscovery: AppColors.sectionDiscovery,
     sectionScripts: AppColors.sectionScripts,
     sectionData: AppColors.sectionData,
     sectionHistory: AppColors.sectionHistory,
+    sectionHistoryInk: AppColors.sectionHistoryInk,
     headerChipFill: AppColors.secondaryColor,
     headerChipForeground: AppColors.verdePastelColor,
     headerBadgeFill: AppColors.secondaryColor,
     headerBadgeForeground: AppColors.accentColor,
     headerForeground: AppColors.whiteColor,
-    navGradient: const LinearGradient(
-      colors: [AppColors.primaryColor, AppColors.primaryColor],
-    ),
+    navBackground: AppColors.secondaryColor,
     navForeground: AppColors.whiteColor,
     navSelectedFill: AppColors.accentColor,
     navSelectedForeground: AppColors.whiteColor,
@@ -384,6 +474,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     todayForeground: AppColors.verdePastelColor,
     activityDot: AppColors.primaryColor,
     activityDotSelected: AppColors.whiteColor,
+    agendaSoftSurface: AppColors.secondaryColor,
+    agendaInkPositive: AppColors.agendaInkPositive,
+    agendaInkAlert: AppColors.agendaInkAlert,
+    agendaInkWarning: AppColors.agendaInkWarning,
+    agendaInkMuted: AppColors.agendaInkMuted,
+    agendaMonthDotSelected: AppColors.agendaMonthDotSelected,
+    agendaEventTagInk: AppColors.textDarkColor,
     completedIcon: AppColors.verdePastelColor,
     pendingIcon: AppColors.accentColor,
     accentFill: AppColors.accentColor,
@@ -405,7 +502,21 @@ class AppPalette extends ThemeExtension<AppPalette> {
     panelSyncAlert: AppColors.panelSyncAlertDark,
     scriptSurfaceFill: AppColors.darkCanvas,
     scriptSurfaceInk: AppColors.whiteColor,
-    scriptSpeechFill: AppColors.darkField,
+    scriptSpeechFill: AppColors.secondaryColor,
+    scriptSpeechInk: AppColors.verdePastelColor,
+    scriptNoteFill: Color.alphaBlend(
+      AppColors.accentColor.withValues(alpha: .18),
+      AppColors.darkCanvas,
+    ),
+    scriptActionFill: AppColors.verdePastelColor,
+    scriptActionInk: AppColors.secondaryColor,
+    historyMediumIcon: AppColors.historyMediumIcon,
+    historyPillAnswered: AppColors.historyPillAnsweredDark,
+    historyPillUnanswered: AppColors.historyPillUnansweredDark,
+    historyPillAppointment: AppColors.historyPillAppointmentDark,
+    historyPillInk: AppColors.secondaryColor,
+    historyEffectivenessAnswered: AppColors.historyEffectivenessAnswered,
+    historyEffectivenessUnanswered: AppColors.historyEffectivenessUnanswered,
   );
 
   static AppPalette of(BuildContext context) {
@@ -430,6 +541,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? fieldHint,
     Color? fieldBorder,
     Color? nestedSurfaceFill,
+    Color? nestedFieldFill,
     Color? nestedSurfaceInk,
     Color? chipFill,
     Color? chipForeground,
@@ -441,12 +553,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? sectionScripts,
     Color? sectionData,
     Color? sectionHistory,
+    Color? sectionHistoryInk,
     Color? headerChipFill,
     Color? headerChipForeground,
     Color? headerBadgeFill,
     Color? headerBadgeForeground,
     Color? headerForeground,
-    LinearGradient? navGradient,
+    Color? navBackground,
     Color? navForeground,
     Color? navSelectedFill,
     Color? navSelectedForeground,
@@ -458,6 +571,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? todayForeground,
     Color? activityDot,
     Color? activityDotSelected,
+    Color? agendaSoftSurface,
+    Color? agendaInkPositive,
+    Color? agendaInkAlert,
+    Color? agendaInkWarning,
+    Color? agendaInkMuted,
+    Color? agendaMonthDotSelected,
+    Color? agendaEventTagInk,
     Color? completedIcon,
     Color? pendingIcon,
     Color? accentFill,
@@ -480,6 +600,17 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? scriptSurfaceFill,
     Color? scriptSurfaceInk,
     Color? scriptSpeechFill,
+    Color? scriptSpeechInk,
+    Color? scriptNoteFill,
+    Color? scriptActionFill,
+    Color? scriptActionInk,
+    Color? historyMediumIcon,
+    Color? historyPillAnswered,
+    Color? historyPillUnanswered,
+    Color? historyPillAppointment,
+    Color? historyPillInk,
+    Color? historyEffectivenessAnswered,
+    Color? historyEffectivenessUnanswered,
   }) => AppPalette(
     brandFill: brandFill ?? this.brandFill,
     brandDeep: brandDeep ?? this.brandDeep,
@@ -496,6 +627,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     fieldHint: fieldHint ?? this.fieldHint,
     fieldBorder: fieldBorder ?? this.fieldBorder,
     nestedSurfaceFill: nestedSurfaceFill ?? this.nestedSurfaceFill,
+    nestedFieldFill: nestedFieldFill ?? this.nestedFieldFill,
     nestedSurfaceInk: nestedSurfaceInk ?? this.nestedSurfaceInk,
     chipFill: chipFill ?? this.chipFill,
     chipForeground: chipForeground ?? this.chipForeground,
@@ -508,12 +640,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     sectionScripts: sectionScripts ?? this.sectionScripts,
     sectionData: sectionData ?? this.sectionData,
     sectionHistory: sectionHistory ?? this.sectionHistory,
+    sectionHistoryInk: sectionHistoryInk ?? this.sectionHistoryInk,
     headerChipFill: headerChipFill ?? this.headerChipFill,
     headerChipForeground: headerChipForeground ?? this.headerChipForeground,
     headerBadgeFill: headerBadgeFill ?? this.headerBadgeFill,
     headerBadgeForeground: headerBadgeForeground ?? this.headerBadgeForeground,
     headerForeground: headerForeground ?? this.headerForeground,
-    navGradient: navGradient ?? this.navGradient,
+    navBackground: navBackground ?? this.navBackground,
     navForeground: navForeground ?? this.navForeground,
     navSelectedFill: navSelectedFill ?? this.navSelectedFill,
     navSelectedForeground: navSelectedForeground ?? this.navSelectedForeground,
@@ -525,6 +658,14 @@ class AppPalette extends ThemeExtension<AppPalette> {
     todayForeground: todayForeground ?? this.todayForeground,
     activityDot: activityDot ?? this.activityDot,
     activityDotSelected: activityDotSelected ?? this.activityDotSelected,
+    agendaSoftSurface: agendaSoftSurface ?? this.agendaSoftSurface,
+    agendaInkPositive: agendaInkPositive ?? this.agendaInkPositive,
+    agendaInkAlert: agendaInkAlert ?? this.agendaInkAlert,
+    agendaInkWarning: agendaInkWarning ?? this.agendaInkWarning,
+    agendaInkMuted: agendaInkMuted ?? this.agendaInkMuted,
+    agendaMonthDotSelected:
+        agendaMonthDotSelected ?? this.agendaMonthDotSelected,
+    agendaEventTagInk: agendaEventTagInk ?? this.agendaEventTagInk,
     completedIcon: completedIcon ?? this.completedIcon,
     pendingIcon: pendingIcon ?? this.pendingIcon,
     accentFill: accentFill ?? this.accentFill,
@@ -548,6 +689,20 @@ class AppPalette extends ThemeExtension<AppPalette> {
     scriptSurfaceFill: scriptSurfaceFill ?? this.scriptSurfaceFill,
     scriptSurfaceInk: scriptSurfaceInk ?? this.scriptSurfaceInk,
     scriptSpeechFill: scriptSpeechFill ?? this.scriptSpeechFill,
+    scriptSpeechInk: scriptSpeechInk ?? this.scriptSpeechInk,
+    scriptNoteFill: scriptNoteFill ?? this.scriptNoteFill,
+    scriptActionFill: scriptActionFill ?? this.scriptActionFill,
+    scriptActionInk: scriptActionInk ?? this.scriptActionInk,
+    historyMediumIcon: historyMediumIcon ?? this.historyMediumIcon,
+    historyPillAnswered: historyPillAnswered ?? this.historyPillAnswered,
+    historyPillUnanswered: historyPillUnanswered ?? this.historyPillUnanswered,
+    historyPillAppointment:
+        historyPillAppointment ?? this.historyPillAppointment,
+    historyPillInk: historyPillInk ?? this.historyPillInk,
+    historyEffectivenessAnswered:
+        historyEffectivenessAnswered ?? this.historyEffectivenessAnswered,
+    historyEffectivenessUnanswered:
+        historyEffectivenessUnanswered ?? this.historyEffectivenessUnanswered,
   );
 
   @override
@@ -570,6 +725,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       fieldHint: mix(fieldHint, other.fieldHint),
       fieldBorder: mix(fieldBorder, other.fieldBorder),
       nestedSurfaceFill: mix(nestedSurfaceFill, other.nestedSurfaceFill),
+      nestedFieldFill: mix(nestedFieldFill, other.nestedFieldFill),
       nestedSurfaceInk: mix(nestedSurfaceInk, other.nestedSurfaceInk),
       chipFill: mix(chipFill, other.chipFill),
       chipForeground: mix(chipForeground, other.chipForeground),
@@ -584,6 +740,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       sectionScripts: mix(sectionScripts, other.sectionScripts),
       sectionData: mix(sectionData, other.sectionData),
       sectionHistory: mix(sectionHistory, other.sectionHistory),
+      sectionHistoryInk: mix(sectionHistoryInk, other.sectionHistoryInk),
       headerChipFill: mix(headerChipFill, other.headerChipFill),
       headerChipForeground: mix(
         headerChipForeground,
@@ -595,7 +752,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
         other.headerBadgeForeground,
       ),
       headerForeground: mix(headerForeground, other.headerForeground),
-      navGradient: t < 0.5 ? navGradient : other.navGradient,
+      navBackground: mix(navBackground, other.navBackground),
       navForeground: mix(navForeground, other.navForeground),
       navSelectedFill: mix(navSelectedFill, other.navSelectedFill),
       navSelectedForeground: mix(
@@ -610,6 +767,16 @@ class AppPalette extends ThemeExtension<AppPalette> {
       todayForeground: mix(todayForeground, other.todayForeground),
       activityDot: mix(activityDot, other.activityDot),
       activityDotSelected: mix(activityDotSelected, other.activityDotSelected),
+      agendaSoftSurface: mix(agendaSoftSurface, other.agendaSoftSurface),
+      agendaInkPositive: mix(agendaInkPositive, other.agendaInkPositive),
+      agendaInkAlert: mix(agendaInkAlert, other.agendaInkAlert),
+      agendaInkWarning: mix(agendaInkWarning, other.agendaInkWarning),
+      agendaInkMuted: mix(agendaInkMuted, other.agendaInkMuted),
+      agendaMonthDotSelected: mix(
+        agendaMonthDotSelected,
+        other.agendaMonthDotSelected,
+      ),
+      agendaEventTagInk: mix(agendaEventTagInk, other.agendaEventTagInk),
       completedIcon: mix(completedIcon, other.completedIcon),
       pendingIcon: mix(pendingIcon, other.pendingIcon),
       accentFill: mix(accentFill, other.accentFill),
@@ -638,6 +805,29 @@ class AppPalette extends ThemeExtension<AppPalette> {
       scriptSurfaceFill: mix(scriptSurfaceFill, other.scriptSurfaceFill),
       scriptSurfaceInk: mix(scriptSurfaceInk, other.scriptSurfaceInk),
       scriptSpeechFill: mix(scriptSpeechFill, other.scriptSpeechFill),
+      scriptSpeechInk: mix(scriptSpeechInk, other.scriptSpeechInk),
+      scriptNoteFill: mix(scriptNoteFill, other.scriptNoteFill),
+      scriptActionFill: mix(scriptActionFill, other.scriptActionFill),
+      scriptActionInk: mix(scriptActionInk, other.scriptActionInk),
+      historyMediumIcon: mix(historyMediumIcon, other.historyMediumIcon),
+      historyPillAnswered: mix(historyPillAnswered, other.historyPillAnswered),
+      historyPillUnanswered: mix(
+        historyPillUnanswered,
+        other.historyPillUnanswered,
+      ),
+      historyPillAppointment: mix(
+        historyPillAppointment,
+        other.historyPillAppointment,
+      ),
+      historyPillInk: mix(historyPillInk, other.historyPillInk),
+      historyEffectivenessAnswered: mix(
+        historyEffectivenessAnswered,
+        other.historyEffectivenessAnswered,
+      ),
+      historyEffectivenessUnanswered: mix(
+        historyEffectivenessUnanswered,
+        other.historyEffectivenessUnanswered,
+      ),
     );
   }
 }

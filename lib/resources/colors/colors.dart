@@ -14,6 +14,7 @@ class AppColors {
   static const Color destructiveColor = Color(0xFF9F4C4C);
   static const Color whiteColor = Color(0xFFFFFFFF);
   static const Color textDarkColor = Color(0xFF000000);
+  static const Color leadAvatarSurface = Color(0xFF0B4F48);
 
   // Tonos auxiliares verificados de la capa semántica HADA.
   static const Color mutedLightColor = Color(0xB305645F);
@@ -21,11 +22,12 @@ class AppColors {
   static const Color fieldHintLight = Color(0xFF6F6F6F);
   static const Color fieldHintDark = Color(0xFFA3A3A3);
   static const Color chipBorderDark = Color(0xFF04403C);
-  static const Color sectionFollowUp = Color(0xFF96E3F4);
-  static const Color sectionDiscovery = Color(0xFFF7A8C4);
-  static const Color sectionScripts = Color(0xFFFFF18A);
-  static const Color sectionData = Color(0xFF8DE58A);
-  static const Color sectionHistory = Color(0xFF96C9F4);
+  static const Color sectionFollowUp = Color(0xFF95E8FF);
+  static const Color sectionDiscovery = Color(0xFF9AFF95);
+  static const Color sectionScripts = Color(0xFFFCFFA2);
+  static const Color sectionData = Color(0xFFFF98AE);
+  static const Color sectionHistory = Color(0xFFDAA0F0);
+  static const Color sectionHistoryInk = Color(0xFF66317A);
   static const Color activityDot = Color(0xFF368774);
   static const Color fieldErrorDark = Color(0xFFF3C9C9);
   static const Color panelSyncAlertDark = Color(0xFFFFD1D1);
@@ -47,6 +49,24 @@ class AppColors {
   static const Color scriptCheck = Color(0xFF006B61);
   static const Color scriptBenefitText = Color(0xFF243C32);
   static const Color scriptNoteText = Color(0xFFFFFBC6);
+
+  // Colores semánticos del historial de interacciones.
+  static const Color historyMediumIcon = Color(0xFFD98121);
+  static const Color historyPillAnswered = Color(0xFF57A284);
+  static const Color historyPillAnsweredDark = Color(0xFF5CC49B);
+  static const Color historyPillUnanswered = Color(0xFF9F4C4C);
+  static const Color historyPillUnansweredDark = Color(0xFFE57575);
+  static const Color historyPillAppointment = Color(0xFF439FA9);
+  static const Color historyPillAppointmentDark = Color(0xFF4AC4D2);
+  static const Color historyEffectivenessAnswered = Color(0xFF42DE4D);
+  static const Color historyEffectivenessUnanswered = Color(0xFFFF5757);
+
+  // Paleta de la agenda.
+  static const Color agendaInkPositive = Color(0xFF92FFB2);
+  static const Color agendaInkAlert = Color(0xFFFFAB9F);
+  static const Color agendaInkWarning = Color(0xFFFFF582);
+  static const Color agendaInkMuted = Color(0xFFDDDDDD);
+  static const Color agendaMonthDotSelected = Color(0xFFF8DB9D);
 
   static const Color lightAlternateSurface = Color(0xFFD4F5EA);
   static const Color darkPrimaryInk = Color(0xFF7FD1C7);
@@ -79,11 +99,11 @@ class AppColors {
 
   // Colores semánticos de los estatus de prospecto. Se usan en las etiquetas
   // de las tarjetas y en los chips de estatus de Mis prospectos.
-  static const Color prospectStatusNew = Color(0xFF61DDFF);
+  static const Color prospectStatusNew = Color(0xFF4DD8FF);
   static const Color prospectStatusNegotiation = Color(0xFFFFA389);
   static const Color prospectStatusQuote = Color(0xFFB69AFF);
   static const Color prospectStatusFollowUp = Color(0xFFFFFCA8);
-  static const Color prospectStatusContacted = Color(0xFFFF98DD);
+  static const Color prospectStatusContacted = Color(0xFFF8A5FF);
   static const Color prospectStatusSale = Color(0xFF9BFF92);
   static const Color prospectStatusOverdue = Color(0xFFFFA3A6);
   static const Color prospectStatusOverdueInk = Color.fromARGB(
@@ -92,14 +112,14 @@ class AppColors {
     233,
     233,
   );
-  static const Color prospectTagReactivation = Color.fromARGB(
-    255,
-    42,
-    102,
-    255,
-  );
+  static const Color prospectTagReactivation = Color(0xFF116DF6);
   static const Color prospectTagReactivationInk = Color(0xFFFFFFFF);
-  static const Color prospectTagClient = Color(0xFFFFD86B);
+  static const Color prospectTagWarm = Color(0xFFFFB730);
+  static const Color prospectTagHot = Color(0xFFFF535C);
+  static const Color prospectTagCold = Color(0xFF25C3E0);
+  static const Color prospectTagSchedule = Color(0xFF95FFE1);
+  static const Color prospectTagOverdue = Color(0xFFFF9FA4);
+  static const Color prospectTagClient = Color(0xFFFFD343);
   static const Color prospectTagClientInk = Color(0xFF332600);
   static const Color prospectClientAvatarBorder = Color(0xFFFFD86B);
   static const Color prospectActionCall = Color.fromARGB(255, 255, 221, 119);
@@ -132,6 +152,10 @@ class AppColors {
   static const Color notificationMediumEmail = Color(0xFFE58BE8);
   static const Color notificationUnread = Color(0xFF78F0A1);
   static const Color notificationDismissBackground = Color(0xFFB94D52);
+  static const Color noticeActionFill = Color(0xFF4AA3AD);
+  static const Color noticePrimaryActionFill = Color(0xFF0096CD);
+  static const Color noticePrimaryActionDoneFill = Color(0xFF5A7DC3);
+  static const Color noticePrimaryActionDoneInk = Color(0xFFAAEDFF);
 
   // Paleta compartida por el detalle del prospecto y sus formularios. Estos
   // colores no dependen del brillo del tema: son las "hojas" claras sobre las

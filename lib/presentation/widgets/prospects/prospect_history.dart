@@ -4,6 +4,8 @@ import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_call_
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_detail_widgets.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
@@ -25,97 +27,105 @@ class ProspectHistory extends StatelessWidget {
     this.sessionEntries = const [],
   });
 
-  static const _panelColor = Color(0xFF713080);
-  static const _fieldColor = Color(0xFF9139A8);
-
   String _date(DateTime value) =>
       '${value.day.toString().padLeft(2, '0')}/'
       '${value.month.toString().padLeft(2, '0')}/${value.year}';
 
-  Widget _summaryField(String label, String value) => Padding(
-    padding: const EdgeInsets.only(bottom: 7),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: const TextStyle(fontSize: 13)),
-        const SizedBox(height: 2),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-          decoration: BoxDecoration(
-            color: _fieldColor,
-            borderRadius: BorderRadius.circular(7),
-          ),
-          child: Text(
-            value,
-            style: const TextStyle(color: Colors.white, fontSize: 15),
-          ),
+  Widget _summaryField(BuildContext context, String label, String value) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.x2),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              style: AppTypography.label.copyWith(
+                color: AppPalette.of(context).nestedSurfaceInk,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.x1),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(AppSpacing.x2),
+              decoration: BoxDecoration(
+                color: AppPalette.of(context).nestedFieldFill,
+                borderRadius: BorderRadius.circular(AppSpacing.radius8),
+              ),
+              child: Text(
+                value,
+                style: AppTypography.body.copyWith(
+                  color: AppPalette.of(context).nestedSurfaceInk,
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+      );
 
   Widget _emailHistory(BuildContext context) {
     final palette = AppPalette.of(context);
     return ProspectDetailPanel(
       title: 'Historial de correos',
-      headerColor: _panelColor,
-      bodyColor: _panelColor,
+      headerColor: palette.panelBodyFill,
+      bodyColor: palette.panelBodyFill,
       nested: true,
       initiallyExpanded: true,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(9),
+        padding: const EdgeInsets.all(AppSpacing.x2),
         decoration: BoxDecoration(
           color: palette.nestedSurfaceFill,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppSpacing.radius12),
         ),
         child: Column(
           children: emails
               .map(
                 (email) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.x2),
                   child: Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(9),
+                    padding: const EdgeInsets.all(AppSpacing.x3),
                     decoration: BoxDecoration(
-                      color: palette.nestedSurfaceFill,
-                      borderRadius: BorderRadius.circular(9),
+                      color: palette.nestedFieldFill,
+                      borderRadius: BorderRadius.circular(AppSpacing.radius12),
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Icon(
                           Icons.mail_outline,
-                          color: palette.nestedSurfaceInk,
-                          size: 20,
+                          color: palette.onSurface,
+                          size: AppSpacing.icon20,
                         ),
-                        const SizedBox(width: 7),
+                        const SizedBox(width: AppSpacing.x2),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 email.templateName,
-                                style: TextStyle(
-                                  fontFamily: 'BebasNeue',
-                                  fontSize: 14,
-                                  color: palette.nestedSurfaceInk,
+                                style: AppTypography.bodyStrong.copyWith(
+                                  color: palette.onSurface,
                                 ),
                               ),
                               Text(
                                 email.description,
-                                style: const TextStyle(fontSize: 13),
+                                style: AppTypography.bodySmall.copyWith(
+                                  color: palette.nestedSurfaceInk,
+                                ),
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(width: 5),
+                        const SizedBox(width: AppSpacing.x2),
                         Text(
                           '${_date(email.sentAt)}\n${email.sentAt.hour.toString().padLeft(2, '0')}:'
                           '${email.sentAt.minute.toString().padLeft(2, '0')}',
                           textAlign: TextAlign.end,
-                          style: const TextStyle(fontSize: 9),
+                          style: AppTypography.caption.copyWith(
+                            color: palette.mutedInk,
+                            fontSize: 10,
+                          ),
                         ),
                       ],
                     ),
@@ -128,71 +138,78 @@ class ProspectHistory extends StatelessWidget {
     );
   }
 
-  Color _hourColor(int weekday, int hour) {
+  Color _hourColor(BuildContext context, int weekday, int hour) {
     for (final entry in callHours) {
       if (entry.weekday == weekday && entry.hour == hour) {
         return entry.status == ProspectCallHourStatus.answered
-            ? AppColors.prospectCallAnswered
-            : AppColors.prospectCallUnanswered;
+            ? AppPalette.of(context).historyEffectivenessAnswered
+            : AppPalette.of(context).historyEffectivenessUnanswered;
       }
     }
-    return _fieldColor;
+    return AppPalette.of(context).nestedFieldFill;
   }
 
   Widget _legend(Color color, String label) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Container(width: 11, height: 11, color: color),
-      const SizedBox(width: 4),
-      Text(label, style: const TextStyle(fontSize: 12)),
+      Container(width: AppSpacing.x3, height: AppSpacing.x3, color: color),
+      const SizedBox(width: AppSpacing.x1),
+      Text(label, style: AppTypography.caption),
     ],
   );
 
   Widget _callHistory(BuildContext context) {
     const days = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa', 'Do'];
+    final palette = AppPalette.of(context);
     return ProspectDetailPanel(
       title: 'Historial de llamadas por horario',
-      headerColor: _panelColor,
-      bodyColor: _panelColor,
+      headerColor: palette.panelBodyFill,
+      bodyColor: palette.panelBodyFill,
       nested: true,
       initiallyExpanded: true,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(8, 9, 8, 10),
+        padding: const EdgeInsets.all(AppSpacing.x2),
         decoration: BoxDecoration(
-          color: AppPalette.of(context).nestedSurfaceFill,
-          borderRadius: BorderRadius.circular(10),
+          color: palette.nestedSurfaceFill,
+          borderRadius: BorderRadius.circular(AppSpacing.radius12),
         ),
         child: Column(
           children: [
             Row(
               children: [
-                _periodLabel('2026'),
-                const SizedBox(width: 6),
-                _periodLabel('Octubre'),
-                const SizedBox(width: 6),
+                _periodLabel(context, '2026'),
+                const SizedBox(width: AppSpacing.x2),
+                _periodLabel(context, 'Octubre'),
+                const SizedBox(width: AppSpacing.x2),
                 Expanded(
                   child: Container(
-                    height: 39,
+                    height: AppSpacing.x10,
                     decoration: BoxDecoration(
-                      color: _fieldColor,
-                      borderRadius: BorderRadius.circular(8),
+                      color: palette.nestedFieldFill,
+                      borderRadius: BorderRadius.circular(AppSpacing.radius8),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        Icon(Icons.chevron_left, color: Colors.white, size: 20),
+                        Icon(
+                          Icons.chevron_left,
+                          color: palette.nestedSurfaceInk,
+                          size: AppSpacing.icon20,
+                        ),
                         Flexible(
                           child: Text(
                             'Semana 12 - 18',
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(color: Colors.white, fontSize: 13),
+                            style: AppTypography.label.copyWith(
+                              color: palette.nestedSurfaceInk,
+                            ),
                           ),
                         ),
                         Icon(
                           Icons.chevron_right,
-                          color: Colors.white,
-                          size: 20,
+                          color: palette.nestedSurfaceInk,
+                          size: AppSpacing.icon20,
                         ),
                       ],
                     ),
@@ -200,10 +217,13 @@ class ProspectHistory extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
-            const Text(
+            const SizedBox(height: AppSpacing.x2),
+            Text(
               'D Í A   D E   L A   S E M A N A',
-              style: TextStyle(fontSize: 8, letterSpacing: 1.5),
+              style: AppTypography.caption.copyWith(
+                color: palette.mutedInk,
+                fontSize: 10,
+              ),
             ),
             Row(
               children: [
@@ -213,7 +233,10 @@ class ProspectHistory extends StatelessWidget {
                     child: Text(
                       day,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 11),
+                      style: AppTypography.caption.copyWith(
+                        color: palette.nestedSurfaceInk,
+                        fontSize: 10,
+                      ),
                     ),
                   ),
                 ),
@@ -229,7 +252,10 @@ class ProspectHistory extends StatelessWidget {
                       child: Text(
                         hour.toString().padLeft(2, '0'),
                         textAlign: TextAlign.right,
-                        style: const TextStyle(fontSize: 10),
+                        style: AppTypography.caption.copyWith(
+                          color: palette.mutedInk,
+                          fontSize: 10,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -239,7 +265,7 @@ class ProspectHistory extends StatelessWidget {
                           height: 17,
                           margin: const EdgeInsets.only(right: 2),
                           decoration: BoxDecoration(
-                            color: _hourColor(weekday, hour),
+                            color: _hourColor(context, weekday, hour),
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -247,15 +273,15 @@ class ProspectHistory extends StatelessWidget {
                   ],
                 ),
               ),
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.x2),
             Wrap(
               alignment: WrapAlignment.center,
               spacing: 15,
               runSpacing: 5,
               children: [
-                _legend(AppColors.prospectCallAnswered, 'Atendida'),
-                _legend(AppColors.prospectCallUnanswered, 'Rechazada'),
-                _legend(_fieldColor, 'Sin actividad'),
+                _legend(palette.historyEffectivenessAnswered, 'Atendida'),
+                _legend(palette.historyEffectivenessUnanswered, 'Rechazada'),
+                _legend(palette.nestedFieldFill, 'Sin actividad'),
               ],
             ),
           ],
@@ -264,109 +290,131 @@ class ProspectHistory extends StatelessWidget {
     );
   }
 
-  Widget _periodLabel(String text) => Container(
-    height: 39,
-    padding: const EdgeInsets.symmetric(horizontal: 8),
+  Widget _periodLabel(BuildContext context, String text) => Container(
+    height: AppSpacing.x10,
+    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x2),
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: _fieldColor,
-      borderRadius: BorderRadius.circular(8),
+      color: AppPalette.of(context).nestedFieldFill,
+      borderRadius: BorderRadius.circular(AppSpacing.radius8),
     ),
     child: Text(
       text,
-      style: const TextStyle(color: Colors.white, fontSize: 13),
+      style: AppTypography.label.copyWith(
+        color: AppPalette.of(context).nestedSurfaceInk,
+      ),
     ),
   );
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      ProspectDetailPanel(
-        title: 'Historial de comentarios',
-        headerColor: _panelColor,
-        bodyColor: _panelColor,
-        nested: true,
-        initiallyExpanded: true,
-        child: Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: AppPalette.of(context).nestedSurfaceFill,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Column(
-            children: [
-              for (var index = 0; index < comments.length; index++) ...[
-                ProspectHistoryCommentCard(comment: comments[index]),
-                if (index < comments.length - 1) const SizedBox(height: 9),
-              ],
-            ],
-          ),
-        ),
-      ),
-      const SizedBox(height: 10),
-      ProspectDetailPanel(
-        title: 'Resumen de discovery',
-        headerColor: _panelColor,
-        bodyColor: _panelColor,
-        nested: true,
-        initiallyExpanded: true,
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(8, 8, 8, 2),
-          decoration: BoxDecoration(
-            color: AppPalette.of(context).nestedSurfaceFill,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Column(
-            children: [
-              _summaryField('Decisión', discoverySummary.decision),
-              _summaryField('Disposición', discoverySummary.disposition),
-              _summaryField('Dinero', discoverySummary.money),
-              _summaryField('Pasó a TO', discoverySummary.transferredTo),
-              _summaryField('Discovery Completo', discoverySummary.completed),
-            ],
-          ),
-        ),
-      ),
-      const SizedBox(height: 10),
-      _emailHistory(context),
-      const SizedBox(height: 10),
-      if (calls.isNotEmpty) ...[
-        ProspectCallHistoryPanel(calls: calls, loading: false),
-        const SizedBox(height: 10),
-      ],
-      _callHistory(context),
-      if (sessionEntries.isNotEmpty) ...[
-        const SizedBox(height: 10),
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return Column(
+      children: [
         ProspectDetailPanel(
-          title: 'Registros de esta sesión',
-          headerColor: _panelColor,
-          bodyColor: _panelColor,
+          title: 'Historial de comentarios',
+          headerColor: palette.panelBodyFill,
+          bodyColor: palette.panelBodyFill,
           nested: true,
+          initiallyExpanded: true,
           child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(AppSpacing.x2),
             decoration: BoxDecoration(
-              color: AppPalette.of(context).nestedSurfaceFill,
-              borderRadius: BorderRadius.circular(10),
+              color: palette.nestedSurfaceFill,
+              borderRadius: BorderRadius.circular(AppSpacing.radius12),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: sessionEntries
-                  .map((entry) => Text('• $entry'))
-                  .toList(),
+              children: [
+                for (var index = 0; index < comments.length; index++) ...[
+                  ProspectHistoryCommentCard(comment: comments[index]),
+                  if (index < comments.length - 1)
+                    const SizedBox(height: AppSpacing.x2),
+                ],
+              ],
             ),
           ),
         ),
+        const SizedBox(height: AppSpacing.x3),
+        ProspectDetailPanel(
+          title: 'Resumen de discovery',
+          headerColor: palette.panelBodyFill,
+          bodyColor: palette.panelBodyFill,
+          nested: true,
+          initiallyExpanded: true,
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.x2,
+              AppSpacing.x2,
+              AppSpacing.x2,
+              0,
+            ),
+            decoration: BoxDecoration(
+              color: palette.nestedSurfaceFill,
+              borderRadius: BorderRadius.circular(AppSpacing.radius12),
+            ),
+            child: Column(
+              children: [
+                _summaryField(context, 'Decisión', discoverySummary.decision),
+                _summaryField(
+                  context,
+                  'Disposición',
+                  discoverySummary.disposition,
+                ),
+                _summaryField(context, 'Dinero', discoverySummary.money),
+                _summaryField(
+                  context,
+                  'Pasó a TO',
+                  discoverySummary.transferredTo,
+                ),
+                _summaryField(
+                  context,
+                  'Discovery Completo',
+                  discoverySummary.completed,
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.x3),
+        _emailHistory(context),
+        const SizedBox(height: AppSpacing.x3),
+        if (calls.isNotEmpty) ...[
+          ProspectCallHistoryPanel(calls: calls, loading: false),
+          const SizedBox(height: AppSpacing.x3),
+        ],
+        _callHistory(context),
+        if (sessionEntries.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.x3),
+          ProspectDetailPanel(
+            title: 'Registros de esta sesión',
+            headerColor: palette.panelBodyFill,
+            bodyColor: palette.panelBodyFill,
+            nested: true,
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(AppSpacing.x2),
+              decoration: BoxDecoration(
+                color: palette.nestedSurfaceFill,
+                borderRadius: BorderRadius.circular(AppSpacing.radius12),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: sessionEntries
+                    .map((entry) => Text('• $entry'))
+                    .toList(),
+              ),
+            ),
+          ),
+        ],
       ],
-    ],
-  );
+    );
+  }
 }
 
 class ProspectHistoryCommentCard extends StatelessWidget {
   const ProspectHistoryCommentCard({super.key, required this.comment});
   final ProspectHistoryComment comment;
-  static const _fieldColor = Color(0xFF9139A8);
   String _date(DateTime value) =>
       '${value.day.toString().padLeft(2, '0')}/'
       '${value.month.toString().padLeft(2, '0')}/${value.year}';
@@ -378,28 +426,35 @@ class ProspectHistoryCommentCard extends StatelessWidget {
         '${value.minute.toString().padLeft(2, '0')}$suffix';
   }
 
-  Widget _resultBadge(ProspectContactResult result) {
+  Widget _resultBadge(BuildContext context, ProspectContactResult result) {
+    final palette = AppPalette.of(context);
     final (label, color) = switch (result) {
-      ProspectContactResult.answered => ('Contestó', const Color(0xFF83F58F)),
+      ProspectContactResult.answered => (
+        'Contestó',
+        palette.historyPillAnswered,
+      ),
       ProspectContactResult.unanswered => (
-        'No Contestó',
-        const Color(0xFFFF9CA2),
+        'No contestó',
+        palette.historyPillUnanswered,
       ),
       ProspectContactResult.appointment => (
         'Cita programada',
-        const Color(0xFF8EE9F5),
+        palette.historyPillAppointment,
       ),
     };
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.x3,
+        vertical: AppSpacing.x1,
+      ),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
         label,
-        style: const TextStyle(fontSize: 13, color: AppColors.textDarkColor),
+        style: AppTypography.label.copyWith(color: palette.historyPillInk),
       ),
     );
   }
@@ -407,27 +462,26 @@ class ProspectHistoryCommentCard extends StatelessWidget {
   Widget _commentCard(BuildContext context, ProspectHistoryComment comment) =>
       Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(8, 10, 8, 7),
+        padding: const EdgeInsets.all(AppSpacing.x3),
         decoration: BoxDecoration(
-          color: AppPalette.of(context).nestedSurfaceFill,
-          borderRadius: BorderRadius.circular(11),
+          color: AppPalette.of(context).nestedFieldFill,
+          borderRadius: BorderRadius.circular(AppSpacing.radius12),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Wrap(
               alignment: WrapAlignment.end,
-              spacing: 4,
-              runSpacing: 4,
+              spacing: AppSpacing.x1,
+              runSpacing: AppSpacing.x1,
               children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 6,
-                    vertical: 4,
-                  ),
+                  width: AppSpacing.x7,
+                  height: AppSpacing.x7,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.prospectCallHighlight,
-                    borderRadius: BorderRadius.circular(14),
+                    color: AppPalette.of(context).historyMediumIcon,
+                    shape: BoxShape.circle,
                   ),
                   child: Icon(
                     switch (comment.medium) {
@@ -437,33 +491,30 @@ class ProspectHistoryCommentCard extends StatelessWidget {
                       'telefono' => Iconsax.call_calling_copy,
                       _ => Icons.message_outlined,
                     },
-                    size: 15,
-                    color: AppColors.textDarkColor,
+                    size: AppSpacing.icon16,
+                    color: AppColors.whiteColor,
                   ),
                 ),
-                ...comment.results.map(_resultBadge),
+                ...comment.results.map(
+                  (result) => _resultBadge(context, result),
+                ),
               ],
             ),
-            const SizedBox(height: 7),
-            Container(
+            const SizedBox(height: AppSpacing.x2),
+            SizedBox(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              decoration: BoxDecoration(
-                color: _fieldColor,
-                borderRadius: BorderRadius.circular(7),
-              ),
               child: Text(
                 comment.comment,
-                style: const TextStyle(color: Colors.white, fontSize: 16),
+                style: AppTypography.body.copyWith(
+                  color: AppPalette.of(context).nestedSurfaceInk,
+                ),
               ),
             ),
-            const SizedBox(height: 3),
+            const SizedBox(height: AppSpacing.x1),
             Text(
               '${_date(comment.createdAt)}   ${_time(comment.createdAt)}',
-              style: TextStyle(
-                fontSize: 13,
-                color: AppPalette.of(context).nestedSurfaceInk,
-                fontWeight: FontWeight.w600,
+              style: AppTypography.caption.copyWith(
+                color: AppPalette.of(context).mutedInk,
               ),
             ),
           ],

@@ -175,8 +175,8 @@ void main() {
           expect(
             find.text(
               expected.length == 1
-                  ? 'MOSTRANDO 1 PROSPECTO'
-                  : 'MOSTRANDO ${expected.length} PROSPECTOS',
+                  ? 'Mostrando 1 prospecto'
+                  : 'Mostrando ${expected.length} prospectos',
             ),
             findsOneWidget,
           );
@@ -184,7 +184,7 @@ void main() {
           expect(chip.onDeleted, isNotNull);
           chip.onDeleted!();
           await tester.pumpAndSettle();
-          expect(find.text('MOSTRANDO 3 PROSPECTOS'), findsOneWidget);
+          expect(find.text('Mostrando 3 prospectos'), findsOneWidget);
           await tester.tap(find.bySemanticsLabel('Inicio').last);
           await tester.pumpAndSettle();
         }

@@ -10,20 +10,25 @@ class ProspectTag extends StatelessWidget {
     required this.label,
     required this.background,
     required this.foreground,
+    this.compact = false,
   });
 
   final String label;
   final Color background;
   final Color foreground;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: AppSpacing.x2,
-      vertical: AppSpacing.x1,
+    padding: EdgeInsets.symmetric(
+      horizontal: compact ? AppSpacing.x1 : AppSpacing.x2,
+      vertical: compact ? 0 : AppSpacing.x1,
     ),
-    color: background,
-    child: Text(label, style: AppTypography.tag.copyWith(color: foreground)),
+    decoration: BoxDecoration(
+      color: background,
+      borderRadius: BorderRadius.circular(AppSpacing.radius4),
+    ),
+    child: Text(label, style: AppTypography.chip.copyWith(color: foreground)),
   );
 }
 

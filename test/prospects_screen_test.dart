@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_filters.dart';
-import 'package:callerapp_frontend/resources/colors/prospect_tag_colors.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:callerapp_frontend/presentation/screens/main_screens/prospects_screen.dart';
 
@@ -34,7 +34,7 @@ void main() {
       final filters = ProspectFilters.forSeller();
       final count = demoProspects.where((p) => filters.matches(p, now)).length;
       expect(count, demoProspects.length);
-      expect(find.text('MOSTRANDO $count PROSPECTOS'), findsOneWidget);
+      expect(find.text('Mostrando $count prospectos'), findsOneWidget);
       expect(find.widgetWithText(InputChip, 'Por atender'), findsNothing);
       expect(
         find.byKey(const ValueKey('prospect-active-filters')),
@@ -95,11 +95,11 @@ void main() {
     tester,
   ) async {
     await openProspects(tester);
-    expect(find.text('MOSTRANDO 6 PROSPECTOS'), findsOneWidget);
+    expect(find.text('Mostrando 6 prospectos'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'maria');
     await tester.pumpAndSettle();
     expect(find.text('MARÍA JOSÉ SÁNCHEZ'), findsOneWidget);
-    expect(find.text('MOSTRANDO 1 PROSPECTO'), findsOneWidget);
+    expect(find.text('Mostrando 1 prospecto'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '9980000001');
     await tester.pumpAndSettle();
     expect(find.text('BETSUA'), findsOneWidget);
@@ -128,7 +128,7 @@ void main() {
     final defaultCount = demoProspects
         .where((p) => ProspectFilters.all().matches(p, now))
         .length;
-    expect(find.text('MOSTRANDO $defaultCount PROSPECTOS'), findsOneWidget);
+    expect(find.text('Mostrando $defaultCount prospectos'), findsOneWidget);
     await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Nuevo'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'Nuevo'));
@@ -139,7 +139,7 @@ void main() {
       find.widgetWithText(ChoiceChip, 'Nuevo'),
     );
     expect(statusChip.selected, isTrue);
-    expect(statusChip.selectedColor, ProspectTagColors.status('Nuevo'));
+    expect(statusChip.selectedColor, AppColors.primaryColor);
     expect(find.byKey(const ValueKey('prospect-active-filters')), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -243,7 +243,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('VER 1 RESULTADOS'));
     await tester.pumpAndSettle();
-    expect(find.text('MOSTRANDO 1 PROSPECTO'), findsOneWidget);
+    expect(find.text('Mostrando 1 prospecto'), findsOneWidget);
     final options = find.byTooltip(
       'Elegir medio de contacto para María José Sánchez',
     );

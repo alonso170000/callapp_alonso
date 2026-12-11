@@ -1,6 +1,6 @@
 import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_call_information.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -26,12 +26,16 @@ void main() {
 
     final values = tester
         .widgetList<Text>(find.byType(Text))
-        .where((text) => text.style?.color == AppColors.prospectFormFieldText)
+        .where(
+          (text) =>
+              text.style?.color == AppPalette.light.nestedSurfaceInk &&
+              text.style?.fontSize == 16,
+        )
         .toList();
-    expect(values, hasLength(5));
+    expect(values, hasLength(4));
     expect(
       values.every(
-        (text) => text.style?.color == AppColors.prospectFormFieldText,
+        (text) => text.style?.color == AppPalette.light.nestedSurfaceInk,
       ),
       isTrue,
     );

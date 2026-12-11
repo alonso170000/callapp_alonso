@@ -370,17 +370,17 @@ const demoInvestmentPurposeCallStep = CallScriptStep(
   instruction: '',
   responses: [
     CallScriptResponse(
-      label: 'INVERSIÓN',
+      label: 'Inversión',
       icon: CallScriptResponseIcon.investment,
       nextStep: demoInvestmentCallStep,
     ),
     CallScriptResponse(
-      label: 'VIVIENDA',
+      label: 'Vivienda',
       icon: CallScriptResponseIcon.housing,
       nextStep: demoHousingCallStep,
     ),
     CallScriptResponse(
-      label: 'RENTA',
+      label: 'Renta',
       icon: CallScriptResponseIcon.rental,
       nextStep: demoRentalCallStep,
     ),

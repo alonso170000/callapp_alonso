@@ -1,5 +1,6 @@
 import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
 
 import '../../../resources/styles/styles.dart';
@@ -25,11 +26,10 @@ class SearchSectionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             labelCase(title),
-            style: TextStyle(
-              fontFamily: 'BebasNeue',
-              fontSize: 22,
+            style: AppTypography.subtitle.copyWith(
               height: 1,
               color: colorScheme.primary,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),

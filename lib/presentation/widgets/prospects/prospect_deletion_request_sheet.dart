@@ -128,7 +128,7 @@ class _ProspectDeletionRequestSheetState
                   child: AppPressBounce(
                     child: TextButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('CANCELAR'),
+                      child: const Text('Cancelar'),
                     ),
                   ),
                 ),
@@ -139,7 +139,7 @@ class _ProspectDeletionRequestSheetState
                     child: FilledButton(
                       key: const ValueKey('submit-deletion-request'),
                       onPressed: _canSubmit ? _submit : null,
-                      child: const Text('SOLICITAR'),
+                      child: const Text('Solicitar'),
                     ),
                   ),
                 ),

@@ -25,7 +25,6 @@ class _AgendaFiltersSheetState extends State<AgendaFiltersSheet> {
     child: Text(
       label,
       style: const TextStyle(
-        fontFamily: 'SulphurPoint',
         fontSize: 19,
         fontWeight: FontWeight.w700,
       ),
@@ -36,7 +35,7 @@ class _AgendaFiltersSheetState extends State<AgendaFiltersSheet> {
     return CheckboxListTile(
       title: Text(
         label,
-        style: const TextStyle(fontFamily: 'SulphurPoint', fontSize: 16),
+        style: const TextStyle(fontSize: 16),
       ),
       value: selected,
       onChanged: (value) => setState(() => change(value!)),
@@ -87,7 +86,6 @@ class _AgendaFiltersSheetState extends State<AgendaFiltersSheet> {
                     'Filtros',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: 'SulphurPoint',
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                     ),
@@ -166,7 +164,6 @@ class _AgendaFiltersSheetState extends State<AgendaFiltersSheet> {
                               title: Text(
                                 entry.value,
                                 style: const TextStyle(
-                                  fontFamily: 'SulphurPoint',
                                   fontSize: 16,
                                 ),
                               ),

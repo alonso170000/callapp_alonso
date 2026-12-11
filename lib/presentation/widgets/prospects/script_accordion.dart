@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/models/guion_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_detail_widgets.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/script_step_view.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 class ScriptAccordion extends StatefulWidget {
   const ScriptAccordion({
@@ -67,18 +68,19 @@ class _ScriptAccordionState extends State<ScriptAccordion> {
     final paso = _currentId == null
         ? null
         : widget.guion.pasoPorId(_currentId!);
+    final palette = AppPalette.of(context);
     return ProspectDetailPanel(
       title: widget.guion.titulo,
-      headerColor: AppColors.scriptPanel,
-      bodyColor: AppColors.scriptPanel,
+      headerColor: palette.panelBodyFill,
+      bodyColor: palette.panelBodyFill,
       nested: true,
       initiallyExpanded: widget.index == 0,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+        padding: const EdgeInsets.all(AppSpacing.x3),
         decoration: BoxDecoration(
-          color: AppPalette.of(context).scriptSurfaceFill,
-          borderRadius: BorderRadius.circular(10),
+          color: palette.scriptSurfaceFill,
+          borderRadius: BorderRadius.circular(AppSpacing.radius12),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,11 +88,13 @@ class _ScriptAccordionState extends State<ScriptAccordion> {
             if (widget.guion.subtitulo case final subtitle?) ...[
               Text(
                 subtitle,
-                style: TextStyle(
-                  color: AppPalette.of(context).scriptSurfaceInk,
+                style: AppTypography.subtitle.copyWith(
+                  color: palette.scriptSurfaceInk,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.x2),
             ],
             if (paso == null)
               Center(

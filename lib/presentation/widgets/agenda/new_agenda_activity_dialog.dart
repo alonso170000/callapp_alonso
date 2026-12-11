@@ -291,7 +291,6 @@ class _NewAgendaActivityDialogState extends State<NewAgendaActivityDialog> {
                             : 'Editar actividad',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontFamily: 'SulphurPoint',
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
                         ),
@@ -356,7 +355,6 @@ class _NewAgendaActivityDialogState extends State<NewAgendaActivityDialog> {
                             widget.activity != null
                                 ? 'El tipo de actividad no puede cambiarse después de crearla.'
                                 : 'El tipo de actividad está fijado como seguimiento.',
-                            style: const TextStyle(fontFamily: 'SulphurPoint'),
                           ),
                         ),
                       _FieldLabel(
@@ -453,7 +451,6 @@ class _NewAgendaActivityDialogState extends State<NewAgendaActivityDialog> {
                         minLines: 2,
                         maxLines: 4,
                         style: const TextStyle(
-                          fontFamily: 'SulphurPoint',
                           color: AppColors.homeBackground,
                         ),
                         decoration: _fieldDecoration,
@@ -514,12 +511,12 @@ const _fieldDecoration = InputDecoration(
 
 class _FieldLabel extends StatelessWidget {
   final String text;
-  const _FieldLabel(this.text);
+  const _FieldLabel(this.text); 
 
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 10, bottom: 4),
-    child: Text(text, style: const TextStyle(fontFamily: 'SulphurPoint')),
+    child: Text(text, style: const TextStyle(fontSize: 12)),
   );
 }
 

@@ -45,7 +45,8 @@ import 'package:callerapp_frontend/services/data_change_bus.dart';
 import 'package:callerapp_frontend/data/local/pending_operations_store.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
-import 'package:callerapp_frontend/resources/styles/styles.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_bottom_sheet.dart';
 
@@ -179,30 +180,28 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
     final palette = AppPalette.of(context);
     return Expanded(
       child: SizedBox(
-        height: 48,
+        height: 56,
         child: AppPressBounce(
           enabled: onPressed != null,
           child: IconButton.filledTonal(
             tooltip: label,
             style: IconButton.styleFrom(
-              backgroundColor: palette.secondaryActionForeground.withValues(
-                alpha: 0.2,
-              ),
-              foregroundColor: palette.secondaryActionForeground.withValues(
-                alpha: 0.7,
-              ),
+              backgroundColor: palette.brandFill,
+              disabledBackgroundColor: palette.brandFill.withValues(alpha: .5),
+              foregroundColor: palette.onBrand,
+              disabledForegroundColor: palette.onBrand.withValues(alpha: .5),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppSpacing.radius16),
               ),
             ),
             onPressed: onPressed,
             icon: busy
                 ? const SizedBox(
-                    width: 22,
-                    height: 22,
+                    width: AppSpacing.icon24,
+                    height: AppSpacing.icon24,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : Icon(icon, size: 30),
+                : Icon(icon, size: AppSpacing.icon24),
           ),
         ),
       ),
@@ -215,7 +214,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
       return Expanded(
         flex: 2,
         child: SizedBox(
-          height: 54,
+          height: 80,
           child: Semantics(
             label: 'Cargando canal de contacto',
             button: true,
@@ -223,10 +222,23 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
             child: AppPressBounce(
               enabled: false,
               child: FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: palette.brandDeep,
+                  disabledBackgroundColor: palette.brandDeep,
+                  foregroundColor: palette.onBrand,
+                  disabledForegroundColor: palette.onBrand,
+                  padding: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSpacing.radius16),
+                  ),
+                  textStyle: AppTypography.label.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 onPressed: null,
                 child: const SizedBox(
-                  width: 20,
-                  height: 20,
+                  width: AppSpacing.icon24,
+                  height: AppSpacing.icon24,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
               ),
@@ -239,25 +251,33 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
       return Expanded(
         flex: 2,
         child: SizedBox(
-          height: 54,
+          height: 80,
           child: AppPressBounce(
             child: FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: palette.brandFill,
+                backgroundColor: palette.brandDeep,
+                disabledBackgroundColor: palette.brandDeep,
                 foregroundColor: palette.onBrand,
+                disabledForegroundColor: palette.onBrand,
                 padding: EdgeInsets.zero,
-                shape: appButtonShape(),
-                textStyle: appButtonTextStyle,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppSpacing.radius16),
+                ),
+                textStyle: AppTypography.label.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               onPressed: _openProspectData,
-              child: const Column(
+              child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Iconsax.profile_tick_copy, size: 25),
-                  SizedBox(height: 2),
+                  Icon(Iconsax.profile_tick_copy, size: AppSpacing.icon24),
+                  const SizedBox(height: AppSpacing.x2),
                   Text(
                     'Completar datos',
-                    style: TextStyle(fontFamily: 'SulphurPoint', fontSize: 12),
+                    style: AppTypography.label.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ],
               ),
@@ -273,7 +293,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
     final button = Expanded(
       flex: 2,
       child: SizedBox(
-        height: 54,
+        height: 72,
         child: Semantics(
           label: '${medium.actionLabel} a ${_prospect.name}',
           button: true,
@@ -282,11 +302,17 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
             enabled: enabled,
             child: FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: palette.brandFill,
+                backgroundColor: palette.brandDeep,
+                disabledBackgroundColor: palette.brandDeep,
                 foregroundColor: palette.onBrand,
+                disabledForegroundColor: palette.onBrand,
                 padding: EdgeInsets.zero,
-                shape: appButtonShape(),
-                textStyle: appButtonTextStyle,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppSpacing.radius16),
+                ),
+                textStyle: AppTypography.label.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               onPressed: enabled ? () => _runMediumAction(medium) : null,
               child: Column(
@@ -299,13 +325,12 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   else
-                    Icon(medium.icon, size: 25),
-                  const SizedBox(height: 2),
+                    Icon(medium.icon, size: AppSpacing.icon24),
+                  const SizedBox(height: AppSpacing.x2),
                   Text(
                     medium.actionLabel,
-                    style: const TextStyle(
-                      fontFamily: 'SulphurPoint',
-                      fontSize: 13,
+                    style: AppTypography.label.copyWith(
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
@@ -530,7 +555,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
     final activity = AgendaActivity(
       prospectId: _prospect.id,
       type: 'seguimiento',
-      title: 'SEGUIMIENTO',
+      title: 'Seguimiento',
       prospect: _prospect.name,
       description: 'Seguimiento agendado',
       date: scheduled,
@@ -986,7 +1011,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
           key: ValueKey(section.label),
           title: title ?? section.title,
           headerColor: palette.panelHeaderFill,
-          bodyColor: palette.panelBodyFill,
+          bodyColor: palette.panelHeaderFill,
           initiallyExpanded:
               section == ProspectSection.followUp || revision > 0,
           expansionRevision: revision,
@@ -1198,32 +1223,30 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
       builder: (sheetContext) => SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 18),
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
+              Text(
                 'Cambios pendientes',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: 'SulphurPoint',
-                  fontSize: 22,
+                style: AppTypography.title.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSpacing.x2),
               Text(
                 'Tienes cambios sin guardar en: $_dirtyFormLabels.',
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: AppSpacing.x2),
               const Text(
                 '¿Deseas salir y descartarlos?',
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: AppSpacing.x5),
               Row(
                 children: [
                   Expanded(
@@ -1242,7 +1265,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
                         onPressed: () => Navigator.pop(sheetContext, true),
                         child: const Text(
                           'SALIR SIN GUARDAR',
-                          style: TextStyle(fontSize: 18),
+                          style: AppTypography.button,
                         ),
                       ),
                     ),
@@ -1266,257 +1289,245 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
     final palette = AppPalette.of(context);
     final activeCall = _callSession.activeCall;
     final callVerified = activeCall?.verified == true;
-    return Theme(
-      data: Theme.of(context).copyWith(
-        textTheme: Theme.of(context).textTheme
-            .apply(fontFamily: 'SulphurPoint'),
-        filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            textStyle: const TextStyle(fontFamily: 'BebasNeue', fontSize: 18),
-          ),
+    return PopScope(
+      canPop: _allowDirtyPop || (!_requiresFollowUp && !_hasDirtyForms),
+      onPopInvokedWithResult: _handlePendingCallExit,
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle(
+          statusBarColor: palette.brandFill,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
         ),
-      ),
-      child: PopScope(
-        canPop: _allowDirtyPop || (!_requiresFollowUp && !_hasDirtyForms),
-        onPopInvokedWithResult: _handlePendingCallExit,
-        child: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle(
-            statusBarColor: palette.brandFill,
-            statusBarIconBrightness: Brightness.light,
-            statusBarBrightness: Brightness.dark,
-          ),
-          child: Scaffold(
-            backgroundColor: Theme.of(context).colorScheme.surface,
-            bottomNavigationBar: _viewingCompletedFollowUp
-                ? null
-                : SafeArea(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(30, 10, 30, 16),
-                      child: Row(
-                        children: [
-                          _actionButton(
-                            'Correos prediseñados',
-                            Iconsax.sms_copy,
-                            _sendingEmail ? () {} : _openEmailOptions,
-                          ),
-                          const SizedBox(width: 7),
-                          _actionButton(
-                            _prospect.isClient
-                                ? 'Este prospecto ya es cliente'
-                                : 'Convertir en cliente',
-                            Iconsax.profile_tick_copy,
-                            _convertingClient ? null : _convertToClient,
-                            busy: _convertingClient,
-                          ),
-                          const SizedBox(width: 7),
-                          _primaryAction(palette),
-                          const SizedBox(width: 7),
-                          _actionButton(
-                            _prospect.status.toLowerCase() == 'por eliminar'
-                                ? 'Eliminación solicitada'
-                                : 'Solicitar eliminación',
-                            Iconsax.profile_delete_copy,
-                            _requestingDeletion ||
-                                    _prospect.status.toLowerCase() ==
-                                        'por eliminar'
-                                ? null
-                                : _requestDeletion,
-                            busy: _requestingDeletion,
-                          ),
-                        ],
-                      ),
+        child: Scaffold(
+          backgroundColor: Theme.of(context).colorScheme.surface,
+          bottomNavigationBar: _viewingCompletedFollowUp
+              ? null
+              : SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                    child: Row(
+                      children: [
+                        _actionButton(
+                          'Correos prediseñados',
+                          Iconsax.sms_copy,
+                          _sendingEmail ? () {} : _openEmailOptions,
+                        ),
+                        const SizedBox(width: AppSpacing.x2),
+                        _actionButton(
+                          _prospect.isClient
+                              ? 'Este prospecto ya es cliente'
+                              : 'Convertir en cliente',
+                          Iconsax.profile_tick_copy,
+                          _convertingClient ? null : _convertToClient,
+                          busy: _convertingClient,
+                        ),
+                        const SizedBox(width: AppSpacing.x2),
+                        _primaryAction(palette),
+                        const SizedBox(width: AppSpacing.x2),
+                        _actionButton(
+                          _prospect.status.toLowerCase() == 'por eliminar'
+                              ? 'Eliminación solicitada'
+                              : 'Solicitar eliminación',
+                          Iconsax.profile_delete_copy,
+                          _requestingDeletion ||
+                                  _prospect.status.toLowerCase() ==
+                                      'por eliminar'
+                              ? null
+                              : _requestDeletion,
+                          busy: _requestingDeletion,
+                        ),
+                      ],
                     ),
                   ),
-            body: ColoredBox(
-              color: palette.brandFill,
-              child: SafeArea(
-                child: ColoredBox(
-                  color: Theme.of(context).colorScheme.surface,
-                  child: Column(
-                    children: [
-                      if (callVerified)
-                        CallRegistrationBar(
-                          name: activeCall!.prospect.name,
-                          onRegister: _finishCall,
-                          onDiscard: () => _callSession.cancel(),
-                        ),
-                      ProspectDetailHeader(
-                        prospect: p,
-                        selected: _selected,
-                        onToggle: _toggleSection,
-                        onScheduleFollowUp:
-                            _activityContextResolved &&
-                                _pendingFollowUpActivity == null &&
-                                p.id != null
-                            ? _scheduleFollowUp
-                            : null,
+                ),
+          body: ColoredBox(
+            color: palette.brandFill,
+            child: SafeArea(
+              child: ColoredBox(
+                color: Theme.of(context).colorScheme.surface,
+                child: Column(
+                  children: [
+                    if (callVerified)
+                      CallRegistrationBar(
+                        name: activeCall!.prospect.name,
+                        onRegister: _finishCall,
+                        onDiscard: () => _callSession.cancel(),
                       ),
-                      Expanded(
-                        child: RefreshIndicator(
-                          notificationPredicate: (notification) =>
-                              p.id != null &&
-                              _commentsKey.currentState != null &&
-                              notification.depth == 0,
-                          onRefresh: _refreshDetail,
-                          child: SingleChildScrollView(
-                            physics: const AlwaysScrollableScrollPhysics(
-                              parent: BouncingScrollPhysics(),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(14),
-                              child: Column(
-                                children: [
-                                  _section(
-                                    ProspectSection.followUp,
-                                    ProspectFollowUpForm(
-                                      key: ValueKey(
-                                        'follow-up-${p.id}-${_sourceActivity?.id}-$_activityContextRevision',
-                                      ),
-                                      prospect: p,
-                                      telephoneCallCompleted:
-                                          _telephoneCallCompleted,
-                                      callInProgress: callVerified,
-                                      callResultRevision: _callResultRevision,
-                                      refreshRevision: _remoteRevision,
-                                      llamadaId: _lastCallId,
-                                      initialContactSuccess:
-                                          _telephoneCallSuccessful,
-                                      sourceActivity: _sourceActivity,
-                                      initialMedium:
-                                          widget.initialContactMedium,
-                                      loadActivities: widget.loadActivities,
-                                      onOpenActivity: _openActivity,
-                                      onMediumChanged: _resolvePrimaryMedium,
-                                      onPendingActivityChanged:
-                                          _pendingActivityChanged,
-                                      onDirtyChanged: (dirty) => _setFormDirty(
-                                        ProspectSection.followUp,
-                                        dirty,
-                                      ),
-                                      onSaved: (entry) {
-                                        unawaited(
-                                          NotificationService.instance
-                                              .cancelCallReminder(),
-                                        );
-                                        setState(() {
-                                          _history.insert(0, entry);
-                                          _telephoneCallCompleted = false;
-                                          _callRegistered = true;
-                                          _followUpSaved =
-                                              _sourceActivity != null;
-                                          _pendingReminderActivity = null;
-                                        });
-                                        _commentsKey.currentState?.refresh();
-                                        unawaited(_loadCalls());
-                                      },
-                                      onProspectUpdated: (updated) =>
-                                          setState(() => _prospect = updated),
-                                      readOnly: _formsReadOnly,
+                    ProspectDetailHeader(
+                      prospect: p,
+                      selected: _selected,
+                      onToggle: _toggleSection,
+                      onScheduleFollowUp:
+                          _activityContextResolved &&
+                              _pendingFollowUpActivity == null &&
+                              p.id != null
+                          ? _scheduleFollowUp
+                          : null,
+                    ),
+                    Expanded(
+                      child: RefreshIndicator(
+                        notificationPredicate: (notification) =>
+                            p.id != null &&
+                            _commentsKey.currentState != null &&
+                            notification.depth == 0,
+                        onRefresh: _refreshDetail,
+                        child: SingleChildScrollView(
+                          physics: const AlwaysScrollableScrollPhysics(
+                            parent: BouncingScrollPhysics(),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(AppSpacing.x4),
+                            child: Column(
+                              children: [
+                                _section(
+                                  ProspectSection.followUp,
+                                  ProspectFollowUpForm(
+                                    key: ValueKey(
+                                      'follow-up-${p.id}-${_sourceActivity?.id}-$_activityContextRevision',
                                     ),
-                                    title: _formsReadOnly
-                                        ? 'Seguimiento registrado'
+                                    prospect: p,
+                                    telephoneCallCompleted:
+                                        _telephoneCallCompleted,
+                                    callInProgress: callVerified,
+                                    callResultRevision: _callResultRevision,
+                                    refreshRevision: _remoteRevision,
+                                    llamadaId: _lastCallId,
+                                    initialContactSuccess:
+                                        _telephoneCallSuccessful,
+                                    sourceActivity: _sourceActivity,
+                                    initialMedium: widget.initialContactMedium,
+                                    loadActivities: widget.loadActivities,
+                                    onOpenActivity: _openActivity,
+                                    onMediumChanged: _resolvePrimaryMedium,
+                                    onPendingActivityChanged:
+                                        _pendingActivityChanged,
+                                    onDirtyChanged: (dirty) => _setFormDirty(
+                                      ProspectSection.followUp,
+                                      dirty,
+                                    ),
+                                    onSaved: (entry) {
+                                      unawaited(
+                                        NotificationService.instance
+                                            .cancelCallReminder(),
+                                      );
+                                      setState(() {
+                                        _history.insert(0, entry);
+                                        _telephoneCallCompleted = false;
+                                        _callRegistered = true;
+                                        _followUpSaved =
+                                            _sourceActivity != null;
+                                        _pendingReminderActivity = null;
+                                      });
+                                      _commentsKey.currentState?.refresh();
+                                      unawaited(_loadCalls());
+                                    },
+                                    onProspectUpdated: (updated) =>
+                                        setState(() => _prospect = updated),
+                                    readOnly: _formsReadOnly,
+                                  ),
+                                  title: _formsReadOnly
+                                      ? 'Seguimiento registrado'
+                                      : null,
+                                ),
+                                _section(
+                                  ProspectSection.discovery,
+                                  ProspectDiscoveryForm(
+                                    prospectId: p.id,
+                                    prospect: p,
+                                    repository: _prospectsRepository,
+                                    refreshRevision: _remoteRevision,
+                                    readOnly: _formsReadOnly,
+                                    canAssignCloser:
+                                        !AuthService.instance.isCloser,
+                                    onDirtyChanged: (dirty) => _setFormDirty(
+                                      ProspectSection.discovery,
+                                      dirty,
+                                    ),
+                                    onSaved: (summary) => setState(
+                                      () => _history.insert(0, summary),
+                                    ),
+                                    onProspectUpdated: _applyProspectUpdate,
+                                  ),
+                                ),
+                                _section(
+                                  ProspectSection.scripts,
+                                  ProspectScriptsPanel(
+                                    guiones: _guiones,
+                                    loading: _scriptsLoading,
+                                    error: _scriptsError,
+                                    offline: _scriptsOffline,
+                                    onRetry: () => _loadScripts(force: true),
+                                    prospectName: p.name,
+                                    asesorName: AuthService.instance.userName,
+                                    desarrolloName: p.interestDevelopment,
+                                    emptyMessage:
+                                        p.interestDevelopmentId == null
+                                        ? 'Este prospecto no tiene un desarrollo asignado.'
                                         : null,
                                   ),
-                                  _section(
-                                    ProspectSection.discovery,
-                                    ProspectDiscoveryForm(
-                                      prospectId: p.id,
-                                      prospect: p,
-                                      repository: _prospectsRepository,
-                                      refreshRevision: _remoteRevision,
-                                      readOnly: _formsReadOnly,
-                                      canAssignCloser:
-                                          !AuthService.instance.isCloser,
-                                      onDirtyChanged: (dirty) => _setFormDirty(
-                                        ProspectSection.discovery,
-                                        dirty,
-                                      ),
-                                      onSaved: (summary) => setState(
-                                        () => _history.insert(0, summary),
-                                      ),
-                                      onProspectUpdated: _applyProspectUpdate,
+                                ),
+                                _section(
+                                  ProspectSection.data,
+                                  ProspectDataForm(
+                                    prospect: p,
+                                    repository: _prospectsRepository,
+                                    refreshRevision: _remoteRevision,
+                                    onProspectUpdated: _applyProspectUpdate,
+                                    readOnly: _formsReadOnly,
+                                    onDirtyChanged: (dirty) => _setFormDirty(
+                                      ProspectSection.data,
+                                      dirty,
+                                    ),
+                                    onSaved: (summary) => setState(
+                                      () => _history.insert(0, summary),
                                     ),
                                   ),
-                                  _section(
-                                    ProspectSection.scripts,
-                                    ProspectScriptsPanel(
-                                      guiones: _guiones,
-                                      loading: _scriptsLoading,
-                                      error: _scriptsError,
-                                      offline: _scriptsOffline,
-                                      onRetry: () => _loadScripts(force: true),
-                                      prospectName: p.name,
-                                      asesorName: AuthService.instance.userName,
-                                      desarrolloName: p.interestDevelopment,
-                                      emptyMessage:
-                                          p.interestDevelopmentId == null
-                                          ? 'Este prospecto no tiene un desarrollo asignado.'
-                                          : null,
-                                    ),
-                                  ),
-                                  _section(
-                                    ProspectSection.data,
-                                    ProspectDataForm(
-                                      prospect: p,
-                                      repository: _prospectsRepository,
-                                      refreshRevision: _remoteRevision,
-                                      onProspectUpdated: _applyProspectUpdate,
-                                      readOnly: _formsReadOnly,
-                                      onDirtyChanged: (dirty) => _setFormDirty(
-                                        ProspectSection.data,
-                                        dirty,
-                                      ),
-                                      onSaved: (summary) => setState(
-                                        () => _history.insert(0, summary),
-                                      ),
-                                    ),
-                                  ),
-                                  _section(
-                                    ProspectSection.history,
-                                    p.id != null
-                                        ? Column(
-                                            children: [
-                                              ProspectCommentsPanel(
-                                                key: _commentsKey,
-                                                prospectId: p.id!,
-                                              ),
-                                              const SizedBox(height: 10),
-                                              ProspectCallHistoryPanel(
-                                                calls: _calls,
-                                                loading: _callsLoading,
-                                                error: _callsError,
-                                                onRetry: _loadCalls,
-                                              ),
-                                              const SizedBox(height: 10),
-                                              ProspectEmailHistoryPanel(
-                                                emails: _emails,
-                                                error: _emailError,
-                                                onRetry: _loadEmails,
-                                              ),
-                                            ],
-                                          )
-                                        : ProspectHistory(
-                                            comments:
-                                                demoProspectHistoryComments,
-                                            discoverySummary:
-                                                demoProspectDiscoverySummary,
-                                            emails: demoProspectEmailHistory,
-                                            callHours: demoProspectCallHours,
-                                            calls: demoProspectCalls,
-                                            sessionEntries: _history,
-                                          ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                                _section(
+                                  ProspectSection.history,
+                                  p.id != null
+                                      ? Column(
+                                          children: [
+                                            ProspectCommentsPanel(
+                                              key: _commentsKey,
+                                              prospectId: p.id!,
+                                            ),
+                                            const SizedBox(
+                                              height: AppSpacing.x2,
+                                            ),
+                                            ProspectCallHistoryPanel(
+                                              calls: _calls,
+                                              loading: _callsLoading,
+                                              error: _callsError,
+                                              onRetry: _loadCalls,
+                                            ),
+                                            const SizedBox(
+                                              height: AppSpacing.x2,
+                                            ),
+                                            ProspectEmailHistoryPanel(
+                                              emails: _emails,
+                                              error: _emailError,
+                                              onRetry: _loadEmails,
+                                            ),
+                                          ],
+                                        )
+                                      : ProspectHistory(
+                                          comments: demoProspectHistoryComments,
+                                          discoverySummary:
+                                              demoProspectDiscoverySummary,
+                                          emails: demoProspectEmailHistory,
+                                          callHours: demoProspectCallHours,
+                                          calls: demoProspectCalls,
+                                          sessionEntries: _history,
+                                        ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

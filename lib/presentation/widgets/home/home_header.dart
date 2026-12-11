@@ -51,7 +51,10 @@ class HomeHeader extends StatelessWidget {
                   userName.split(' ').take(2).join(' '),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTypography.title.copyWith(color: palette.onBrand),
+                  style: AppTypography.title.copyWith(
+                    color: palette.onBrand,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],
@@ -109,8 +112,8 @@ class _UserAvatar extends StatelessWidget {
                 right: 0,
                 bottom: 0,
                 child: Container(
-                  width: 28,
-                  height: 28,
+                  width: 32,
+                  height: 32,
                   decoration: BoxDecoration(
                     color: unread > 0
                         ? AppColors.homeNotificationBadge

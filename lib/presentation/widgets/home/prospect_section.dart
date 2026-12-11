@@ -105,6 +105,7 @@ class _AddProspectTile extends StatelessWidget {
     return SizedBox(
       width: 64,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Material(
             color: palette.cardAddFill,
@@ -112,9 +113,8 @@ class _AddProspectTile extends StatelessWidget {
             child: InkWell(
               onTap: onTap,
               borderRadius: BorderRadius.circular(AppSpacing.radius12),
-              child: SizedBox(
-                width: 64,
-                height: 64,
+              child: Padding(
+                padding: const EdgeInsets.all(8),
                 child: Icon(
                   Icons.add_rounded,
                   color: palette.cardAddForeground,
@@ -130,7 +130,6 @@ class _AddProspectTile extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: AppTypography.label.copyWith(
               color: AppColors.whiteColor,
-              height: 10 / 12,
             ),
           ),
         ],

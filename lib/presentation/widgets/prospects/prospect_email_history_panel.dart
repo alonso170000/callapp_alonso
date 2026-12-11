@@ -2,8 +2,9 @@ import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_history_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_detail_widgets.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
 
 class ProspectEmailHistoryPanel extends StatelessWidget {
@@ -25,16 +26,16 @@ class ProspectEmailHistoryPanel extends StatelessWidget {
     final palette = AppPalette.of(context);
     return ProspectDetailPanel(
       title: 'Historial de correos',
-      headerColor: AppColors.prospectHistoryHeader,
-      bodyColor: AppColors.prospectHistoryHeader,
+      headerColor: palette.panelBodyFill,
+      bodyColor: palette.panelBodyFill,
       nested: true,
       initiallyExpanded: true,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(9),
+        padding: const EdgeInsets.all(AppSpacing.x2),
         decoration: BoxDecoration(
           color: palette.nestedSurfaceFill,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppSpacing.radius12),
         ),
         child: error != null
             ? Column(
@@ -52,54 +53,60 @@ class ProspectEmailHistoryPanel extends StatelessWidget {
             : emails.isEmpty
             ? Text(
                 'Aún no se han enviado correos.',
-                style: TextStyle(color: palette.nestedSurfaceInk),
+                style: AppTypography.body.copyWith(
+                  color: palette.nestedSurfaceInk,
+                ),
               )
             : Column(
                 children: emails
                     .map(
                       (email) => Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
+                        padding: const EdgeInsets.only(bottom: AppSpacing.x2),
                         child: Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.all(9),
+                          padding: const EdgeInsets.all(AppSpacing.x3),
                           decoration: BoxDecoration(
-                            color: palette.nestedSurfaceFill,
-                            borderRadius: BorderRadius.circular(9),
+                            color: palette.nestedFieldFill,
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radius12,
+                            ),
                           ),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Icon(
                                 Icons.mail_outline,
-                                color: palette.nestedSurfaceInk,
+                                color: palette.onSurface,
+                                size: AppSpacing.icon20,
                               ),
-                              const SizedBox(width: 7),
+                              const SizedBox(width: AppSpacing.x2),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       labelCase(email.templateName),
-                                      style: TextStyle(
-                                        fontFamily: 'BebasNeue',
-                                        fontSize: 17,
-                                        color: palette.nestedSurfaceInk,
+                                      style: AppTypography.bodyStrong.copyWith(
+                                        color: palette.onSurface,
                                       ),
                                     ),
                                     Text(
                                       email.description,
-                                      style: TextStyle(
+                                      style: AppTypography.bodySmall.copyWith(
                                         color: palette.nestedSurfaceInk,
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-                              const SizedBox(width: 6),
+                              const SizedBox(width: AppSpacing.x2),
                               Text(
                                 _date(email.sentAt),
                                 textAlign: TextAlign.end,
-                                style: const TextStyle(fontSize: 10),
+                                style: AppTypography.caption.copyWith(
+                                  color: palette.mutedInk,
+                                  fontSize: 10,
+                                ),
                               ),
                             ],
                           ),

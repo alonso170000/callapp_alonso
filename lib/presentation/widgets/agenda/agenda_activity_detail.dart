@@ -1,5 +1,6 @@
 import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
+import 'package:callerapp_frontend/presentation/widgets/lead_initials_avatar_widget.dart';
 import 'package:callerapp_frontend/resources/colors/prospect_tag_colors.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/reactivation_tag.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_tag.dart';
@@ -55,12 +56,11 @@ class AgendaActivityDetail extends StatefulWidget {
 
 class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
   final _commentsKey = GlobalKey<ProspectCommentsPanelState>();
-  String? _avatarUrl;
   ProspectRecord? _prospect;
-  bool _avatarLookupStarted = false;
-  Future<void> _loadAvatar() async {
-    if (_avatarLookupStarted || activity.prospectId == null) return;
-    _avatarLookupStarted = true;
+  bool _prospectLookupStarted = false;
+  Future<void> _loadProspect() async {
+    if (_prospectLookupStarted || activity.prospectId == null) return;
+    _prospectLookupStarted = true;
     final loader = widget.loadProspects;
     ProspectsService? service;
     try {
@@ -70,13 +70,10 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
       if (!mounted) return;
       final matches = records.where((p) => p.id == activity.prospectId);
       if (matches.isNotEmpty) {
-        setState(() {
-          _prospect = matches.first;
-          _avatarUrl = matches.first.avatarUrl;
-        });
+        setState(() => _prospect = matches.first);
       }
     } catch (_) {
-      // Keep the placeholder when the prospect cannot be retrieved.
+      // Keep the activity data when the prospect cannot be retrieved.
     } finally {
       service?.dispose();
     }
@@ -115,8 +112,7 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
   @override
   void initState() {
     super.initState();
-    _avatarUrl = activity.prospectAvatarUrl;
-    _loadAvatar();
+    _loadProspect();
     if (_canDelete) {
       _deleteTimer = Timer(
         activity.deleteUntil!.difference(DateTime.now()),
@@ -188,7 +184,6 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
         title,
         style: TextStyle(
           color: Theme.of(context).colorScheme.primary,
-          fontFamily: 'BebasNeue',
           fontSize: 21,
         ),
       ),
@@ -217,7 +212,6 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                   value,
                   style: const TextStyle(
                     color: Colors.black,
-                    fontFamily: 'SulphurPoint',
                     fontSize: 44,
                     fontWeight: FontWeight.w700,
                     height: 1.05,
@@ -232,7 +226,6 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: AppColors.textDarkColor,
-                fontFamily: 'SulphurPoint',
                 fontSize: 12,
                 height: 1.2,
               ),
@@ -244,7 +237,6 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: Colors.black,
-                fontFamily: 'SulphurPoint',
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
                 height: 1.15,
@@ -264,30 +256,9 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
       children: [
         Row(
           children: [
-            CircleAvatar(
+            LeadInitialsAvatarWidget(
+              name: _prospect?.name ?? activity.prospect,
               radius: 18,
-              backgroundColor: const Color(0xFFE75AC7),
-              child: ClipOval(
-                child: _avatarUrl == null
-                    ? const Icon(Icons.person, color: AppColors.homeWarmText)
-                    : Image.network(
-                        _avatarUrl!,
-                        width: 36,
-                        height: 36,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) {
-                          if (!_avatarLookupStarted) {
-                            WidgetsBinding.instance.addPostFrameCallback((_) {
-                              if (mounted) _loadAvatar();
-                            });
-                          }
-                          return const Icon(
-                            Icons.person,
-                            color: AppColors.homeWarmText,
-                          );
-                        },
-                      ),
-              ),
             ),
             const SizedBox(width: 9),
             Expanded(
@@ -300,14 +271,12 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: AppColors.homeWarmText,
-                      fontFamily: 'BebasNeue',
                       fontSize: 22,
                     ),
                   ),
                   Text(
                     _lastContactLabel,
                     style: const TextStyle(
-                      fontFamily: 'SulphurPoint',
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFFB0E4DB),
@@ -339,7 +308,7 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                         (tag) => tag.trim().toLowerCase() == 'cliente',
                       ))
                     ProspectTag(
-                      label: 'CLIENTE',
+                      label: 'Cliente',
                       background: ProspectTagColors.client,
                       foreground: ProspectTagColors.clientForeground,
                     ),
@@ -589,7 +558,6 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                         activity.description,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontFamily: 'SulphurPoint',
                           fontSize: 15,
                           height: 1.35,
                         ),
@@ -631,7 +599,6 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                     'Llamada en curso con ${activity.prospect}. No puedes editar, reprogramar, completar ni cancelar esta actividad hasta registrar o descartar la llamada.',
                     style: TextStyle(
                       color: AppPalette.of(context).noticeInk,
-                      fontFamily: 'SulphurPoint',
                       fontSize: 14,
                     ),
                   ),
@@ -666,10 +633,10 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                       ),
                       label: Text(
                         activity.status == AgendaStatus.completed
-                            ? 'VER SEGUIMIENTO'
+                            ? 'Ver seguimiento'
                             : activity.isFollowUp
-                            ? 'ATENDER ACTIVIDAD'
-                            : 'COMPLETAR ACTIVIDAD',
+                            ? 'Atender seguimiento'
+                            : 'Completar actividad',
                         style: const TextStyle(
                           fontFamily: 'BebasNeue',
                           fontSize: 18,
@@ -683,7 +650,7 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                 Row(
                   children: [
                     _secondaryAction(
-                      'EDITAR',
+                      'Editar',
                       Iconsax.edit_copy,
                       widget.lockedByActiveCall ? null : onEdit,
                     ),

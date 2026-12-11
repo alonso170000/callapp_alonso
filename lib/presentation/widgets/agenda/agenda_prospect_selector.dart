@@ -87,7 +87,6 @@ class AgendaProspectSelector<T> extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: AppColors.homeBackground,
-                        fontFamily: 'SulphurPoint',
                         fontSize: 16,
                       ),
                     ),

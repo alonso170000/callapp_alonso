@@ -1,5 +1,6 @@
 import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 import 'dart:async';
 
@@ -11,6 +12,7 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
 import 'package:callerapp_frontend/presentation/models/notification_models.dart';
+import 'package:callerapp_frontend/presentation/widgets/lead_initials_avatar_widget.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
 import 'package:callerapp_frontend/services/business_clock.dart';
@@ -94,10 +96,10 @@ class _NotificationsSheetState extends State<_NotificationsSheet> {
               children: [
                 Text(
                   section,
-                  style: TextStyle(
-                    fontFamily: 'BebasNeue',
-                    fontSize: 18,
+                  style: AppTypography.subtitle.copyWith(
                     color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.w700,
+                    height: 1,
                   ),
                 ),
               ],
@@ -390,11 +392,10 @@ class _NotificationCard extends StatelessWidget {
                             labelCase(notification.title),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: 'BebasNeue',
-                              fontSize: 23,
-                              height: 1,
+                            style: AppTypography.body.copyWith(
                               color: _titleColor,
+                              fontWeight: FontWeight.w700,
+                              height: 1.25,
                             ),
                           ),
                         ),
@@ -418,8 +419,8 @@ class _NotificationCard extends StatelessWidget {
                           _elapsed,
                           style: const TextStyle(
                             fontFamily: 'SulphurPoint',
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),
                         ),
@@ -514,17 +515,14 @@ class _NotificationAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isFollowUp = activity.type == 'seguimiento';
-    final avatarUrl = activity.prospectAvatarUrl;
-    if (avatarUrl != null && avatarUrl.isNotEmpty) {
-      return ClipOval(
-        child: Image.network(
-          avatarUrl,
-          key: ValueKey('notification-avatar-${activity.prospectId}'),
-          width: 40,
-          height: 40,
-          fit: BoxFit.cover,
-          errorBuilder: (_, _, _) => _fallback(isFollowUp),
-        ),
+    final prospect = activity.prospect.trim();
+    if (activity.prospectId != null &&
+        prospect.isNotEmpty &&
+        prospect.toLowerCase() != 'actividad personal') {
+      return LeadInitialsAvatarWidget(
+        key: ValueKey('notification-avatar-${activity.prospectId}'),
+        name: prospect,
+        radius: 20,
       );
     }
     return _fallback(isFollowUp);

@@ -1,6 +1,9 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:flutter/material.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
 
 class AgendaPeriodSelector extends StatelessWidget {
@@ -17,10 +20,10 @@ class AgendaPeriodSelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(AppSpacing.x1),
       decoration: BoxDecoration(
-        color: palette.fieldFill,
-        borderRadius: BorderRadius.circular(10),
+        color: palette.agendaSoftSurface,
+        borderRadius: BorderRadius.circular(AppSpacing.radius12),
       ),
       child: Row(
         children: AgendaPeriod.values
@@ -32,24 +35,27 @@ class AgendaPeriodSelector extends StatelessWidget {
                     child: TextButton(
                       style: TextButton.styleFrom(
                         backgroundColor: period == selected
-                            ? palette.navSelectedFill
-                            : Colors.transparent,
+                            ? palette.chipSelectedFill
+                            : AppColors.transparentColor,
                         foregroundColor: period == selected
-                            ? palette.navSelectedForeground
-                            : palette.fieldForeground,
+                            ? palette.chipSelectedForeground
+                            : palette.onSurface,
+                        minimumSize: const Size.fromHeight(AppSpacing.x10),
+                        padding: EdgeInsets.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(7),
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radius8,
+                          ),
                         ),
-                        textStyle: const TextStyle(
-                          fontFamily: 'SulphurPoint',
-                          fontSize: 18,
-                        ),
+                        textStyle: AppTypography.button,
                       ),
                       onPressed: () => onSelected(period),
                       child: Text(switch (period) {
                         AgendaPeriod.day => 'Día',
                         AgendaPeriod.week => 'Semana',
                         AgendaPeriod.month => 'Mes',
+                        
                       }),
                     ),
                   ),

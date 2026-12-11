@@ -2,6 +2,7 @@ import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/repositories/agenda_repository.dart';
 import 'package:callerapp_frontend/repositories/prospects_repository.dart';
 import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:callerapp_frontend/services/auth_service.dart';
 import 'package:callerapp_frontend/services/agenda_service.dart';
 import 'package:callerapp_frontend/services/business_clock.dart';
@@ -567,8 +568,8 @@ class _AgendaScreenState extends State<AgendaScreen> {
         context: context,
         title: 'Antes de marcar',
         message: 'Recuerda informar al prospecto que la llamada será grabada y preguntarle si acepta. Si aún no lo sabes, puedes marcar y confirmarlo al terminar.',
-        secondaryLabel: 'CANCELAR',
-        primaryLabel: 'MARCAR',
+        secondaryLabel: 'Cancelar',
+        primaryLabel: 'Marcar',
       );
       if (confirmed != true || !detailContext.mounted) return;
       _calling = true;
@@ -763,7 +764,6 @@ class _AgendaScreenState extends State<AgendaScreen> {
                       title,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontFamily: 'SulphurPoint',
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
                       ),
@@ -782,11 +782,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontFamily: 'SulphurPoint',
-                  fontSize: 17,
-                  height: 1.3,
-                ),
+                style: const TextStyle(fontSize: 17, height: 1.3),
               ),
               const SizedBox(height: 22),
               Row(
@@ -804,11 +800,8 @@ class _AgendaScreenState extends State<AgendaScreen> {
                           ),
                         ),
                         child: const Text(
-                          'VOLVER',
-                          style: TextStyle(
-                            fontFamily: 'BebasNeue',
-                            fontSize: 18,
-                          ),
+                          'Volver',
+                          style: TextStyle(fontSize: 18),
                         ),
                       ),
                     ),
@@ -830,10 +823,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
                         child: Text(
                           confirmLabel,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontFamily: 'BebasNeue',
-                            fontSize: 18,
-                          ),
+                          style: const TextStyle(fontSize: 18),
                         ),
                       ),
                     ),
@@ -988,16 +978,24 @@ class _AgendaScreenState extends State<AgendaScreen> {
                 const SizedBox(height: 12),
                 if (widget.syncStatus != null) widget.syncStatus!,
                 const SizedBox(height: 12),
-                if (_loading)
-                  LinearProgressIndicator(
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
+                if (_loading) LinearProgressIndicator(color: palette.brandFill),
                 if (_error != null) ...[
-                  Text(_error!, textAlign: TextAlign.center),
+                  Text(
+                    _error!,
+                    textAlign: TextAlign.center,
+                    style: AppTypography.body.copyWith(
+                      color: palette.onSurface,
+                    ),
+                  ),
                   AppPressBounce(
                     child: TextButton(
                       onPressed: _load,
-                      child: const Text('Reintentar'),
+                      child: Text(
+                        'Reintentar',
+                        style: AppTypography.button.copyWith(
+                          color: palette.onSurface,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -1009,93 +1007,145 @@ class _AgendaScreenState extends State<AgendaScreen> {
                 Row(
                   children: [
                     AppPressBounce(
-                      child: IconButton.filled(
-                        style: IconButton.styleFrom(
-                          backgroundColor: palette.navSelectedFill,
-                          foregroundColor: palette.navSelectedForeground,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                      child: SizedBox.square(
+                        dimension: AppSpacing.x9,
+                        child: IconButton.filled(
+                          style: IconButton.styleFrom(
+                            backgroundColor: palette.brandFill,
+                            foregroundColor: palette.onBrand,
+                            padding: EdgeInsets.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radius8,
+                              ),
+                            ),
+                          ),
+                          tooltip: 'Periodo anterior',
+                          onPressed: () => _move(-1),
+                          icon: const Icon(
+                            Icons.chevron_left,
+                            size: AppSpacing.icon24,
                           ),
                         ),
-                        tooltip: 'Periodo anterior',
-                        onPressed: () => _move(-1),
-                        icon: const Icon(Icons.chevron_left),
                       ),
                     ),
                     Expanded(
                       child: Text(
                         _periodLabel,
                         textAlign: TextAlign.center,
-                        style: agendaHeadingStyle.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.subtitle.copyWith(
+                          color: palette.onSurface,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
                     AppPressBounce(
-                      child: IconButton.filled(
-                        style: IconButton.styleFrom(
-                          backgroundColor: palette.navSelectedFill,
-                          foregroundColor: palette.navSelectedForeground,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                      child: SizedBox.square(
+                        dimension: AppSpacing.x9,
+                        child: IconButton.filled(
+                          style: IconButton.styleFrom(
+                            backgroundColor: palette.brandFill,
+                            foregroundColor: palette.onBrand,
+                            padding: EdgeInsets.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radius8,
+                              ),
+                            ),
+                          ),
+                          tooltip: 'Periodo siguiente',
+                          onPressed: () => _move(1),
+                          icon: const Icon(
+                            Icons.chevron_right,
+                            size: AppSpacing.icon24,
                           ),
                         ),
-                        tooltip: 'Periodo siguiente',
-                        onPressed: () => _move(1),
-                        icon: const Icon(Icons.chevron_right),
                       ),
                     ),
                   ],
                 ),
+                const SizedBox(height: AppSpacing.x4),
                 if (_period == AgendaPeriod.month) ...[
-                  const SizedBox(height: 16),
                   AgendaMonthCalendar(
                     selectedDate: _date,
                     activities: filteredActivities,
                     onSelected: (date) => setState(() => _date = date),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.x4),
                 ],
                 if (_period == AgendaPeriod.week) ...[
-                  const SizedBox(height: AppSpacing.x2),
                   AgendaWeekSelector(
                     selectedDate: _date,
                     activities: filteredActivities,
                     onSelected: (date) => setState(() => _date = date),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.x4),
                 ],
                 Row(
                   children: [
                     Expanded(
                       child: Text(
-                        'MOSTRANDO ${visible.length} ${visible.length == 1 ? 'ACTIVIDAD' : 'ACTIVIDADES'}',
-                        style: agendaHeadingStyle.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
+                        'Mostrando ${visible.length} ${visible.length == 1 ? 'actividad' : 'actividades'}',
+                        style: AppTypography.subtitle.copyWith(
+                          color: palette.onSurface,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
+                    const SizedBox(width: AppSpacing.x3),
                     AppPressBounce(
-                      child: IconButton(
-                        tooltip: 'Ir a hoy',
-                        onPressed: () => setState(
-                          () => _date = DateUtils.dateOnly(businessNow()),
-                        ),
-                        icon: Icon(
-                          Iconsax.calendar_copy,
-                          color: Theme.of(context).colorScheme.primary,
+                      child: SizedBox.square(
+                        dimension: AppSpacing.x9,
+                        child: IconButton.filled(
+                          style: IconButton.styleFrom(
+                            backgroundColor: palette.brandFill,
+                            foregroundColor: palette.onBrand,
+                            padding: EdgeInsets.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radius8,
+                              ),
+                            ),
+                          ),
+                          tooltip: 'Ir a hoy',
+                          onPressed: () => setState(
+                            () => _date = DateUtils.dateOnly(businessNow()),
+                          ),
+                          icon: const Icon(
+                            Iconsax.calendar_copy,
+                            size: AppSpacing.icon20,
+                          ),
                         ),
                       ),
                     ),
+                    const SizedBox(width: AppSpacing.x2),
                     AppPressBounce(
-                      child: IconButton(
-                        tooltip: 'Filtrar actividades',
-                        icon: Icon(
-                          _filters.active ? Icons.filter_alt : Icons.tune,
-                          color: Theme.of(context).colorScheme.primary,
+                      child: SizedBox.square(
+                        dimension: AppSpacing.x9,
+                        child: IconButton.filled(
+                          style: IconButton.styleFrom(
+                            backgroundColor: palette.brandFill,
+                            foregroundColor: palette.onBrand,
+                            padding: EdgeInsets.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radius8,
+                              ),
+                            ),
+                          ),
+                          tooltip: 'Filtrar actividades',
+                          icon: Icon(
+                            _filters.active ? Icons.filter_alt : Icons.tune,
+                            size: AppSpacing.icon20,
+                          ),
+                          onPressed: _showFilters,
                         ),
-                        onPressed: _showFilters,
                       ),
                     ),
                   ],
@@ -1104,17 +1154,14 @@ class _AgendaScreenState extends State<AgendaScreen> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: InputChip(
-                      backgroundColor: AppColors.primaryColor,
-                      labelStyle: const TextStyle(
-                        color: AppColors.whiteColor,
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
+                      backgroundColor: palette.brandFill,
+                      labelStyle: AppTypography.bodyStrong.copyWith(
+                        color: palette.onBrand,
                       ),
                       label: Text(_filters.sourceLabel ?? 'Filtros activos'),
                       onDeleted: () =>
                           setState(() => _filters = AgendaFilters()),
-                      deleteIconColor: AppColors.whiteColor,
+                      deleteIconColor: palette.onBrand,
                     ),
                   ),
                 if (visible.isEmpty && !_loading && _error == null)
@@ -1124,15 +1171,18 @@ class _AgendaScreenState extends State<AgendaScreen> {
                       children: [
                         Icon(
                           Iconsax.calendar_2_copy,
-                          size: 52,
-                          color: Theme.of(context).colorScheme.primary,
+                          size: AppSpacing.x12,
+                          color: palette.onSurface,
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: AppSpacing.x3),
                         Text(
                           _period != AgendaPeriod.day
                               ? 'No hay actividades para este día.'
                               : 'No hay actividades para este periodo.',
                           textAlign: TextAlign.center,
+                          style: AppTypography.body.copyWith(
+                            color: palette.onSurface,
+                          ),
                         ),
                         AppPressBounce(
                           child: TextButton(
@@ -1142,10 +1192,8 @@ class _AgendaScreenState extends State<AgendaScreen> {
                             }),
                             child: Text(
                               'Volver a hoy',
-                              style: TextStyle(
-                                color: Theme.of(context).colorScheme.primary,
-                                fontFamily: 'BebasNeue',
-                                fontSize: 18,
+                              style: AppTypography.button.copyWith(
+                                color: palette.onSurface,
                               ),
                             ),
                           ),
@@ -1168,7 +1216,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
               itemBuilder: (context, index) {
                 final activity = visible[index];
                 return Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.x3),
                   child: AgendaActivityTile(
                     activity: activity,
                     onTap: () => _showActivity(activity),

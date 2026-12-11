@@ -1,9 +1,11 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
-import 'package:callerapp_frontend/presentation/screens/screens.dart';
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/services/prospects_service.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_history_models.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
 
 import 'prospect_detail_widgets.dart';
 import 'prospect_history.dart';
@@ -50,67 +52,69 @@ class ProspectCommentsPanelState extends State<ProspectCommentsPanel> {
   }
 
   @override
-  Widget build(BuildContext context) => ProspectDetailPanel(
-    title: 'Historial de contactos previos',
-    headerColor: const Color(0xFF713080),
-    bodyColor: const Color(0xFF713080),
-    nested: true,
-    initiallyExpanded: true,
-    child: Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: AppPalette.of(context).nestedSurfaceFill,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: FutureBuilder<List<ProspectHistoryComment>>(
-        future: _comments,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
-            return const Center(
-              child: CircularProgressIndicator(color: AppColors.primaryColor),
-            );
-          }
-          if (snapshot.hasError) {
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return ProspectDetailPanel(
+      title: 'Historial de contactos previos',
+      headerColor: palette.panelBodyFill,
+      bodyColor: palette.panelBodyFill,
+      nested: true,
+      initiallyExpanded: true,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(AppSpacing.x2),
+        decoration: BoxDecoration(
+          color: palette.nestedSurfaceFill,
+          borderRadius: BorderRadius.circular(AppSpacing.radius12),
+        ),
+        child: FutureBuilder<List<ProspectHistoryComment>>(
+          future: _comments,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Center(
+                child: CircularProgressIndicator(color: AppColors.primaryColor),
+              );
+            }
+            if (snapshot.hasError) {
+              return Column(
+                children: [
+                  Text(
+                    snapshot.error is ProspectsException
+                        ? (snapshot.error as ProspectsException).message
+                        : 'No se pudo cargar el historial.',
+                  ),
+                  AppPressBounce(
+                    child: TextButton(
+                      onPressed: () => setState(() {
+                        _comments = _load();
+                      }),
+                      child: const Text('Reintentar'),
+                    ),
+                  ),
+                ],
+              );
+            }
+            final comments = snapshot.data ?? [];
+            if (comments.isEmpty) {
+              return Text(
+                'Sin comentarios registrados.',
+                style: AppTypography.body.copyWith(
+                  color: palette.nestedSurfaceInk,
+                ),
+              );
+            }
             return Column(
               children: [
-                Text(
-                  snapshot.error is ProspectsException
-                      ? (snapshot.error as ProspectsException).message
-                      : 'No se pudo cargar el historial.',
-                ),
-                AppPressBounce(
-                  child: TextButton(
-                    onPressed: () => setState(() {
-                      _comments = _load();
-                    }),
-                    child: const Text('Reintentar'),
+                for (final comment in comments)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.x2),
+                    child: ProspectHistoryCommentCard(comment: comment),
                   ),
-                ),
               ],
             );
-          }
-          final comments = snapshot.data ?? [];
-          if (comments.isEmpty) {
-            return Text(
-              'Sin comentarios registrados.',
-              style: TextStyle(
-                color: AppPalette.of(context).nestedSurfaceInk,
-                fontFamily: 'SulphurPoint',
-              ),
-            );
-          }
-          return Column(
-            children: [
-              for (final comment in comments)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 9),
-                  child: ProspectHistoryCommentCard(comment: comment),
-                ),
-            ],
-          );
-        },
+          },
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

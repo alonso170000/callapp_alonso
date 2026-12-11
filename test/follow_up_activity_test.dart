@@ -15,7 +15,7 @@ import 'package:callerapp_frontend/services/prospects_service.dart';
 
 void main() {
   testWidgets(
-    'Activity missing avatar loads the correct assigned prospect avatar',
+    'Activity shows initials and loads the assigned prospect details',
     (tester) async {
       var lookups = 0;
       await tester.pumpWidget(
@@ -60,16 +60,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final images = tester.widgetList<Image>(find.byType(Image));
-      expect(
-        images.where(
-          (image) =>
-              image.image is NetworkImage &&
-              (image.image as NetworkImage).url ==
-                  'https://example.com/static/avatars/Frame-7.png',
-        ),
-        hasLength(1),
-      );
+      expect(find.text('A'), findsOneWidget);
+      expect(find.byType(Image), findsNothing);
       expect(lookups, 1);
       expect(tester.takeException(), isNull);
     },

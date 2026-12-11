@@ -29,25 +29,25 @@ class AppTypography {
   );
   static const cardTitle = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 20,
+    fontSize: 16,
     fontWeight: FontWeight.w400,
     height: 1.2,
   );
   static const subtitle = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 18,
+    fontSize: 14,
     fontWeight: FontWeight.w600,
     height: 1.3,
   );
   static const body = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: FontWeight.w400,
     height: 1.4,
   );
   static const bodyStrong = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: FontWeight.w500,
     height: 1.25,
   );
@@ -65,13 +65,13 @@ class AppTypography {
   );
   static const caption = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: FontWeight.w400,
     height: 1.2,
   );
   static const button = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: FontWeight.w700,
     height: 1,
   );

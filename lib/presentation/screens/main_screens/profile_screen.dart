@@ -268,31 +268,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 26),
         ProfileSection(
-          title: 'DATOS PERSONALES',
+          title: 'Datos personales',
           children: [
             ProfileSettingRow(
-              title: 'NOMBRE',
+              title: 'Nombre',
               value: _profile.name,
               titleColor: AppColors.profileDatos,
               icon: Icons.check,
               actionLabel: 'Datos personales no editables',
             ),
             ProfileSettingRow(
-              title: 'TELÉFONO',
+              title: 'Teléfono',
               value: _profile.phone,
               titleColor: AppColors.profileDatos,
               icon: Icons.check,
               actionLabel: 'Datos personales no editables',
             ),
             ProfileSettingRow(
-              title: 'CORREO',
+              title: 'Correo',
               value: _profile.email,
               titleColor: AppColors.profileDatos,
               icon: Icons.check,
               actionLabel: 'Datos personales no editables',
             ),
             ProfileSettingRow(
-              title: 'ROL',
+              title: 'Rol',
               value: _profile.rol,
               titleColor: AppColors.profileDatos,
               icon: Icons.check,
@@ -302,10 +302,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 18),
         ProfileSection(
-          title: 'NOTIFICACIONES',
+          title: 'Notificaciones',
           children: [
             ProfileSettingRow(
-              title: 'BANDEJA DE NOTIFICACIONES',
+              title: 'Bandeja de notificaciones',
               value: 'Consultar avisos',
               titleColor: AppColors.profileNotificaciones,
               icon: Icons.chevron_right,
@@ -318,7 +318,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               },
             ),
             ProfileSettingRow(
-              title: 'NOTIFICACIONES',
+              title: 'Notificaciones',
               value: NotificationService.instance.enabled
                   ? 'Activado'
                   : 'Desactivado',
@@ -332,7 +332,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             ProfileSettingRow(
-              title: 'RECORDATORIOS',
+              title: 'Recordatorios',
               value: '$_reminder minutos antes',
               titleColor: AppColors.profileNotificaciones,
               icon: Icons.expand_more,
@@ -343,10 +343,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 18),
         ProfileSection(
-          title: 'CONFIGURACIÓN',
+          title: 'Configuración',
           children: [
             ProfileSettingRow(
-              title: 'APARIENCIA',
+              title: 'Apariencia',
               value: AppearanceController.instance.appearance.label,
               titleColor: AppColors.profileConfiguracion,
               icon: Icons.dark_mode_outlined,
@@ -354,7 +354,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onPressed: _chooseAppearance,
             ),
             ProfileSettingRow(
-              title: 'CARPETA DE GRABACIONES',
+              title: 'Carpeta de grabaciones',
               value: _loadingAudioFolder
                   ? 'Comprobando…'
                   : _audioFolder ?? 'Sin vincular',
@@ -369,10 +369,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 18),
         ProfileSection(
-          title: 'SINCRONIZACIÓN',
+          title: 'Sincronización',
           children: [
             ProfileSettingRow(
-              title: 'ÚLTIMA SINCRONIZACIÓN',
+              title: 'Última sincronización',
               value: _syncValue,
               titleColor: AppColors.profileSincronizacion,
               icon: Icons.sync,
@@ -396,8 +396,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 context.go('/login');
               },
               child: const Text(
-                'CERRAR SESIÓN',
-                style: TextStyle(fontFamily: 'BebasNeue', fontSize: 19),
+                'Cerrar sesión',
+                style: TextStyle(fontSize: 19),
               ),
             ),
           ),

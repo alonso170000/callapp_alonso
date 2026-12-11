@@ -14,6 +14,9 @@ import 'package:callerapp_frontend/services/prospects_service.dart';
 import 'package:callerapp_frontend/repositories/prospects_repository.dart';
 import 'package:callerapp_frontend/data/local/pending_operations_store.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 import '../app_bottom_sheet.dart';
@@ -428,12 +431,15 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
     filled: true,
     fillColor: changed
         ? Color.alphaBlend(
-            AppPalette.of(context).headerBadgeForeground.withValues(alpha: .2),
-            AppColors.prospectFormField,
+            AppColors.accentColor.withValues(alpha: .2),
+            AppPalette.of(context).nestedFieldFill,
           )
-        : AppColors.prospectFormField,
+        : AppPalette.of(context).nestedFieldFill,
     isDense: true,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+    contentPadding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.x3,
+      vertical: AppSpacing.x3,
+    ),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
       borderSide: BorderSide.none,
@@ -452,12 +458,11 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontSize: 14,
+          style: AppTypography.bodySmall.copyWith(
             color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
-        const SizedBox(height: 3),
+        const SizedBox(height: AppSpacing.x1),
         child,
       ],
     ),
@@ -474,27 +479,24 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
       key: ValueKey('$label$value'),
       initialValue: value,
       isExpanded: true,
-      style: const TextStyle(
-        fontFamily: 'SulphurPoint',
-        color: AppColors.prospectFormFieldText,
-        fontSize: 16,
+      style: AppTypography.body.copyWith(
+        color: AppPalette.of(context).nestedSurfaceInk,
       ),
       selectedItemBuilder: (context) => values
           .map(
             (value) => Text(
               value,
-              style: const TextStyle(
-                fontFamily: 'SulphurPoint',
-                color: AppColors.prospectFormFieldText,
-                fontSize: 16,
+              style: AppTypography.body.copyWith(
+                color: AppPalette.of(context).nestedSurfaceInk,
               ),
             ),
           )
           .toList(),
-      dropdownColor: AppColors.prospectFormField,
-      icon: const Icon(
+      dropdownColor: AppPalette.of(context).nestedFieldFill,
+      icon: Icon(
         Icons.keyboard_arrow_down,
-        color: AppColors.prospectFormFieldText,
+        color: AppPalette.of(context).nestedSurfaceInk,
+        size: AppSpacing.icon24,
       ),
       decoration: _decoration(_dirtyControls.contains(label)),
       items: values
@@ -515,14 +517,13 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
     ValueChanged<bool> onChanged, {
     bool enabled = true,
   }) => Padding(
-    padding: const EdgeInsets.only(bottom: 5),
+    padding: const EdgeInsets.only(bottom: AppSpacing.x2),
     child: Row(
       children: [
         Expanded(
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: 14,
+            style: AppTypography.body.copyWith(
               color: AppPalette.of(context).nestedSurfaceInk,
             ),
           ),
@@ -539,15 +540,15 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                     onChanged(!value);
                   },
             child: Container(
-              width: 62,
-              height: 27,
+              width: 72,
+              height: 28,
               alignment: value ? Alignment.centerRight : Alignment.centerLeft,
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
                 color: value
-                    ? const Color(0xFF4CA382)
-                    : const Color(0xFFA44D4D),
-                borderRadius: BorderRadius.circular(6),
+                    ? AppColors.primaryColor
+                    : AppColors.destructiveColor,
+                borderRadius: BorderRadius.circular(AppSpacing.radius8),
                 border: _dirtyControls.contains(label)
                     ? Border.all(
                         color: AppPalette.of(context).fieldForeground,
@@ -556,17 +557,18 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                     : null,
               ),
               child: Container(
-                width: 27,
+                width: AppSpacing.icon32,
+                height: AppSpacing.x5,
                 decoration: BoxDecoration(
-                  color: value
-                      ? const Color(0xFFA8F7D3)
-                      : const Color(0xFFFFB1B1),
-                  borderRadius: BorderRadius.circular(4),
+                  color: AppColors.whiteColor,
+                  borderRadius: BorderRadius.circular(AppSpacing.radius4),
                 ),
                 child: Icon(
-                  value ? Icons.check : Icons.close,
-                  size: 17,
-                  color: AppColors.textDarkColor,
+                  value ? Icons.check_rounded : Icons.close_rounded,
+                  size: AppSpacing.icon16,
+                  color: value
+                      ? AppColors.primaryColor
+                      : AppColors.destructiveColor,
                 ),
               ),
             ),
@@ -581,21 +583,21 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
         enabled: !widget.readOnly,
         child: TextButton(
           style: TextButton.styleFrom(
-            backgroundColor: const Color(0xFF398FA3),
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+            backgroundColor: AppColors.primaryColor,
+            foregroundColor: AppColors.whiteColor,
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.x3,
+              vertical: AppSpacing.x2,
+            ),
             minimumSize: Size.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
-            textStyle: const TextStyle(fontFamily: 'BebasNeue', fontSize: 18),
+            textStyle: AppTypography.button,
           ),
           onPressed: widget.readOnly ? null : onPressed,
-          child: Text(
-            label,
-            style: const TextStyle(fontFamily: 'SulphurPoint', fontSize: 16),
-          ),
+          child: Text(label, style: AppTypography.body),
         ),
       );
 
@@ -603,17 +605,29 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
     label,
     Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.x3,
+        vertical: AppSpacing.x3,
+      ),
       decoration: BoxDecoration(
-        color: const Color(0xFF398FA3).withValues(alpha: .78),
-        borderRadius: BorderRadius.circular(8),
+        color: AppPalette.of(context).nestedFieldFill.withValues(alpha: .78),
+        borderRadius: BorderRadius.circular(AppSpacing.radius8),
       ),
       child: Row(
         children: [
           Expanded(
-            child: Text(value, style: const TextStyle(color: Colors.white)),
+            child: Text(
+              value,
+              style: AppTypography.body.copyWith(
+                color: AppPalette.of(context).nestedSurfaceInk,
+              ),
+            ),
           ),
-          const Icon(Icons.lock_outline, color: Colors.white70, size: 18),
+          Icon(
+            Icons.lock_outline,
+            color: AppPalette.of(context).nestedSurfaceInk,
+            size: AppSpacing.icon20,
+          ),
         ],
       ),
     ),
@@ -794,11 +808,11 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
     key: _activityForm,
     child: Container(
       key: const ValueKey('follow-up-activity-form'),
-      margin: const EdgeInsets.only(top: 6, bottom: 8),
-      padding: const EdgeInsets.all(10),
+      margin: const EdgeInsets.only(top: AppSpacing.x2, bottom: AppSpacing.x2),
+      padding: const EdgeInsets.all(AppSpacing.x2),
       decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 199, 247, 255),
-        borderRadius: BorderRadius.circular(10),
+        color: AppPalette.of(context).nestedSurfaceFill,
+        borderRadius: BorderRadius.circular(AppSpacing.radius12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -818,7 +832,7 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
             'Fecha y hora',
             Wrap(
               spacing: 8,
-              runSpacing: 6,
+              runSpacing: AppSpacing.x2,
               children: [
                 _scheduleButton(_dateLabel(_activityDate), _pickDate),
                 _scheduleButton(_activityTime.format(context), _pickTime),
@@ -841,9 +855,11 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
               controller: _activityDescription,
               onTapOutside: (_) =>
                   FocusManager.instance.primaryFocus?.unfocus(),
-              minLines: 2,
-              maxLines: 4,
-              style: const TextStyle(color: Colors.white),
+              minLines: 3,
+              maxLines: 6,
+              style: AppTypography.body.copyWith(
+                color: AppPalette.of(context).nestedSurfaceInk,
+              ),
               decoration: _decoration(
                 _dirtyControls.contains('Descripción de siguiente actividad'),
               ),
@@ -861,6 +877,15 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
             child: AppPressBounce(
               child: FilledButton(
                 key: const ValueKey('save-follow-up-activity'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.primaryColor,
+                  foregroundColor: AppColors.whiteColor,
+                  minimumSize: const Size.fromHeight(AppSpacing.x12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                  ),
+                  textStyle: AppTypography.button,
+                ),
                 onPressed: _saveActivityDraft,
                 child: const Text('GUARDAR ACTIVIDAD'),
               ),
@@ -874,27 +899,30 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
   Widget _activitySummary(_FollowUpActivityDraft activity) => Container(
     key: const ValueKey('follow-up-activity-summary'),
     width: double.infinity,
-    margin: const EdgeInsets.only(top: 6, bottom: 8),
-    padding: const EdgeInsets.all(10),
+    margin: const EdgeInsets.only(top: AppSpacing.x2, bottom: AppSpacing.x2),
+    padding: const EdgeInsets.all(AppSpacing.x3),
     decoration: BoxDecoration(
-      color: const Color(0xFF398FA3),
-      borderRadius: BorderRadius.circular(10),
+      color: AppColors.primaryColor,
+      borderRadius: BorderRadius.circular(AppSpacing.radius8),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Seguimiento · ${widget.prospect.name}',
-          style: const TextStyle(
-            color: Colors.white,
+          style: AppTypography.bodyStrong.copyWith(
+            color: AppColors.whiteColor,
             fontWeight: FontWeight.w700,
           ),
         ),
         Text(
           '${_dateLabel(activity.date)} · ${TimeOfDay.fromDateTime(activity.date).format(context)} · ${activity.medium}',
-          style: const TextStyle(color: Colors.white),
+          style: AppTypography.bodySmall.copyWith(color: AppColors.whiteColor),
         ),
-        Text(activity.description, style: const TextStyle(color: Colors.white)),
+        Text(
+          activity.description,
+          style: AppTypography.bodySmall.copyWith(color: AppColors.whiteColor),
+        ),
         Align(
           alignment: Alignment.centerRight,
           child: AppPressBounce(
@@ -922,10 +950,10 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
     if (_contextError != null) {
       return Container(
         margin: const EdgeInsets.only(top: 8, bottom: 8),
-        padding: const EdgeInsets.only(top: 14, right: 14, left: 14),
+        padding: const EdgeInsets.all(AppSpacing.x3),
         decoration: BoxDecoration(
-          color: Color(0xFFA34D4D),
-          borderRadius: BorderRadius.circular(10),
+          color: AppColors.destructiveColor,
+          borderRadius: BorderRadius.circular(AppSpacing.radius8),
         ),
         child: Column(
           children: [
@@ -942,7 +970,7 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                 child: Text(
                   'REINTENTAR',
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.accentColor,
                   ),
                 ),
@@ -961,21 +989,26 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
     return Container(
       key: const ValueKey('follow-up-completion-notice'),
       width: double.infinity,
-      margin: const EdgeInsets.only(top: 6, bottom: 8),
-      padding: const EdgeInsets.all(10),
+      margin: const EdgeInsets.only(top: AppSpacing.x2, bottom: AppSpacing.x2),
+      padding: const EdgeInsets.all(AppSpacing.x3),
       decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 28, 99, 111),
-        borderRadius: BorderRadius.circular(10),
+        color: AppColors.primaryColor,
+        borderRadius: BorderRadius.circular(AppSpacing.radius8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Text(message, style: TextStyle(color: AppColors.whiteColor)),
-          const SizedBox(height: 6),
+          Text(
+            message,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.whiteColor,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.x2),
           Wrap(
             alignment: WrapAlignment.start,
             spacing: 8,
-            runSpacing: 6,
+            runSpacing: AppSpacing.x2,
             children: [
               if (activity != null && widget.onOpenActivity != null)
                 AppPressBounce(
@@ -983,11 +1016,16 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                     key: const ValueKey('open-follow-up-completion-activity'),
                     onPressed: () => widget.onOpenActivity!(activity),
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color.fromARGB(255, 21, 93, 226),
+                      backgroundColor: AppColors.noticeActionFill,
                       foregroundColor: AppColors.whiteColor,
+                      minimumSize: const Size(0, AppSpacing.x10),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                      ),
+                      textStyle: AppTypography.label,
                     ),
                     icon: const Icon(Iconsax.document_text_copy),
-                    label: const Text('VER ACTIVIDAD'),
+                    label: const Text('Ver actividad'),
                   ),
                 ),
               if (activity != null)
@@ -1002,23 +1040,28 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                           }),
                     style: FilledButton.styleFrom(
                       backgroundColor: _completionAcknowledged
-                          ? const Color.fromARGB(255, 90, 125, 195)
-                          : const Color.fromARGB(255, 22, 163, 224),
+                          ? AppColors.noticePrimaryActionDoneFill
+                          : AppColors.noticePrimaryActionFill,
+                      minimumSize: const Size(0, AppSpacing.x10),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                      ),
+                      textStyle: AppTypography.label,
                     ),
                     icon: Icon(
                       _completionAcknowledged
                           ? Iconsax.tick_circle
                           : Icons.info_outline,
                       color: _completionAcknowledged
-                          ? Color.fromARGB(255, 170, 237, 255)
-                          : Colors.white,
+                          ? AppColors.noticePrimaryActionDoneInk
+                          : AppColors.whiteColor,
                     ),
                     label: Text(
-                      _completionAcknowledged ? 'CONFIRMADO' : 'ENTENDIDO',
+                      _completionAcknowledged ? 'Confirmado' : 'Entendido',
                       style: TextStyle(
                         color: _completionAcknowledged
-                            ? Color.fromARGB(255, 170, 237, 255)
-                            : Colors.white,
+                            ? AppColors.noticePrimaryActionDoneInk
+                            : AppColors.whiteColor,
                       ),
                     ),
                   ),
@@ -1035,14 +1078,14 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
     onTap: widget.onOpenActivity == null
         ? null
         : () => widget.onOpenActivity!(activity),
-    borderRadius: BorderRadius.circular(10),
+    borderRadius: BorderRadius.circular(AppSpacing.radius12),
     child: Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(AppSpacing.x3),
       decoration: BoxDecoration(
         color: AppPalette.of(context).noticeFill,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppSpacing.radius12),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -1061,20 +1104,32 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
     ),
   );
 
+  ButtonStyle _formButtonStyle(Color background) => FilledButton.styleFrom(
+    backgroundColor: background,
+    disabledBackgroundColor: background.withValues(alpha: .4),
+    foregroundColor: AppColors.whiteColor,
+    disabledForegroundColor: AppColors.whiteColor.withValues(alpha: .4),
+    minimumSize: const Size.fromHeight(AppSpacing.x12),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppSpacing.radius8),
+    ),
+    textStyle: AppTypography.button,
+  );
+
   @override
   Widget build(BuildContext context) => Column(
     children: [
       ProspectDetailPanel(
         initiallyExpanded: true,
         nested: true,
-        headerColor: const Color.fromARGB(255, 33, 117, 140),
-        bodyColor: const Color.fromARGB(255, 33, 117, 140),
+        headerColor: AppPalette.of(context).panelHeaderFill,
+        bodyColor: AppPalette.of(context).panelBodyFill,
         title: 'Acerca del seguimiento',
         child: Container(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(AppSpacing.x2),
           decoration: BoxDecoration(
             color: AppPalette.of(context).nestedSurfaceFill,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppSpacing.radius12),
           ),
           child: Column(
             children: [
@@ -1119,14 +1174,14 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                 'Tibio',
                 'Frío',
               ], (v) => _priority = v),
-              const SizedBox(height: 6),
+              const SizedBox(height: AppSpacing.x2),
               _toggle(
                 '¿Hubo éxito en el contacto?',
                 _success,
                 (v) => setState(() => _success = v),
                 enabled: !_hasRegisteredCallResult,
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: AppSpacing.x2),
               _label(
                 'Notas de la interacción',
                 TextField(
@@ -1136,15 +1191,17 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                   onTapOutside: (_) =>
                       FocusManager.instance.primaryFocus?.unfocus(),
                   readOnly: widget.readOnly,
-                  minLines: 2,
-                  maxLines: 5,
-                  style: const TextStyle(color: Colors.white),
+                  minLines: 3,
+                  maxLines: 6,
+                  style: AppTypography.body.copyWith(
+                    color: AppPalette.of(context).nestedSurfaceInk,
+                  ),
                   decoration: _decoration(
                     _dirtyControls.contains('Notas de la interacción'),
                   ),
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: AppSpacing.x2),
               _toggle(
                 '¿Programar siguiente contacto?',
                 _schedule,
@@ -1188,16 +1245,13 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                       child: AppPressBounce(
                         enabled: !_saving,
                         child: FilledButton(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFFA34D4D),
-                            foregroundColor: Colors.white,
-                          ),
+                          style: _formButtonStyle(AppColors.destructiveColor),
                           onPressed: _saving ? null : _cancel,
-                          child: const Text('CANCELAR'),
+                          child: const Text('Cancelar'),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: AppSpacing.x2),
                     Expanded(
                       child: Semantics(
                         button: true,
@@ -1213,17 +1267,14 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
                               : null,
                           child: AppPressBounce(
                             child: FilledButton(
-                              style: FilledButton.styleFrom(
-                                backgroundColor: const Color(0xFF4CA382),
-                                foregroundColor: Colors.white,
-                              ),
+                              style: _formButtonStyle(AppColors.primaryColor),
                               onPressed:
                                   _saving ||
                                       _requiresCompletedCall ||
                                       widget.callInProgress
                                   ? null
                                   : _saveFollowUp,
-                              child: Text(_saving ? 'GUARDANDO…' : 'GUARDAR'),
+                              child: Text(_saving ? 'Guardando…' : 'Guardar'),
                             ),
                           ),
                         ),
@@ -1236,7 +1287,7 @@ class _ProspectFollowUpFormState extends State<ProspectFollowUpForm> {
           ),
         ),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: AppSpacing.x4),
       ProspectCallInformation(prospect: widget.prospect),
     ],
   );

@@ -22,7 +22,6 @@ class ProspectTile extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [ProspectAvatar(item: item)],
           ),
-          const SizedBox(height: AppSpacing.x1),
           Text(
             item.name,
             maxLines: 1,
@@ -31,7 +30,6 @@ class ProspectTile extends StatelessWidget {
             style: AppTypography.label.copyWith(
               color: AppColors.whiteColor,
               fontWeight: FontWeight.w400,
-              height: 10 / 12,
             ),
           ),
           if (item.timeLabel != null) ...[

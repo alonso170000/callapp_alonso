@@ -475,7 +475,7 @@ class AgendaService {
           ProspectStatus.canonical(row['prospecto_estatus'] as String),
         if (row['prioridad'] is String)
           (row['prioridad'] as String).replaceAll('frio', 'frío'),
-        if (row['cliente_id'] != null) 'CLIENTE',
+        if (row['cliente_id'] != null) 'Cliente',
       ],
       tipoProspecto:
           (row['prospecto_tipo'] ?? row['tipo_prospecto'])?.toString() ??

@@ -37,6 +37,14 @@ enum ProspectSection {
     ProspectSection.data => palette.sectionData,
     ProspectSection.history => palette.sectionHistory,
   };
+
+  Color accentInk(AppPalette palette) => switch (this) {
+    ProspectSection.history => palette.sectionHistoryInk,
+    ProspectSection.followUp ||
+    ProspectSection.discovery ||
+    ProspectSection.scripts ||
+    ProspectSection.data => AppColors.secondaryColor,
+  };
 }
 
 class ProspectDetailHeader extends StatelessWidget {
@@ -68,7 +76,7 @@ class ProspectDetailHeader extends StatelessWidget {
       'nov',
       'dic',
     ];
-    if (date == null) return _textBadge(context, 'Sin fecha', fontSize: 15);
+    if (date == null) return _textBadge(context, 'Sin fecha', fontSize: 16);
     return _badgeSurface(
       context,
       FittedBox(
@@ -79,39 +87,32 @@ class ProspectDetailHeader extends StatelessWidget {
           children: [
             Row(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      days[date.weekday - 1],
-                      style: const TextStyle(fontSize: 12, height: 1.3),
-                    ),
+                    Text(days[date.weekday - 1], style: AppTypography.caption),
                     Text(
                       months[date.month - 1],
-                      style: const TextStyle(fontSize: 12, height: 0.75),
+                      style: AppTypography.caption.copyWith(height: 1),
                     ),
                   ],
                 ),
-                const SizedBox(width: 3),
+                const SizedBox(width: AppSpacing.x1),
                 Text(
                   date.day.toString().padLeft(2, '0'),
                   textAlign: TextAlign.right,
-                  style: const TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.w500,
-                    height: 0.95,
+                  style: AppTypography.title.copyWith(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    height: 1,
                   ),
                 ),
               ],
             ),
-            Text(
-              '${date.year}',
-              maxLines: 1,
-              style: const TextStyle(fontSize: 11, height: 0.5),
-            ),
+            Text('${date.year}', maxLines: 1, style: AppTypography.caption),
           ],
         ),
       ),
@@ -129,16 +130,16 @@ class ProspectDetailHeader extends StatelessWidget {
           Text(
             '${date.hour % 12 == 0 ? 12 : date.hour % 12}:${date.minute.toString().padLeft(2, '0')}',
             maxLines: 1,
-            style: const TextStyle(
-              fontSize: 30,
-              fontWeight: FontWeight.w500,
+            style: AppTypography.title.copyWith(
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
               height: 1,
             ),
           ),
           Text(
             date.hour < 12 ? 'am' : 'pm',
             maxLines: 1,
-            style: const TextStyle(fontSize: 12, height: 0.5),
+            style: AppTypography.caption,
           ),
         ],
       ),
@@ -165,19 +166,19 @@ class ProspectDetailHeader extends StatelessWidget {
                 children: [
                   Text(
                     lines[0],
-                    style: TextStyle(
+                    style: AppTypography.title.copyWith(
                       fontSize: fontSize,
                       height: height,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(left: 16),
                     child: Text(
                       lines[1], //
-                      style: TextStyle(
+                      style: AppTypography.title.copyWith(
                         fontSize: fontSize,
-                        height: 0.7,
+                        height: 1,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -187,10 +188,10 @@ class ProspectDetailHeader extends StatelessWidget {
             : Text(
                 text,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: AppTypography.title.copyWith(
                   fontSize: fontSize,
                   height: height,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
       ),
@@ -202,15 +203,16 @@ class ProspectDetailHeader extends StatelessWidget {
     return Container(
       height: 56,
       alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.x2,
+        vertical: AppSpacing.x1,
+      ),
       decoration: BoxDecoration(
-        color: palette.headerBadgeFill,
-        borderRadius: BorderRadius.circular(12),
+        color: palette.brandDeep,
+        borderRadius: BorderRadius.circular(AppSpacing.radius12),
       ),
       child: DefaultTextStyle(
-        style: AppTypography.bodySmall.copyWith(
-          color: palette.headerBadgeForeground,
-        ),
+        style: AppTypography.bodySmall.copyWith(color: palette.onBrand),
         child: child,
       ),
     );
@@ -226,13 +228,13 @@ class ProspectDetailHeader extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       badge,
-      const SizedBox(height: 5),
+      const SizedBox(height: AppSpacing.x1),
       _indicatorLabel(context, label),
     ],
   );
 
   Widget _indicatorLabel(BuildContext context, String? label) => SizedBox(
-    height: 18,
+    height: AppSpacing.icon16,
     child: label == null
         ? const SizedBox.shrink()
         : FittedBox(
@@ -241,7 +243,9 @@ class ProspectDetailHeader extends StatelessWidget {
               label,
               textAlign: TextAlign.center,
               maxLines: 1,
-              style: AppTypography.tag.copyWith(color: AppColors.whiteColor),
+              style: AppTypography.label.copyWith(
+                color: AppPalette.of(context).onBrand,
+              ),
             ),
           ),
   );
@@ -257,7 +261,7 @@ class ProspectDetailHeader extends StatelessWidget {
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
         child: Column(
           children: [
             Row(
@@ -283,8 +287,9 @@ class ProspectDetailHeader extends StatelessWidget {
                         prospect.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTypography.title.copyWith(
-                          color: palette.headerBadgeForeground,
+                        style: AppTypography.subtitle.copyWith(
+                          color: palette.onBrand,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       Wrap(
@@ -299,26 +304,23 @@ class ProspectDetailHeader extends StatelessWidget {
                             ),
                         ],
                       ),
-                      SizedBox(height: 2),
                       if (prospect.assignedBy != null)
-                        Text(
-                          'Asignado por ${prospect.assignedBy?.split(' ').take(2).join(' ')}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTypography.caption.copyWith(
-                            color: palette.headerForeground,
+                        Padding(
+                          padding: const EdgeInsets.only(top: AppSpacing.x1),
+                          child: Text(
+                            'Asignado por ${prospect.assignedBy?.split(' ').take(2).join(' ')}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.caption.copyWith(
+                              color: palette.onBrand.withValues(alpha: .8),
+                            ),
                           ),
                         ),
                     ],
                   ),
                 ),
                 const SizedBox(width: 8),
-                ProspectAvatarBadge(
-                  prospect: prospect,
-                  borderColor: prospect.isClient
-                      ? AppColors.prospectClientAvatarBorder
-                      : null,
-                ),
+                ProspectAvatarBadge(prospect: prospect, radius: AppSpacing.x5),
               ],
             ),
             const SizedBox(height: 16),
@@ -347,12 +349,12 @@ class ProspectDetailHeader extends StatelessWidget {
                                     ? _textBadge(
                                         context,
                                         'Sin agendar',
-                                        fontSize: 17,
+                                        fontSize: 16,
                                       )
                                     : _dateBadge(context, next),
                               ),
                               if (showNextTime) ...[
-                                const SizedBox(width: 8),
+                                const SizedBox(width: AppSpacing.x3),
                                 Expanded(
                                   child: KeyedSubtree(
                                     key: const ValueKey(
@@ -364,14 +366,14 @@ class ProspectDetailHeader extends StatelessWidget {
                               ],
                             ],
                           ),
-                          const SizedBox(height: 5),
+                          const SizedBox(height: AppSpacing.x1),
                           _indicatorLabel(context, 'Próximo contacto'),
                         ],
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpacing.x3),
                 Expanded(
                   child: _indicator(
                     context,
@@ -380,7 +382,7 @@ class ProspectDetailHeader extends StatelessWidget {
                     badge: _dateBadge(context, prospect.assignedAt),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpacing.x3),
                 Expanded(
                   child: _indicator(
                     context,
@@ -405,7 +407,7 @@ class ProspectDetailHeader extends StatelessWidget {
                 children: ProspectSection.values
                     .map(
                       (section) => Padding(
-                        padding: const EdgeInsets.only(right: 6),
+                        padding: const EdgeInsets.only(right: AppSpacing.x2),
                         child: FilterChip(
                           label: Text(section.label),
                           selected: selected.contains(section.label),
@@ -418,17 +420,16 @@ class ProspectDetailHeader extends StatelessWidget {
                           materialTapTargetSize:
                               MaterialTapTargetSize.shrinkWrap,
                           visualDensity: VisualDensity.compact,
-                          padding: EdgeInsets.zero,
-                          labelPadding: EdgeInsets.symmetric(
-                            vertical: 5,
-                            horizontal: 7,
+                          labelPadding: const EdgeInsets.symmetric(
+                            vertical: AppSpacing.x1,
+                            horizontal: AppSpacing.x1,
                           ),
-                          backgroundColor: section.accent(palette),
-                          selectedColor: palette.chipSelectedFill,
+                          backgroundColor: AppColors.secondaryColor,
+                          selectedColor: section.accent(palette),
                           labelStyle: AppTypography.chip.copyWith(
                             color: selected.contains(section.label)
-                                ? palette.chipSelectedForeground
-                                : palette.nestedSurfaceInk,
+                                ? section.accentInk(palette)
+                                : AppColors.verdePastelColor,
                           ),
                         ),
                       ),
@@ -483,36 +484,39 @@ class _ProspectDetailPanelState extends State<ProspectDetailPanel> {
   @override
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
+    final headerColor = widget.nested
+        ? palette.panelBodyFill
+        : widget.headerColor;
+    final bodyColor = widget.nested ? palette.panelBodyFill : widget.bodyColor;
     return Material(
-      color: widget.bodyColor,
-      borderRadius: BorderRadius.circular(AppSpacing.radius12),
+      color: bodyColor,
+      borderRadius: BorderRadius.circular(AppSpacing.radius16),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
           Material(
-            color: widget.headerColor,
+            color: headerColor,
             child: InkWell(
               onTap: () => setState(() => _expanded = !_expanded),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacing.x3,
-                  vertical: AppSpacing.x2,
+                  vertical: AppSpacing.x3,
                 ),
                 child: Row(
                   children: [
                     Expanded(
                       child: Text(
                         widget.title,
-                        style:
-                            (widget.nested
-                                    ? AppTypography.bodyStrong
-                                    : AppTypography.subtitle)
-                                .copyWith(
-                                  color: widget.foreground ?? palette.panelInk,
-                                ),
+                        style: AppTypography.cardTitle.copyWith(
+                          color: widget.foreground ?? palette.panelInk,
+                        ),
                       ),
                     ),
                     Container(
+                      width: widget.nested ? AppSpacing.x7 : AppSpacing.icon32,
+                      height: widget.nested ? AppSpacing.x7 : AppSpacing.icon32,
+                      alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: palette.panelArrowFill,
                         borderRadius: BorderRadius.circular(AppSpacing.radius8),
@@ -522,7 +526,9 @@ class _ProspectDetailPanelState extends State<ProspectDetailPanel> {
                             ? Icons.keyboard_arrow_up
                             : Icons.keyboard_arrow_down,
                         color: palette.panelArrowForeground,
-                        size: AppSpacing.icon24,
+                        size: widget.nested
+                            ? AppSpacing.icon16
+                            : AppSpacing.icon20,
                       ),
                     ),
                   ],

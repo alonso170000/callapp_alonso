@@ -35,7 +35,7 @@ class ConvertProspectSheet extends StatelessWidget {
                   child: AppPressBounce(
                     child: TextButton(
                       onPressed: () => Navigator.pop(context, false),
-                      child: const Text('CANCELAR'),
+                      child: const Text('Cancelar'),
                     ),
                   ),
                 ),
@@ -44,7 +44,7 @@ class ConvertProspectSheet extends StatelessWidget {
                   child: AppPressBounce(
                     child: FilledButton(
                       onPressed: () => Navigator.pop(context, true),
-                      child: const Text('CONVERTIR'),
+                      child: const Text('Convertir'),
                     ),
                   ),
                 ),

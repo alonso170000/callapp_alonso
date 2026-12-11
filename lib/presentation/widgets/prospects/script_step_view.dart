@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:callerapp_frontend/presentation/models/guion_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/call_script_components.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
-import 'package:callerapp_frontend/resources/styles/styles.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:callerapp_frontend/services/script_template.dart';
 
 class ScriptStepView extends StatelessWidget {
@@ -41,8 +41,32 @@ class ScriptStepView extends StatelessWidget {
     _ => null,
   };
 
+  ButtonStyle _responseStyle(AppPalette palette) => OutlinedButton.styleFrom(
+    backgroundColor: palette.nestedFieldFill,
+    foregroundColor: palette.onSurface,
+    minimumSize: const Size.fromHeight(AppSpacing.x11),
+    side: BorderSide(color: palette.onSurface, width: 1.5),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppSpacing.radius12),
+    ),
+    textStyle: AppTypography.body.copyWith(fontWeight: FontWeight.w600),
+    iconSize: AppSpacing.icon24,
+  );
+
+  ButtonStyle _actionStyle(AppPalette palette) => FilledButton.styleFrom(
+    backgroundColor: palette.scriptActionFill,
+    foregroundColor: palette.scriptActionInk,
+    minimumSize: const Size.fromHeight(AppSpacing.x11),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppSpacing.radius8),
+    ),
+    textStyle: AppTypography.button,
+    iconColor: palette.scriptActionInk,
+  );
+
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     final renderedContent = _render(paso.contenido);
     final renderedNote = paso.notaAsesor == null
         ? null
@@ -65,12 +89,15 @@ class ScriptStepView extends StatelessWidget {
                 label: 'Volver al paso anterior',
                 button: true,
                 child: AppPressBounce(
-                  child: IconButton(
-                    tooltip: 'Volver al paso anterior',
-                    onPressed: onBack,
-                    icon: Icon(
-                      Icons.arrow_back_ios_new,
-                      color: AppPalette.of(context).scriptSurfaceInk,
+                  child: SizedBox.square(
+                    dimension: AppSpacing.x10,
+                    child: IconButton(
+                      tooltip: 'Volver al paso anterior',
+                      onPressed: onBack,
+                      icon: Icon(
+                        Icons.arrow_back_ios_new,
+                        color: palette.scriptSurfaceInk,
+                      ),
                     ),
                   ),
                 ),
@@ -78,52 +105,51 @@ class ScriptStepView extends StatelessWidget {
             Expanded(
               child: Text(
                 paso.titulo,
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                  color: AppPalette.of(context).scriptSurfaceInk,
+                style: AppTypography.subtitle.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: palette.scriptSurfaceInk,
                 ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: AppSpacing.x2),
         if (paso.notaPosicion == 'antes' && note != null) ...[
           note,
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.x2),
         ],
         for (final paragraph in renderedContent.split(RegExp(r'\n\s*\n'))) ...[
           CallScriptSpeech(text: paragraph),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.x2),
         ],
         if (renderedBullets.isNotEmpty) ...[
           CallScriptBenefits(items: renderedBullets),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.x2),
         ],
         if (paso.notaPosicion != 'antes' && note != null) ...[
           note,
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.x2),
         ],
         if (unresolved) ...[
           const CallScriptNote(
             text: 'Sustituye las variables entre llaves antes de leer.',
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.x2),
         ],
         if (paso.opciones.isNotEmpty)
           LayoutBuilder(
             builder: (context, constraints) => Wrap(
-              spacing: 10,
-              runSpacing: 8,
+              spacing: AppSpacing.x2,
+              runSpacing: AppSpacing.x2,
               children: paso.opciones
                   .map(
                     (option) => SizedBox(
                       width: constraints.maxWidth < 360
                           ? constraints.maxWidth
-                          : (constraints.maxWidth - 10) / 2,
+                          : (constraints.maxWidth - AppSpacing.x2) / 2,
                       child: AppPressBounce(
                         child: OutlinedButton.icon(
-                          style: callScriptButtonStyle(AppColors.scriptBlue),
+                          style: _responseStyle(palette),
                           onPressed: () => onNavigate(option.siguientePasoId),
                           icon: _icon(option.icono) == null
                               ? const SizedBox.shrink()
@@ -144,11 +170,14 @@ class ScriptStepView extends StatelessWidget {
             width: double.infinity,
             child: AppPressBounce(
               child: FilledButton.icon(
-                style: callScriptButtonStyle(AppColors.scriptBlue),
+                style: _actionStyle(palette),
                 onPressed: () => onNavigate(paso.siguientePasoId!),
                 iconAlignment: IconAlignment.end,
-                icon: const Icon(Iconsax.arrow_right_3_copy),
-                label: const Text('SEGUIR LEYENDO'),
+                icon: Icon(
+                  Iconsax.arrow_right_3_copy,
+                  color: palette.scriptActionInk,
+                ),
+                label: Text('Seguir leyendo', style: AppTypography.body.copyWith(fontWeight: FontWeight.w700) ),
               ),
             ),
           )
@@ -159,9 +188,11 @@ class ScriptStepView extends StatelessWidget {
                 AppPressBounce(
                   child: TextButton(
                     onPressed: onRestart,
-                    child: const Text(
+                    child: Text(
                       'Volver al inicio',
-                      style: TextStyle(color: Colors.white),
+                      style: AppTypography.body.copyWith(
+                        color: palette.onSurface,
+                      ),
                     ),
                   ),
                 ),

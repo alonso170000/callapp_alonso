@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_detail_widgets.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 class ProspectCallInformation extends StatelessWidget {
   final ProspectRecord prospect;
@@ -16,18 +17,17 @@ class ProspectCallInformation extends StatelessWidget {
   }
 
   Widget _field(BuildContext context, String label, Widget value) => Padding(
-    padding: const EdgeInsets.only(bottom: 10),
+    padding: const EdgeInsets.only(bottom: AppSpacing.x2),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontSize: 14,
+          style: AppTypography.bodySmall.copyWith(
             color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: AppSpacing.x1),
         value,
       ],
     ),
@@ -36,18 +36,22 @@ class ProspectCallInformation extends StatelessWidget {
   Widget _value(BuildContext context, String text, {bool compact = false}) =>
       Container(
         width: compact ? null : double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        constraints: const BoxConstraints(minHeight: AppSpacing.x12),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.x3,
+          vertical: AppSpacing.x3,
+        ),
         decoration: BoxDecoration(
-          color: const Color(0xFF398FA3),
-          borderRadius: BorderRadius.circular(9),
+          color: AppPalette.of(context).nestedFieldFill,
+          borderRadius: BorderRadius.circular(AppSpacing.radius8),
         ),
         child: Text(
           text,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: AppColors.prospectFormFieldText,
+          style: AppTypography.body.copyWith(
             fontSize: 16,
+            color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
       );
@@ -58,24 +62,23 @@ class ProspectCallInformation extends StatelessWidget {
     final callAt = prospect.lastCallAt;
     return ProspectDetailPanel(
       title: 'Información de la llamada',
-      headerColor: const Color.fromARGB(255, 33, 117, 140),
-      bodyColor: const Color.fromARGB(255, 33, 117, 140),
+      headerColor: AppPalette.of(context).panelHeaderFill,
+      bodyColor: AppPalette.of(context).panelBodyFill,
       nested: true,
       initiallyExpanded: true,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(10, 10, 10, 2),
+        padding: const EdgeInsets.all(AppSpacing.x2),
         decoration: BoxDecoration(
           color: AppPalette.of(context).nestedSurfaceFill,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppSpacing.radius12),
         ),
         child: callAt == null
             ? Padding(
-                padding: EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.only(bottom: AppSpacing.x2),
                 child: Text(
                   'Sin llamada registrada.',
-                  style: TextStyle(
-                    fontSize: 17,
+                  style: AppTypography.body.copyWith(
                     color: AppPalette.of(context).nestedSurfaceInk,
                   ),
                 ),
@@ -104,7 +107,7 @@ class ProspectCallInformation extends StatelessWidget {
                     'Fecha/hora',
                     Wrap(
                       spacing: 8,
-                      runSpacing: 6,
+                      runSpacing: AppSpacing.x2,
                       children: [
                         _value(
                           context,

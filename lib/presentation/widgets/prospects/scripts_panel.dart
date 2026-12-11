@@ -1,8 +1,11 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/models/guion_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/script_accordion.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 class ProspectScriptsPanel extends StatelessWidget {
   const ProspectScriptsPanel({
@@ -30,12 +33,12 @@ class ProspectScriptsPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     if (loading && guiones == null) {
       return const Padding(
-        padding: EdgeInsets.all(24),
+        padding: EdgeInsets.all(AppSpacing.x6),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             CircularProgressIndicator(),
-            SizedBox(width: 12),
+            SizedBox(width: AppSpacing.x3),
             Text('Cargando guiones…'),
           ],
         ),
@@ -46,7 +49,7 @@ class ProspectScriptsPanel extends StatelessWidget {
         child: Column(
           children: [
             Text(error!, textAlign: TextAlign.center),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.x2),
             AppPressBounce(
               child: FilledButton(
                 onPressed: onRetry,
@@ -61,9 +64,13 @@ class ProspectScriptsPanel extends StatelessWidget {
     if (scripts.isEmpty) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.x4),
           child: Text(
             emptyMessage ?? 'Este desarrollo aún no tiene guiones publicados.',
+            style: TextStyle().copyWith(
+              color: AppColors.whiteColor,
+              fontSize: 14,
+            ),
           ),
         ),
       );
@@ -73,15 +80,18 @@ class ProspectScriptsPanel extends StatelessWidget {
         if (offline)
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(8),
-            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(AppSpacing.x2),
+            margin: const EdgeInsets.only(bottom: AppSpacing.x3),
             decoration: BoxDecoration(
-              color: AppColors.scriptNote,
-              borderRadius: BorderRadius.circular(8),
+              color: AppPalette.of(context).scriptNoteFill,
+              borderRadius: BorderRadius.circular(AppSpacing.radius8),
             ),
-            child: const Text(
+            child: Text(
               'Sin conexión · guion guardado',
               textAlign: TextAlign.center,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppPalette.of(context).nestedSurfaceInk,
+              ),
             ),
           ),
         for (var index = 0; index < scripts.length; index++) ...[
@@ -93,7 +103,7 @@ class ProspectScriptsPanel extends StatelessWidget {
             asesorName: asesorName,
             desarrolloName: desarrolloName,
           ),
-          if (index < scripts.length - 1) const SizedBox(height: 12),
+          if (index < scripts.length - 1) const SizedBox(height: AppSpacing.x3),
         ],
       ],
     );

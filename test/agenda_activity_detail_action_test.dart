@@ -23,7 +23,7 @@ void main() {
       prospectId: 5,
       type: 'seguimiento',
       medium: 'whatsapp',
-      title: 'SEGUIMIENTO',
+      title: 'Seguimiento',
       prospect: 'Ana Pérez',
       description: '',
       date: DateTime(2026, 11, 12),

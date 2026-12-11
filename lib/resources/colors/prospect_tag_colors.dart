@@ -12,9 +12,9 @@ class ProspectTagColors {
       {'caliente', 'tibio', 'frio', 'sin calificar'}.contains(_key(value));
 
   static Color priority(String value) => switch (_key(value)) {
-    'caliente' => const Color(0xFFFF535C),
-    'tibio' => const Color(0xFFE5B120),
-    _ => const Color(0xFF25C3E0),
+    'caliente' => AppColors.prospectTagHot,
+    'tibio' => AppColors.prospectTagWarm,
+    _ => AppColors.prospectTagCold,
   };
 
   static Color status(String value) => switch (_key(value)) {
@@ -37,6 +37,9 @@ class ProspectTagColors {
   static Color foreground(String value) => _key(value) == 'cliente'
       ? clientForeground
       : isPriority(value)
-      ? Colors.white
-      : Colors.black;
+      ? switch (_key(value)) {
+          'caliente' || 'frio' => AppColors.whiteColor,
+          _ => AppColors.textDarkColor,
+        }
+      : AppColors.textDarkColor;
 }

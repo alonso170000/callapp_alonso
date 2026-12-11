@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/models/home_models.dart';
+import 'package:callerapp_frontend/presentation/widgets/lead_initials_avatar_widget.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
-import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 class ProspectAvatar extends StatelessWidget {
   final ProspectItem item;
@@ -11,41 +11,12 @@ class ProspectAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initials = item.name
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((part) => part.isNotEmpty)
-        .take(2)
-        .map((part) => part[0].toUpperCase())
-        .join();
-    final fallback = Center(
-      child: Text(
-        initials,
-        style: AppTypography.headline.copyWith(
-          color: AppColors.verdePastelColor,
-          fontSize: 20,
-        ),
-      ),
-    );
     return SizedBox.square(
       dimension: 64,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          ClipOval(
-            child: ColoredBox(
-            color: AppColors.verdePastelColor,
-              child: item.avatarUrl == null || item.avatarUrl!.isEmpty
-                  ? fallback
-                  : Image.network(
-                      item.avatarUrl!,
-                      width: 64,
-                      height: 64,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => fallback,
-                    ),
-            ),
-          ),
+          LeadInitialsAvatarWidget(name: item.name, dimension: 64),
           if (item.marker case final marker?)
             Positioned(
               right: 0,

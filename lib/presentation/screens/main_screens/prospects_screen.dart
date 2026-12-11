@@ -21,8 +21,9 @@ import 'package:callerapp_frontend/presentation/models/contact_medium.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_action.dart';
 import 'package:callerapp_frontend/presentation/widgets/home/home_dashboard_widgets.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
-import 'package:callerapp_frontend/resources/colors/prospect_tag_colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:callerapp_frontend/presentation/screens/main_screens/prospect_detail_screen.dart';
 import 'package:callerapp_frontend/services/phone_call_service.dart';
 import 'package:callerapp_frontend/services/phone_number.dart';
@@ -260,9 +261,9 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Material(
                     color: value == _advanced.sort
-                        ? AppColors.secondaryColor
-                        : AppPalette.of(sheetContext).selectedForeground,
-                    borderRadius: BorderRadius.circular(10),
+                        ? AppPalette.of(sheetContext).chipSelectedFill
+                        : AppColors.transparentColor,
+                    borderRadius: BorderRadius.circular(AppSpacing.radius8),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
                       key: ValueKey('prospect-sort-$value'),
@@ -270,31 +271,27 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 16,
-                          vertical: 14,
+                          vertical: AppSpacing.x3,
                         ),
                         child: Row(
                           children: [
                             Expanded(
                               child: Text(
                                 value,
-                                style: TextStyle(
-                                  fontFamily: 'SulphurPoint',
-                                  fontSize: 18,
-                                  fontWeight: value == _advanced.sort
-                                      ? FontWeight.bold
-                                      : FontWeight.normal,
+                                style: AppTypography.bodyStrong.copyWith(
                                   color: value == _advanced.sort
-                                      ? AppColors.primaryColor
-                                      : Theme.of(sheetContext)
-                                            .colorScheme
-                                            .onSurface,
+                                      ? AppPalette.of(sheetContext)
+                                            .chipSelectedForeground
+                                      : AppPalette.of(sheetContext).onSurface,
                                 ),
                               ),
                             ),
                             if (value == _advanced.sort)
-                              const Icon(
+                              Icon(
                                 Icons.check_rounded,
-                                color: AppColors.primaryColor,
+                                size: AppSpacing.icon20,
+                                color: AppPalette.of(sheetContext)
+                                    .chipSelectedForeground,
                               ),
                           ],
                         ),
@@ -431,15 +428,18 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                 children: [
                   Text(
                     prospect.name,
-                    style: TextStyle(
-                      fontFamily: 'BebasNeue',
-                      fontSize: 28,
-                      color: Theme.of(sheetContext).colorScheme.primary,
+                    style: AppTypography.title.copyWith(
+                      color: AppPalette.of(sheetContext).pageTitle,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(question),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AppSpacing.x2),
+                  Text(
+                    question,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppPalette.of(sheetContext).onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.x5),
                   if (medium != ContactMedium.llamada)
                     AppPressBounce(
                       child: FilledButton(
@@ -720,7 +720,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
         key: const PageStorageKey('prospects-list'),
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
             sliver: SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -736,47 +736,47 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                         ? 'Todos los prospectos'
                         : 'Mis prospectos',
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: AppSpacing.x5),
                   TextField(
                     controller: _search,
                     onChanged: (_) => setState(() {}),
-                    style: TextStyle(
-                      fontFamily: 'SulphurPoint',
-                      fontSize: 8,
-                      color: palette.fieldForeground,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: palette.chipForeground,
                     ),
                     decoration: InputDecoration(
                       hintText: 'Buscar por nombre, teléfono o email...',
-                      hintStyle: TextStyle(
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 14,
+                      hintStyle: AppTypography.bodySmall.copyWith(
                         color: palette.fieldHint,
+                        fontWeight: FontWeight.w600,
                       ),
                       filled: true,
-                      fillColor: palette.fieldFill,
-                      contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                      fillColor: palette.chipFill,
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.x4,
+                        vertical: AppSpacing.x4,
+                      ),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(
+                          AppSpacing.radius16,
+                        ),
                         borderSide: BorderSide.none,
                       ),
                       prefixIcon: Icon(
                         Iconsax.search_normal_1_copy,
-                        color: palette.fieldForeground,
-                        size: 23,
+                        color: palette.chipForeground,
+                        size: AppSpacing.icon24,
                       ),
                       suffixIcon: Padding(
-                        padding: const EdgeInsets.all(6),
+                        padding: const EdgeInsets.all(AppSpacing.x2),
                         child: Badge(
                           isLabelVisible: activeFilters.isNotEmpty,
                           label: Text(
                             '${activeFilters.length}',
-                            style: TextStyle(
-                              fontFamily: 'SulphurPoint',
-                              fontSize: 10,
-                              color: palette.nestedSurfaceInk,
+                            style: AppTypography.label.copyWith(
+                              color: AppColors.secondaryColor,
                             ),
                           ),
-                          backgroundColor: AppColors.primaryColor,
+                          backgroundColor: palette.accentFill,
                           child: Semantics(
                             container: true,
                             value: '${activeFilters.length} filtros activos',
@@ -787,7 +787,9 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                                   backgroundColor: palette.brandFill,
                                   foregroundColor: palette.onBrand,
                                   shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(8),
+                                    borderRadius: BorderRadius.circular(
+                                      AppSpacing.radius12,
+                                    ),
                                   ),
                                 ),
                                 onPressed: _showFilters,
@@ -805,7 +807,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
-                      spacing: 6,
+                      spacing: AppSpacing.x2,
                       children: _statuses.map((filter) {
                         final isAll = filter == 'Todos';
                         final selected = isAll
@@ -814,12 +816,6 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                                     _advanced.status ?? '',
                                   ) ==
                                   ProspectSearch.normalize(filter);
-                        final selectedFill = isAll
-                            ? palette.chipSelectedFill
-                            : ProspectTagColors.status(filter);
-                        final selectedInk = isAll
-                            ? palette.chipSelectedForeground
-                            : palette.nestedSurfaceInk;
                         return ChoiceChip(
                           label: Text(filter),
                           selected: selected,
@@ -827,42 +823,59 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                           onSelected: (_) => setState(() {
                             _advanced.status = isAll ? null : filter;
                           }),
-                          selectedColor: selectedFill,
+                          selectedColor: palette.chipSelectedFill,
                           backgroundColor: palette.chipFill,
                           side: BorderSide.none,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(5),
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radius8,
+                            ),
                           ),
                           materialTapTargetSize:
                               MaterialTapTargetSize.shrinkWrap,
                           visualDensity: VisualDensity.compact,
                           labelPadding: const EdgeInsets.symmetric(
-                            horizontal: 5,
+                            horizontal: AppSpacing.x3,
                           ),
-                          labelStyle: TextStyle(
-                            fontFamily: 'SulphurPoint',
-                            fontSize: 12,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.x3,
+                            vertical: AppSpacing.x2,
+                          ),
+                          labelStyle: AppTypography.chip.copyWith(
                             color: selected
-                                ? selectedInk
+                                ? palette.chipSelectedForeground
                                 : palette.chipForeground,
                           ),
                         );
                       }).toList(),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 3),
                   if (activeFilters.isNotEmpty)
                     SingleChildScrollView(
                       key: const ValueKey('prospect-active-filters'),
                       scrollDirection: Axis.horizontal,
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
-                        spacing: 6,
+                        spacing: AppSpacing.x2,
                         children: activeFilters
                             .map(
                               (filter) => InputChip(
                                 label: Text(filter.label),
-                                deleteIcon: const Icon(Icons.close_rounded),
+                                deleteIcon: const Icon(
+                                  Icons.close_rounded,
+                                  size: AppSpacing.icon16,
+                                ),
+                                side: BorderSide.none,
+                                backgroundColor: palette.chipFill,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    AppSpacing.radius8,
+                                  ),
+                                ),
+                                labelStyle: AppTypography.chip.copyWith(
+                                  color: palette.chipForeground,
+                                ),
                                 onDeleted: () => setState(
                                   () => _advanced = _advanced.clearGroup(
                                     filter.group,
@@ -873,7 +886,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                             .toList(),
                       ),
                     ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 3),
                   Wrap(
                     alignment: WrapAlignment.spaceBetween,
                     crossAxisAlignment: WrapCrossAlignment.center,
@@ -882,28 +895,33 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                     children: [
                       Text(
                         prospects.length == 1
-                            ? 'MOSTRANDO 1 PROSPECTO'
-                            : 'MOSTRANDO ${prospects.length} PROSPECTOS',
-                        style: TextStyle(
-                          fontFamily: 'BebasNeue',
-                          fontSize: 20,
-                          color: Theme.of(context).colorScheme.primary,
+                            ? 'Mostrando 1 prospecto'
+                            : 'Mostrando ${prospects.length} prospectos',
+                        style: AppTypography.subtitle.copyWith(
+                          color: palette.onSurface,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
                         ),
                       ),
+                      SizedBox(width: 8),
                       Tooltip(
                         message: 'Ordenar prospectos',
                         child: InkWell(
                           key: const ValueKey('prospect-sort-selector'),
                           onTap: _selectSort,
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radius8,
+                          ),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 8,
+                              horizontal: AppSpacing.x2,
+                              vertical: AppSpacing.x2,
                             ),
                             decoration: BoxDecoration(
                               color: palette.chipFill,
-                              borderRadius: BorderRadius.circular(6),
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radius8,
+                              ),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -913,19 +931,17 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                                     _advanced.sort,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontFamily: 'SulphurPoint',
+                                    style: AppTypography.bodySmall.copyWith(
+                                      color: palette.chipForeground,
+                                      fontWeight: FontWeight.w600,
                                       fontSize: 12,
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .primary,
                                     ),
                                   ),
                                 ),
                                 Icon(
                                   Icons.keyboard_arrow_down,
-                                  color: Theme.of(context).colorScheme.primary,
-                                  size: 18,
+                                  color: palette.chipForeground,
+                                  size: AppSpacing.icon20,
                                 ),
                               ],
                             ),
@@ -934,7 +950,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: AppSpacing.x2),
                 ],
               ),
             ),
@@ -946,7 +962,14 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Row(
                   children: [
-                    Expanded(child: Text(_error!)),
+                    Expanded(
+                      child: Text(
+                        _error!,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: palette.fieldErrorInk,
+                        ),
+                      ),
+                    ),
                     AppPressBounce(
                       child: TextButton(
                         onPressed: _load,
@@ -969,29 +992,19 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                     Icon(
                       Iconsax.search_normal_1_copy,
                       size: 40,
-                      color: Theme.of(context).colorScheme.primary,
+                      color: palette.pageTitle,
                     ),
                     const SizedBox(height: 12),
                     Text(
                       'Aún no tienes prospectos asignados',
-                      style: TextStyle(
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 18,
-                        color: Theme.of(context).colorScheme.primary,
+                      style: AppTypography.body.copyWith(
+                        color: palette.onSurface,
                       ),
                     ),
                     AppPressBounce(
                       child: TextButton(
                         onPressed: _load,
-                        child: Text(
-                          'Actualizar',
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.primary,
-                            fontFamily: 'BebasNeue',
-                            fontWeight: FontWeight.w900,
-                            fontSize: 20,
-                          ),
-                        ),
+                        child: const Text('Actualizar'),
                       ),
                     ),
                   ],
@@ -1013,16 +1026,14 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                     Icon(
                       Iconsax.search_normal_1_copy,
                       size: 40,
-                      color: Theme.of(context).colorScheme.primary,
+                      color: palette.pageTitle,
                     ),
                     const SizedBox(height: 12),
                     Text(
                       'No hay prospectos con estos filtros',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 18,
-                        color: Theme.of(context).colorScheme.primary,
+                      style: AppTypography.body.copyWith(
+                        color: palette.onSurface,
                       ),
                     ),
                     AppPressBounce(
@@ -1046,7 +1057,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
               ),
             ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 118),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
             sliver: SliverList.builder(
               itemCount: prospects.length,
               itemBuilder: (_, index) {
@@ -1056,7 +1067,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                   activities: _activities,
                 );
                 return Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.x3),
                   child: ProspectCard(
                     prospect: prospect,
                     action: action,

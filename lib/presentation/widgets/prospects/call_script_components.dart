@@ -1,24 +1,23 @@
 import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 class CallScriptBenefits extends StatelessWidget {
   final List<String> items;
-  final Color color;
+  final Color? color;
 
-  const CallScriptBenefits({
-    super.key,
-    required this.items,
-    this.color = AppColors.scriptBenefits,
-  });
+  const CallScriptBenefits({super.key, required this.items, this.color});
 
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
     padding: const EdgeInsets.all(7),
     decoration: BoxDecoration(
-      color: color,
-      borderRadius: BorderRadius.circular(8),
+      color: color ?? AppPalette.of(context).scriptSpeechFill,
+      borderRadius: BorderRadius.circular(AppSpacing.radius12),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,19 +28,17 @@ class CallScriptBenefits extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
+                  Icon(
                     Iconsax.tick_circle_copy,
-                    size: 17,
-                    color: AppColors.scriptCheck,
+                    size: AppSpacing.icon16,
+                    color: AppPalette.of(context).onSurface,
                   ),
-                  const SizedBox(width: 5),
+                  const SizedBox(width: AppSpacing.x2),
                   Expanded(
                     child: Text(
                       item,
-                      style: const TextStyle(
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 14,
-                        color: AppColors.scriptBenefitText,
+                      style: AppTypography.body.copyWith(
+                        color: AppPalette.of(context).scriptSurfaceInk,
                       ),
                     ),
                   ),
@@ -64,15 +61,13 @@ class CallScriptSpeech extends StatelessWidget {
     width: double.infinity,
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
-      color: AppColors.scriptSpeech,
-      borderRadius: BorderRadius.circular(10),
+      color: AppPalette.of(context).scriptSpeechFill,
+      borderRadius: BorderRadius.circular(AppSpacing.radius12),
     ),
     child: Text(
       text,
-      style: const TextStyle(
-        color: Colors.black,
-        fontFamily: 'SulphurPoint',
-        fontSize: 15,
+      style: AppTypography.body.copyWith(
+        color: AppPalette.of(context).scriptSpeechInk,
         height: 1.45,
       ),
     ),
@@ -89,21 +84,17 @@ class CallScriptNote extends StatelessWidget {
     width: double.infinity,
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
-      color: AppColors.scriptNote,
-      borderRadius: BorderRadius.circular(10),
+      color: AppPalette.of(context).scriptNoteFill,
+      borderRadius: BorderRadius.circular(AppSpacing.radius12),
     ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(width: 8),
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(
-              color: AppColors.scriptNoteText,
-              fontFamily: 'SulphurPoint',
-              fontSize: 14,
-              height: 1.4,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppPalette.of(context).nestedSurfaceInk,
               fontStyle: FontStyle.italic,
             ),
           ),
@@ -129,8 +120,8 @@ class CallScriptServiceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: AppColors.scriptSpeech,
-      borderRadius: BorderRadius.circular(7),
+      color: AppPalette.of(context).nestedFieldFill,
+      borderRadius: BorderRadius.circular(AppSpacing.radius12),
     ),
     clipBehavior: Clip.antiAlias,
     child: Column(
@@ -138,29 +129,29 @@ class CallScriptServiceCard extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-          color: AppColors.scriptServiceHeader,
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.x3,
+            vertical: AppSpacing.x2,
+          ),
+          color: AppColors.secondaryColor,
           child: Text(
             title,
-            style: const TextStyle(
-              color: Colors.white,
-              fontFamily: 'SulphurPoint',
-              fontSize: 14,
+            style: AppTypography.body.copyWith(
+              color: AppPalette.of(context).onBrand,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ),
         Padding(
-          padding: const EdgeInsets.all(6),
+          padding: const EdgeInsets.all(AppSpacing.x3),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (var i = 0; i < items.length; i++)
                 Text(
                   '${items[i]}${i < items.length - 1 ? separator : ''}',
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontFamily: 'SulphurPoint',
-                    fontSize: 14,
+                  style: AppTypography.body.copyWith(
+                    color: AppPalette.of(context).nestedSurfaceInk,
                   ),
                 ),
             ],
@@ -179,14 +170,15 @@ class CallScriptColumns extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) => Wrap(
-      spacing: 12,
-      runSpacing: 12,
+      spacing: AppSpacing.x3,
+      runSpacing: AppSpacing.x3,
       children: children
           .map(
             (child) => SizedBox(
               width: constraints.maxWidth < 540
                   ? constraints.maxWidth
-                  : (constraints.maxWidth - 12 * (children.length - 1)) /
+                  : (constraints.maxWidth -
+                            AppSpacing.x3 * (children.length - 1)) /
                         children.length,
               child: child,
             ),

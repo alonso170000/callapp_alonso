@@ -291,7 +291,6 @@ class _SearchScreenState extends State<SearchScreen> {
       textInputAction: TextInputAction.search,
       cursorColor: palette.fieldForeground,
       style: TextStyle(
-        fontFamily: 'SulphurPoint',
         fontSize: 16,
         color: palette.fieldForeground,
       ),
@@ -300,7 +299,6 @@ class _SearchScreenState extends State<SearchScreen> {
       decoration: InputDecoration(
         hintText: 'Buscar prospecto...',
         hintStyle: TextStyle(
-          fontFamily: 'SulphurPoint',
           fontSize: 15,
           color: palette.fieldHint,
         ),
@@ -532,7 +530,6 @@ class _SearchNotice extends StatelessWidget {
               child: Text(
                 message,
                 style: TextStyle(
-                  fontFamily: 'SulphurPoint',
                   fontSize: 13,
                   color: palette.noticeInk,
                 ),

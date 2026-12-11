@@ -16,6 +16,8 @@ import 'package:callerapp_frontend/presentation/widgets/prospects/reactivation_t
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_tag.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 
 class ProspectCard extends StatelessWidget {
   final ProspectRecord prospect;
@@ -46,19 +48,16 @@ class ProspectCard extends StatelessWidget {
             children: [
               Text(
                 prospect.name,
-                style: TextStyle(
-                  fontFamily: 'BebasNeue',
-                  fontSize: 28,
-                  color: Theme.of(context).colorScheme.primary,
+                style: AppTypography.title.copyWith(
+                  color: AppPalette.of(context).pageTitle,
                 ),
               ),
               Text(
                 medium == ContactMedium.llamada
                     ? 'Datos para llamar'
                     : 'Datos para ${medium.actionLabel.toLowerCase()}',
-                style: const TextStyle(
-                  fontFamily: 'SulphurPoint',
-                  fontSize: 18,
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppPalette.of(context).onSurface,
                 ),
               ),
               const SizedBox(height: 12),
@@ -70,8 +69,8 @@ class ProspectCard extends StatelessWidget {
                 prospect.id == null
                     ? 'Contacto de ejemplo'
                     : 'Datos de contacto',
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppPalette.of(context).mutedInk,
                 ),
               ),
               AppPressBounce(
@@ -106,20 +105,20 @@ class ProspectCard extends StatelessWidget {
     final now = businessNow();
     final today = DateUtils.dateOnly(now);
     final dateColor = date != null && DateUtils.dateOnly(date).isBefore(today)
-        ? const Color.fromARGB(255, 255, 159, 164)
-        : const Color(0xFFA8F5E4);
+        ? AppColors.prospectTagOverdue
+        : AppColors.prospectTagSchedule;
     final timeColor = date != null && date.isBefore(now)
-        ? const Color.fromARGB(255, 255, 159, 164)
-        : const Color(0xFFA8F5E4);
+        ? AppColors.prospectTagOverdue
+        : AppColors.prospectTagSchedule;
     String two(int value) => value.toString().padLeft(2, '0');
     final temperatureColor = ProspectTagColors.priority(prospect.temperature);
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.x3),
         decoration: BoxDecoration(
           color: AppPalette.of(context).brandFill,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(AppSpacing.radius16),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,11 +127,12 @@ class ProspectCard extends StatelessWidget {
               children: [
                 ProspectAvatarBadge(
                   prospect: prospect,
+                  radius: AppSpacing.x4,
                   borderColor: prospect.isClient
                       ? AppColors.prospectClientAvatarBorder
                       : null,
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: AppSpacing.x2),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,11 +141,10 @@ class ProspectCard extends StatelessWidget {
                         prospect.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontFamily: 'BebasNeue',
-                          fontSize: 23,
-                          height: 1.05,
-                          color: AppColors.homeWarmText,
+                        style: AppTypography.body.copyWith(
+                          color: AppColors.whiteColor,
+                          fontWeight: FontWeight.w700,
+                          height: 1.25,
                         ),
                       ),
                       Text(
@@ -157,17 +156,14 @@ class ProspectCard extends StatelessWidget {
                             : prospect.daysSinceContact == 0
                             ? 'Sin contacto'
                             : 'Llamada · Hace ${prospect.daysSinceContact} ${prospect.daysSinceContact == 1 ? 'día' : 'días'}',
-                        style: const TextStyle(
-                          fontFamily: 'SulphurPoint',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFFB0E4DB),
+                        style: AppTypography.caption.copyWith(
+                          color: AppColors.verdePastelColor
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: AppSpacing.x2),
                 _action(context),
               ],
             ),
@@ -176,14 +172,11 @@ class ProspectCard extends StatelessWidget {
               prospect.note,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontFamily: 'SulphurPoint',
-                fontSize: 14,
-                height: 1.2,
-                color: Colors.white,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.whiteColor,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSpacing.x2),
             Wrap(
               spacing: 4,
               runSpacing: 4,
@@ -192,12 +185,14 @@ class ProspectCard extends StatelessWidget {
                 _tag(
                   labelCase(prospect.temperature),
                   temperatureColor,
-                  foreground: Colors.white,
+                  foreground: ProspectTagColors.foreground(
+                    prospect.temperature,
+                  ),
                 ),
                 if (prospect.isReactivation) const ReactivationTag(),
                 if (prospect.isClient)
                   ProspectTag(
-                    label: 'CLIENTE',
+                    label: 'Cliente',
                     background: ProspectTagColors.client,
                     foreground: ProspectTagColors.clientForeground,
                   ),
@@ -235,16 +230,16 @@ class ProspectCard extends StatelessWidget {
                     ? onContact!(medium)
                     : _contact(context, medium),
             style: IconButton.styleFrom(
-              backgroundColor: AppColors.prospectActionOptions,
-              foregroundColor: AppColors.textDarkColor,
-              minimumSize: const Size(40, 40),
-              maximumSize: const Size(40, 40),
+              backgroundColor: AppColors.accentColor,
+              foregroundColor: AppColors.whiteColor,
+              minimumSize: const Size.square(AppSpacing.x9),
+              maximumSize: const Size.square(AppSpacing.x9),
               padding: EdgeInsets.zero,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(9),
+                borderRadius: BorderRadius.circular(AppSpacing.radius8),
               ),
             ),
-            icon: const Icon(Iconsax.more_copy, size: 22),
+            icon: const Icon(Iconsax.more_copy, size: AppSpacing.icon20),
           ),
         ),
       );
@@ -273,36 +268,25 @@ class ProspectCard extends StatelessWidget {
                 }
               },
         style: IconButton.styleFrom(
-          backgroundColor: switch (medium) {
-            ContactMedium.llamada => AppColors.prospectActionCall,
-            ContactMedium.whatsapp => AppColors.prospectActionWhastapp,
-            ContactMedium.facebook => AppColors.prospectActionFacebook,
-            ContactMedium.correo => AppColors.prospectActionMail,
-          },
-          foregroundColor: AppColors.textDarkColor,
-          minimumSize: const Size(40, 40),
-          maximumSize: const Size(40, 40),
+          backgroundColor: AppColors.accentColor,
+          foregroundColor: AppColors.whiteColor,
+          minimumSize: const Size.square(AppSpacing.x9),
+          maximumSize: const Size.square(AppSpacing.x9),
           padding: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.radius8),
+          ),
         ),
-        icon: Icon(icon, size: 22),
+        icon: Icon(icon, size: AppSpacing.icon20),
       ),
     );
   }
 
-  Widget _tag(String text, Color color, {Color foreground = Colors.black}) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-      color: color,
-      child: Text(
-        text,
-        style: TextStyle(
-          fontFamily: 'BebasNeue',
-          fontSize: 16,
-          height: 1.1,
-          color: foreground,
-        ),
-      ),
-    );
+  Widget _tag(
+    String text,
+    Color color, {
+    Color foreground = AppColors.textDarkColor,
+  }) {
+    return ProspectTag(label: text, background: color, foreground: foreground);
   }
 }

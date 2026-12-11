@@ -1,7 +1,9 @@
 import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_search.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_avatar_badge.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
 
 /// Fila de resultado o de sugerencia del buscador global.
@@ -59,11 +61,10 @@ class ProspectSearchTile extends StatelessWidget {
                         prospect.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'BebasNeue',
-                          fontSize: 22,
+                        style: AppTypography.body.copyWith(
+                          color: AppColors.whiteColor,
+                          fontWeight: FontWeight.w600,
                           height: 1,
-                          color: palette.onBrand,
                         ),
                       ),
                       const SizedBox(height: 3),
@@ -71,9 +72,7 @@ class ProspectSearchTile extends StatelessWidget {
                         _subtitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'SulphurPoint',
-                          fontSize: 13,
+                        style: AppTypography.caption.copyWith(
                           color: palette.headerChipForeground,
                         ),
                       ),
@@ -90,11 +89,9 @@ class ProspectSearchTile extends StatelessWidget {
                           ),
                           child: Text(
                             label,
-                            style: TextStyle(
-                              fontFamily: 'SulphurPoint',
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
+                            style: AppTypography.caption.copyWith(
                               color: palette.secondaryActionForeground,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),

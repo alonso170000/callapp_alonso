@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
 import 'package:callerapp_frontend/services/business_clock.dart';
 
@@ -28,10 +31,10 @@ class AgendaMonthCalendar extends StatelessWidget {
         .toSet();
     final today = DateUtils.dateOnly(businessNow());
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+      padding: const EdgeInsets.all(AppSpacing.x3),
       decoration: BoxDecoration(
-        color: palette.calendarSurface,
-        borderRadius: BorderRadius.circular(20),
+        color: palette.agendaSoftSurface,
+        borderRadius: BorderRadius.circular(AppSpacing.radius20),
       ),
       child: Column(
         children: [
@@ -42,17 +45,16 @@ class AgendaMonthCalendar extends StatelessWidget {
                     child: Text(
                       label,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 14,
-                        color: Theme.of(context).colorScheme.primary,
+                      style: AppTypography.label.copyWith(
+                        color: palette.onSurface,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
                 )
                 .toList(),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.x2),
           ...List.generate(
             weeks,
             (week) => Row(
@@ -68,13 +70,10 @@ class AgendaMonthCalendar extends StatelessWidget {
                 final hasActivities = activityDates.contains(date);
                 final foreground = selected
                     ? palette.selectedForeground
-                    : isToday
-                    ? palette.todayForeground
-                    : Theme.of(context).colorScheme.primary
-                          .withValues(alpha: inMonth ? 1 : 0.35);
+                    : palette.onSurface.withValues(alpha: inMonth ? 1 : 0.4);
                 return Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.all(2),
+                    padding: const EdgeInsets.all(AppSpacing.x1 / 2),
                     child: Semantics(
                       button: true,
                       selected: selected,
@@ -87,11 +86,11 @@ class AgendaMonthCalendar extends StatelessWidget {
                             : null,
                         color: selected
                             ? palette.selectedFill
-                            : isToday
-                            ? palette.todayFill
-                            : Colors.transparent,
+                            : AppColors.transparentColor,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radius8,
+                          ),
                           side: selected
                               ? BorderSide.none
                               : isToday
@@ -102,36 +101,40 @@ class AgendaMonthCalendar extends StatelessWidget {
                           key: ValueKey(
                             'agenda-month-${date.year}-${date.month}-${date.day}',
                           ),
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radius8,
+                          ),
                           onTap: () => onSelected(date),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 5),
+                          child: SizedBox(
+                            height: AppSpacing.x10,
                             child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
                                   '${date.day}',
-                                  style: TextStyle(
-                                    fontFamily: 'SulphurPoint',
-                                    fontSize: 18,
+                                  style: AppTypography.subtitle.copyWith(
                                     color: foreground,
+                                    fontWeight: selected
+                                        ? FontWeight.w700
+                                        : FontWeight.w600,
                                   ),
                                 ),
-                                const SizedBox(height: 2),
+                                const SizedBox(height: AppSpacing.x1 / 2),
                                 Container(
                                   key: hasActivities
                                       ? ValueKey(
                                           'agenda-month-activity-${date.year}-${date.month}-${date.day}',
                                         )
                                       : null,
-                                  width: 4,
-                                  height: 4,
+                                  width: AppSpacing.x1,
+                                  height: AppSpacing.x1,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
                                     color: !hasActivities
-                                        ? Colors.transparent
+                                        ? AppColors.transparentColor
                                         : selected
-                                        ? palette.activityDotSelected
-                                        : palette.activityDot,
+                                        ? palette.agendaMonthDotSelected
+                                        : palette.accentFill,
                                   ),
                                 ),
                               ],

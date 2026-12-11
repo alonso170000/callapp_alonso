@@ -118,7 +118,7 @@ void main() {
       prospectId: 17,
       type: 'seguimiento',
       medium: 'llamada',
-      title: 'SEGUIMIENTO',
+      title: 'Seguimiento',
       prospect: 'Ana',
       description: 'Contactar al prospecto',
       date: now,

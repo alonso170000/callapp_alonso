@@ -13,6 +13,8 @@ import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/services/prospects_service.dart';
 import 'package:callerapp_frontend/services/phone_number.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_type.dart';
 
 class ProspectDataForm extends StatefulWidget {
@@ -211,25 +213,28 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
     fillColor: changed
         ? Color.alphaBlend(
             AppPalette.of(context).headerBadgeForeground.withValues(alpha: .2),
-            AppColors.prospectDataField,
+            AppPalette.of(context).nestedFieldFill,
           )
-        : AppColors.prospectDataField,
+        : AppPalette.of(context).nestedFieldFill,
     isDense: true,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
+    constraints: const BoxConstraints(minHeight: AppSpacing.x10),
+    contentPadding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.x3,
+      vertical: AppSpacing.x2,
+    ),
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(AppSpacing.radius8),
       borderSide: BorderSide.none,
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(AppSpacing.radius8),
       borderSide: changed
-          ? BorderSide(
-              color: AppPalette.of(context).headerBadgeForeground,
-              width: 2,
-            )
+          ? BorderSide(color: AppColors.accentColor, width: 2)
           : BorderSide.none,
     ),
-    errorStyle: TextStyle(color: AppPalette.of(context).fieldErrorInk),
+    errorStyle: AppTypography.caption.copyWith(
+      color: AppPalette.of(context).fieldErrorInk,
+    ),
   );
 
   Widget _field(
@@ -242,18 +247,17 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
     int maxLines = 1,
     Key? fieldKey,
   }) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
+    padding: const EdgeInsets.only(bottom: AppSpacing.x3),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontSize: 15,
+          style: AppTypography.label.copyWith(
             color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
-        const SizedBox(height: 3),
+        const SizedBox(height: AppSpacing.x1),
         TextFormField(
           key: fieldKey,
           controller: controller,
@@ -264,7 +268,9 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
           validator: validator,
           readOnly: readOnly || widget.readOnly,
           maxLines: maxLines,
-          style: const TextStyle(color: Colors.white, fontSize: 18),
+          style: AppTypography.body.copyWith(
+            color: AppPalette.of(context).nestedSurfaceInk,
+          ),
           decoration: _decoration(_dirtyControls.contains(label)),
         ),
       ],
@@ -279,18 +285,17 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
     ValueChanged<int?>? changed, {
     bool openFromFirstItem = false,
   }) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
+    padding: const EdgeInsets.only(bottom: AppSpacing.x3),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontSize: 15,
+          style: AppTypography.label.copyWith(
             color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),
-        const SizedBox(height: 3),
+        const SizedBox(height: AppSpacing.x1),
         DropdownButtonFormField<int>(
           initialValue: openFromFirstItem
               ? null
@@ -299,18 +304,18 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
               : null,
           isExpanded: true,
           decoration: _decoration(_dirtyControls.contains(label)),
-          dropdownColor: const Color(0xFFAD393E),
-          style: const TextStyle(color: Colors.white, fontSize: 18),
-          icon: const Icon(
+          dropdownColor: AppPalette.of(context).nestedFieldFill,
+          style: AppTypography.body.copyWith(
+            color: AppPalette.of(context).nestedSurfaceInk,
+          ),
+          icon: Icon(
             Icons.keyboard_arrow_down_rounded,
-            color: Colors.white,
+            color: AppPalette.of(context).nestedSurfaceInk,
           ),
           hint: openFromFirstItem && items.any((item) => item['id'] == value)
               ? Text(
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontFamily: 'SulphurPoint',
+                  style: AppTypography.body.copyWith(
+                    color: AppPalette.of(context).nestedSurfaceInk,
                   ),
                   text(items.firstWhere((item) => item['id'] == value)),
                 )
@@ -322,10 +327,8 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
                   child: Text(
                     text(item),
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontFamily: 'SulphurPoint',
-                      fontSize: 18,
-                      color: Colors.white,
+                    style: AppTypography.body.copyWith(
+                      color: AppPalette.of(context).nestedSurfaceInk,
                     ),
                   ),
                 ),
@@ -474,10 +477,10 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(9),
+    padding: const EdgeInsets.all(AppSpacing.x3),
     decoration: BoxDecoration(
       color: AppPalette.of(context).nestedSurfaceFill,
-      borderRadius: BorderRadius.circular(11),
+      borderRadius: BorderRadius.circular(AppSpacing.radius12),
     ),
     child: Form(
       key: _formKey,
@@ -604,29 +607,33 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
           ),
           if (_lotId != null && _selectedLot == null)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.only(bottom: AppSpacing.x2),
               child: Text(
                 'El lote guardado ya no está disponible. Selecciona otro.',
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+                style: AppTypography.caption.copyWith(
+                  color: AppPalette.of(context).fieldErrorInk,
+                ),
               ),
             ),
           if (_selectedLot case final lot?)
             SelectedLotCard(
               lot: lot,
-              backgroundColor: AppColors.prospectDataField,
-              foregroundColor: AppColors.prospectFormFieldText,
+              backgroundColor: AppPalette.of(context).nestedFieldFill,
+              foregroundColor: AppPalette.of(context).nestedSurfaceInk,
               developmentFallback: _developmentName,
             ),
           if (_error != null)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.only(bottom: AppSpacing.x2),
               child: Text(
                 _error!,
-                style: TextStyle(color: AppColors.prospectDataField),
+                style: AppTypography.caption.copyWith(
+                  color: AppPalette.of(context).fieldErrorInk,
+                ),
               ),
             ),
           if (!widget.readOnly) ...[
-            const SizedBox(height: 2),
+            const SizedBox(height: AppSpacing.x3),
             Row(
               children: [
                 Expanded(
@@ -634,25 +641,47 @@ class _ProspectDataFormState extends State<ProspectDataForm> {
                     enabled: !_saving,
                     child: FilledButton(
                       style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFFAC4549),
-                        foregroundColor: Colors.white,
+                        backgroundColor: AppColors.destructiveColor,
+                        disabledBackgroundColor: AppColors.destructiveColor
+                            .withValues(alpha: .4),
+                        foregroundColor: AppColors.whiteColor,
+                        disabledForegroundColor: AppColors.whiteColor
+                            .withValues(alpha: .4),
+                        minimumSize: const Size.fromHeight(AppSpacing.x11),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radius8,
+                          ),
+                        ),
+                        textStyle: AppTypography.button,
                       ),
                       onPressed: _saving ? null : _cancel,
-                      child: const Text('CANCELAR'),
+                      child: const Text('Cancelar', style: TextStyle(fontSize: 14)),
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: AppSpacing.x2),
                 Expanded(
                   child: AppPressBounce(
                     enabled: !_saving,
                     child: FilledButton(
                       style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFF4CA382),
-                        foregroundColor: Colors.white,
+                        backgroundColor: AppColors.primaryColor,
+                        disabledBackgroundColor: AppColors.primaryColor
+                            .withValues(alpha: .4),
+                        foregroundColor: AppColors.whiteColor,
+                        disabledForegroundColor: AppColors.whiteColor
+                            .withValues(alpha: .4),
+                        minimumSize: const Size.fromHeight(AppSpacing.x11),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radius8,
+                          ),
+                        ),
+                        textStyle: AppTypography.button,
                       ),
                       onPressed: _saving ? null : _save,
-                      child: Text(_saving ? 'GUARDANDO…' : 'GUARDAR'),
+                      child: Text(_saving ? 'Guardando…' : 'Guardar', style: const TextStyle(fontSize: 14)),
                     ),
                   ),
                 ),
