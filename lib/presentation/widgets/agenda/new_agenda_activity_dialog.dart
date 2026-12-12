@@ -6,7 +6,9 @@ import 'package:callerapp_frontend/services/business_clock.dart';
 import 'package:callerapp_frontend/services/prospects_service.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
 import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:callerapp_frontend/resources/styles/styles.dart';
 import 'package:callerapp_frontend/presentation/widgets/agenda/agenda_prospect_selector.dart';
 import 'package:flutter/material.dart';
@@ -267,257 +269,341 @@ class _NewAgendaActivityDialogState extends State<NewAgendaActivityDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !_saving,
-    child: Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(22, 0, 22, 16),
-          child: Form(
-            key: _form,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return PopScope(
+      canPop: !_saving,
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: SafeArea(
+          top: false,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * 0.9,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.x4,
+                0,
+                AppSpacing.x4,
+                AppSpacing.x4,
+              ),
+              child: Form(
+                key: _form,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const SizedBox(width: 48),
-                    Expanded(
-                      child: Text(
-                        widget.activity == null
-                            ? 'Nueva actividad'
-                            : 'Editar actividad',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    AppPressBounce(
-                      enabled: !_saving,
-                      child: IconButton(
-                        tooltip: 'Cerrar',
-                        onPressed: _saving
-                            ? null
-                            : () => Navigator.pop(context),
-                        icon: const Icon(Icons.close_rounded, size: 30),
-                      ),
-                    ),
-                  ],
-                ),
-                if (_loading) const LinearProgressIndicator(),
-                if (_error != null) ...[
-                  Text(
-                    _error!,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                  if (_prospects.isEmpty)
-                    AppPressBounce(
-                      enabled: !_saving,
-                      child: TextButton(
-                        onPressed: _saving ? null : _loadProspects,
-                        child: const Text('Reintentar carga de prospectos'),
-                      ),
-                    ),
-                ],
-                AbsorbPointer(
-                  absorbing: _saving,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _AgendaDropdown<String>(
-                        key: const ValueKey('activity-type-field'),
-                        label: 'Tipo*',
-                        value: _type,
-                        items: const [
-                          'seguimiento',
-                          'visita_presencial',
-                          'tarea',
-                        ],
-                        itemLabel: (v) => switch (v) {
-                          'seguimiento' => 'Seguimiento',
-                          'visita_presencial' => 'Visita presencial',
-                          _ => 'Tarea',
-                        },
-                        enabled:
-                            widget.activity == null && !widget.lockActivityType,
-                        onChanged: (v) => setState(() => _type = v),
-                      ),
-                      if (widget.activity != null || widget.lockActivityType)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 6),
+                    Row(
+                      children: [
+                        const SizedBox(width: AppSpacing.x12),
+                        Expanded(
                           child: Text(
-                            widget.activity != null
-                                ? 'El tipo de actividad no puede cambiarse después de crearla.'
-                                : 'El tipo de actividad está fijado como seguimiento.',
+                            widget.activity == null
+                                ? 'Nueva actividad'
+                                : 'Editar actividad',
+                            textAlign: TextAlign.center,
+                            style: sheetHeadingStyle.copyWith(
+                              color: palette.sheetInk,
+                            ),
                           ),
                         ),
-                      _FieldLabel(
-                        _type == 'tarea'
-                            ? 'Prospecto (opcional)'
-                            : 'Prospecto*',
-                      ),
-                      AgendaProspectSelector<int>(
-                        key: const ValueKey('new-activity-prospect-selector'),
-                        value: _prospect,
-                        options: [
-                          const AgendaProspectOption(
-                            value: 0,
-                            label: 'Sin prospecto',
+                        SizedBox(
+                          width: AppSpacing.x12,
+                          child: AppPressBounce(
+                            enabled: !_saving,
+                            child: IconButton(
+                              tooltip: 'Cerrar',
+                              onPressed: _saving
+                                  ? null
+                                  : () => Navigator.pop(context),
+                              icon: Icon(
+                                Icons.close_rounded,
+                                size: AppSpacing.icon24,
+                                color: palette.sheetInk,
+                              ),
+                            ),
                           ),
-                          if (_prospect != 0 &&
-                              !_prospects.any((p) => p.id == _prospect))
-                            AgendaProspectOption(
-                              value: _prospect,
-                              label: _prospectLabel(_prospect),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.x4),
+                    Flexible(
+                      child: SingleChildScrollView(
+                        keyboardDismissBehavior:
+                            ScrollViewKeyboardDismissBehavior.onDrag,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (_loading)
+                              LinearProgressIndicator(color: palette.brandFill),
+                            if (_error != null) ...[
+                              Text(
+                                _error!,
+                                style: AppTypography.body.copyWith(
+                                  color: palette.fieldErrorInk,
+                                ),
+                              ),
+                              if (_prospects.isEmpty)
+                                AppPressBounce(
+                                  enabled: !_saving,
+                                  child: TextButton(
+                                    onPressed: _saving ? null : _loadProspects,
+                                    child: const Text(
+                                      'Reintentar carga de prospectos',
+                                    ),
+                                  ),
+                                ),
+                            ],
+                            AbsorbPointer(
+                              absorbing: _saving,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  _AgendaDropdown<String>(
+                                    key: const ValueKey('activity-type-field'),
+                                    label: 'Tipo*',
+                                    value: _type,
+                                    items: const [
+                                      'seguimiento',
+                                      'visita_presencial',
+                                      'tarea',
+                                    ],
+                                    itemLabel: (v) => switch (v) {
+                                      'seguimiento' => 'Seguimiento',
+                                      'visita_presencial' =>
+                                        'Visita presencial',
+                                      _ => 'Tarea',
+                                    },
+                                    enabled:
+                                        widget.activity == null &&
+                                        !widget.lockActivityType,
+                                    onChanged: (v) => setState(() => _type = v),
+                                  ),
+                                  if (widget.activity != null ||
+                                      widget.lockActivityType)
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                        top: AppSpacing.x2,
+                                      ),
+                                      child: Text(
+                                        widget.activity != null
+                                            ? 'El tipo de actividad no puede cambiarse después de crearla.'
+                                            : 'El tipo de actividad está fijado como seguimiento.',
+                                      ),
+                                    ),
+                                  _FieldLabel(
+                                    _type == 'tarea'
+                                        ? 'Prospecto (opcional)'
+                                        : 'Prospecto*',
+                                  ),
+                                  AgendaProspectSelector<int>(
+                                    key: const ValueKey(
+                                      'new-activity-prospect-selector',
+                                    ),
+                                    value: _prospect,
+                                    options: [
+                                      const AgendaProspectOption(
+                                        value: 0,
+                                        label: 'Sin prospecto',
+                                      ),
+                                      if (_prospect != 0 &&
+                                          !_prospects.any(
+                                            (p) => p.id == _prospect,
+                                          ))
+                                        AgendaProspectOption(
+                                          value: _prospect,
+                                          label: _prospectLabel(_prospect),
+                                        ),
+                                      for (final prospect in _prospects)
+                                        AgendaProspectOption(
+                                          value: prospect.id!,
+                                          label: prospect.name,
+                                        ),
+                                    ],
+                                    validator: (id) =>
+                                        _type != 'tarea' &&
+                                            (id == null || id == 0)
+                                        ? 'Selecciona un prospecto'
+                                        : null,
+                                    enabled:
+                                        widget.activity == null &&
+                                        !widget.lockProspect,
+                                    onChanged: (v) =>
+                                        setState(() => _prospect = v),
+                                  ),
+                                  if (_type == 'seguimiento')
+                                    _AgendaDropdown<String>(
+                                      label: 'Medio de contacto*',
+                                      value: _medium,
+                                      items: const [
+                                        'llamada',
+                                        'whatsapp',
+                                        'facebook',
+                                        'correo',
+                                      ],
+                                      itemLabel: (v) => switch (v) {
+                                        'llamada' => 'Llamada',
+                                        'whatsapp' => 'WhatsApp',
+                                        'facebook' => 'Facebook',
+                                        _ => 'Correo',
+                                      },
+                                      onChanged: (v) =>
+                                          setState(() => _medium = v),
+                                    ),
+                                  if (_type == 'visita_presencial')
+                                    _AgendaDropdown<String>(
+                                      label: 'Lugar*',
+                                      value: _location,
+                                      items: const ['Lote', 'Oficina', 'Otro'],
+                                      itemLabel: (v) => v,
+                                      onChanged: (v) =>
+                                          setState(() => _location = v),
+                                    ),
+                                  const _FieldLabel('Fecha y hora*'),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: _PickerButton(
+                                          label:
+                                              '${_date.day.toString().padLeft(2, '0')}/${_date.month.toString().padLeft(2, '0')}/${_date.year}',
+                                          onPressed: _selectDate,
+                                        ),
+                                      ),
+                                      const SizedBox(width: AppSpacing.x4),
+                                      Expanded(
+                                        child: _PickerButton(
+                                          label:
+                                              '${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}',
+                                          onPressed: _selectTime,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  _AgendaDropdown<int>(
+                                    label: 'Recordatorio*',
+                                    value: _reminder,
+                                    items: const [5, 15, 30, 60],
+                                    itemLabel: (v) => '$v minutos antes',
+                                    onChanged: (v) =>
+                                        setState(() => _reminder = v),
+                                  ),
+                                  _FieldLabel(
+                                    _type == 'visita_presencial'
+                                        ? 'Descripción'
+                                        : 'Descripción*',
+                                  ),
+                                  TextFormField(
+                                    key: const ValueKey(
+                                      'new-activity-description',
+                                    ),
+                                    controller: _descriptionController,
+                                    minLines: 2,
+                                    maxLines: 4,
+                                    style: AppTypography.cardTitle.copyWith(
+                                      color: palette.fieldForeground,
+                                    ),
+                                    decoration: _fieldDecoration(
+                                      palette,
+                                      radius: AppSpacing.radius8,
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                            horizontal: AppSpacing.x3,
+                                            vertical: AppSpacing.x3,
+                                          ),
+                                    ),
+                                    validator: (v) =>
+                                        _type != 'visita_presencial' &&
+                                            (v == null || v.trim().isEmpty)
+                                        ? 'La descripción es obligatoria'
+                                        : null,
+                                  ),
+                                ],
+                              ),
                             ),
-                          for (final prospect in _prospects)
-                            AgendaProspectOption(
-                              value: prospect.id!,
-                              label: prospect.name,
-                            ),
-                        ],
-                        validator: (id) =>
-                            _type != 'tarea' && (id == null || id == 0)
-                            ? 'Selecciona un prospecto'
-                            : null,
-                        enabled:
-                            widget.activity == null && !widget.lockProspect,
-                        onChanged: (v) => setState(() => _prospect = v),
-                      ),
-                      if (_type == 'seguimiento')
-                        _AgendaDropdown<String>(
-                          label: 'Medio de contacto*',
-                          value: _medium,
-                          items: const [
-                            'llamada',
-                            'whatsapp',
-                            'facebook',
-                            'correo',
                           ],
-                          itemLabel: (v) => switch (v) {
-                            'llamada' => 'Llamada',
-                            'whatsapp' => 'WhatsApp',
-                            'facebook' => 'Facebook',
-                            _ => 'Correo',
-                          },
-                          onChanged: (v) => setState(() => _medium = v),
                         ),
-                      if (_type == 'visita_presencial')
-                        _AgendaDropdown<String>(
-                          label: 'Lugar*',
-                          value: _location,
-                          items: const ['Lote', 'Oficina', 'Otro'],
-                          itemLabel: (v) => v,
-                          onChanged: (v) => setState(() => _location = v),
-                        ),
-                      const _FieldLabel('Fecha y hora*'),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          _PickerButton(
-                            label:
-                                '${_date.day.toString().padLeft(2, '0')}/${_date.month.toString().padLeft(2, '0')}/${_date.year}',
-                            onPressed: _selectDate,
-                          ),
-                          _PickerButton(
-                            label:
-                                '${_time.hour.toString().padLeft(2, '0')}:${_time.minute.toString().padLeft(2, '0')}',
-                            onPressed: _selectTime,
-                          ),
-                        ],
-                      ),
-                      _AgendaDropdown<int>(
-                        label: 'Recordatorio*',
-                        value: _reminder,
-                        items: const [5, 15, 30, 60],
-                        itemLabel: (v) => '$v minutos antes',
-                        onChanged: (v) => setState(() => _reminder = v),
-                      ),
-                      _FieldLabel(
-                        _type == 'visita_presencial'
-                            ? 'Descripción'
-                            : 'Descripción*',
-                      ),
-                      TextFormField(
-                        key: const ValueKey('new-activity-description'),
-                        controller: _descriptionController,
-                        minLines: 2,
-                        maxLines: 4,
-                        style: const TextStyle(
-                          color: AppColors.homeBackground,
-                        ),
-                        decoration: _fieldDecoration,
-                        validator: (v) =>
-                            _type != 'visita_presencial' &&
-                                (v == null || v.trim().isEmpty)
-                            ? 'La descripción es obligatoria'
-                            : null,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _DialogButton(
-                        label: 'CANCELAR',
-                        color: const Color(0xFF696969),
-                        onPressed: _saving
-                            ? null
-                            : () => Navigator.pop(context),
                       ),
                     ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: _DialogButton(
-                        key: ValueKey(
-                          widget.activity == null
-                              ? 'save-new-activity'
-                              : 'save-edited-activity',
+                    const SizedBox(height: AppSpacing.x4),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _DialogButton(
+                            label: 'Cancelar',
+                            color: palette.dangerFill,
+                            foreground: palette.onBrand,
+                            onPressed: _saving
+                                ? null
+                                : () => Navigator.pop(context),
+                          ),
                         ),
-                        label: _saving ? 'GUARDANDO…' : 'GUARDAR',
-                        color: const Color(0xFF008FA0),
-                        onPressed: _saving ? null : _save,
-                      ),
+                        const SizedBox(width: AppSpacing.x4),
+                        Expanded(
+                          child: _DialogButton(
+                            key: ValueKey(
+                              widget.activity == null
+                                  ? 'save-new-activity'
+                                  : 'save-edited-activity',
+                            ),
+                            label: _saving ? 'Guardando…' : 'Guardar',
+                            color: palette.brandFill,
+                            foreground: palette.onBrand,
+                            onPressed: _saving ? null : _save,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
-const _fieldDecoration = InputDecoration(
+InputDecoration _fieldDecoration(
+  AppPalette palette, {
+  double radius = AppSpacing.radius6,
+  EdgeInsetsGeometry contentPadding = const EdgeInsets.symmetric(
+    horizontal: AppSpacing.x3,
+    vertical: AppSpacing.x2,
+  ),
+}) => InputDecoration(
   filled: true,
-  fillColor: AppColors.primaryColor,
-  contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+  fillColor: palette.fieldFill,
+  contentPadding: contentPadding,
+  constraints: const BoxConstraints(minHeight: AppSpacing.x12),
   border: OutlineInputBorder(
-    borderRadius: BorderRadius.all(Radius.circular(9)),
+    borderRadius: BorderRadius.circular(radius),
+    borderSide: BorderSide.none,
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(radius),
     borderSide: BorderSide.none,
   ),
 );
 
 class _FieldLabel extends StatelessWidget {
   final String text;
-  const _FieldLabel(this.text); 
+  const _FieldLabel(this.text);
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 10, bottom: 4),
-    child: Text(text, style: const TextStyle(fontSize: 12)),
-  );
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.x3, bottom: AppSpacing.x1),
+      child: Text(
+        text,
+        style: AppTypography.cardTitle.copyWith(color: palette.sheetInk),
+      ),
+    );
+  }
 }
 
 class _AgendaDropdown<T> extends StatelessWidget {
@@ -541,60 +627,63 @@ class _AgendaDropdown<T> extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      _FieldLabel(label),
-      DropdownButtonFormField<T>(
-        isExpanded: true,
-        initialValue: value,
-        validator: validator,
-        dropdownColor: AppColors.primaryColor,
-        icon: const Icon(Icons.keyboard_arrow_down_rounded),
-        iconEnabledColor: AppColors.homeBackground,
-        style: const TextStyle(
-          color: AppColors.homeBackground,
-          fontFamily: 'SulphurPoint',
-          fontSize: 16,
-        ),
-        decoration: _fieldDecoration,
-        items: items
-            .map(
-              (item) => DropdownMenuItem(
-                value: item,
-                child: Text(
-                  itemLabel(item),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            )
-            .toList(),
-        selectedItemBuilder: (context) => items
-            .map(
-              (item) => Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  itemLabel(item),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppColors.homeBackground,
-                    fontFamily: 'SulphurPoint',
-                    fontSize: 16,
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    final textStyle = AppTypography.cardTitle.copyWith(
+      color: palette.fieldForeground,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _FieldLabel(label),
+        DropdownButtonFormField<T>(
+          isExpanded: true,
+          initialValue: value,
+          validator: validator,
+          dropdownColor: Theme.of(context).colorScheme.surface,
+          icon: const Icon(
+            Icons.keyboard_arrow_down_rounded,
+            size: AppSpacing.icon16,
+          ),
+          iconEnabledColor: palette.fieldForeground,
+          iconDisabledColor: palette.fieldForeground,
+          style: textStyle,
+          decoration: _fieldDecoration(palette),
+          items: items
+              .map(
+                (item) => DropdownMenuItem(
+                  value: item,
+                  child: Text(
+                    itemLabel(item),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle,
                   ),
                 ),
-              ),
-            )
-            .toList(),
-        onChanged: enabled
-            ? (item) {
-                if (item != null) onChanged(item);
-              }
-            : null,
-      ),
-    ],
-  );
+              )
+              .toList(),
+          selectedItemBuilder: (context) => items
+              .map(
+                (item) => Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    itemLabel(item),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle,
+                  ),
+                ),
+              )
+              .toList(),
+          onChanged: enabled
+              ? (item) {
+                  if (item != null) onChanged(item);
+                }
+              : null,
+        ),
+      ],
+    );
+  }
 }
 
 String _editableActivityType(String? value) {
@@ -613,31 +702,39 @@ class _PickerButton extends StatelessWidget {
   const _PickerButton({required this.label, required this.onPressed});
 
   @override
-  Widget build(BuildContext context) => AppPressBounce(
-    enabled: onPressed != null,
-    child: FilledButton(
-      style: FilledButton.styleFrom(
-        backgroundColor: AppColors.primaryColor,
-        foregroundColor: AppColors.homeBackground,
-        padding: EdgeInsets.symmetric(horizontal: 12),
-        shape: appButtonShape(),
-        textStyle: appButtonTextStyle,
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return AppPressBounce(
+      enabled: onPressed != null,
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: palette.fieldFill,
+          foregroundColor: palette.fieldForeground,
+          minimumSize: const Size.fromHeight(AppSpacing.x12),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x3),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.radius8),
+          ),
+          textStyle: AppTypography.cardTitle,
+        ),
+        onPressed: onPressed,
+        child: Text(label),
       ),
-      onPressed: onPressed,
-      child: Text(label, style: const TextStyle(fontFamily: 'SulphurPoint')),
-    ),
-  );
+    );
+  }
 }
 
 class _DialogButton extends StatelessWidget {
   final String label;
   final Color color;
+  final Color foreground;
   final VoidCallback? onPressed;
 
   const _DialogButton({
     super.key,
     required this.label,
     required this.color,
+    required this.foreground,
     required this.onPressed,
   });
 
@@ -647,10 +744,13 @@ class _DialogButton extends StatelessWidget {
     child: FilledButton(
       style: FilledButton.styleFrom(
         backgroundColor: color,
-        foregroundColor: Colors.white,
-        padding: EdgeInsets.symmetric(horizontal: 4),
-        shape: appButtonShape(),
-        textStyle: appButtonTextStyle,
+        foregroundColor: foreground,
+        minimumSize: const Size.fromHeight(AppSpacing.x12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x1),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radius8),
+        ),
+        textStyle: AppTypography.button,
       ),
       onPressed: onPressed,
       child: Text(label),

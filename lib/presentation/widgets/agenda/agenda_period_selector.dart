@@ -35,10 +35,10 @@ class AgendaPeriodSelector extends StatelessWidget {
                     child: TextButton(
                       style: TextButton.styleFrom(
                         backgroundColor: period == selected
-                            ? palette.chipSelectedFill
+                            ? palette.selectedFill
                             : AppColors.transparentColor,
                         foregroundColor: period == selected
-                            ? palette.chipSelectedForeground
+                            ? palette.selectedForeground
                             : palette.onSurface,
                         minimumSize: const Size.fromHeight(AppSpacing.x10),
                         padding: EdgeInsets.zero,
@@ -55,7 +55,6 @@ class AgendaPeriodSelector extends StatelessWidget {
                         AgendaPeriod.day => 'Día',
                         AgendaPeriod.week => 'Semana',
                         AgendaPeriod.month => 'Mes',
-                        
                       }),
                     ),
                   ),

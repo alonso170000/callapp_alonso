@@ -50,7 +50,6 @@ class ProspectCallInformation extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTypography.body.copyWith(
-            fontSize: 16,
             color: AppPalette.of(context).nestedSurfaceInk,
           ),
         ),

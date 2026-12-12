@@ -1,69 +1,77 @@
-import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
-import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/models/agenda_filters.dart';
 import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/agenda/agenda_prospect_selector.dart';
+import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
+import 'package:callerapp_frontend/resources/styles/styles.dart';
+import 'package:flutter/material.dart';
 
 class AgendaFiltersSheet extends StatefulWidget {
   final AgendaFilters initial;
   final List<String> prospects;
   final int Function(AgendaFilters) count;
+
   const AgendaFiltersSheet({
     super.key,
     required this.initial,
     required this.prospects,
     required this.count,
   });
+
   @override
   State<AgendaFiltersSheet> createState() => _AgendaFiltersSheetState();
 }
 
 class _AgendaFiltersSheetState extends State<AgendaFiltersSheet> {
   late AgendaFilters _draft = widget.initial.copy();
-  Widget _heading(String label) => Padding(
-    padding: const EdgeInsets.only(top: 18, bottom: 4),
+
+  Widget _heading(String label, AppPalette palette) => Padding(
+    padding: const EdgeInsets.only(top: AppSpacing.x4, bottom: AppSpacing.x1),
     child: Text(
       label,
-      style: const TextStyle(
-        fontSize: 19,
+      style: AppTypography.cardTitle.copyWith(
+        color: palette.sheetInk,
         fontWeight: FontWeight.w700,
       ),
     ),
   );
-  Widget _check(String label, bool selected, ValueChanged<bool> change) {
-    final scheme = Theme.of(context).colorScheme;
-    return CheckboxListTile(
-      title: Text(
-        label,
-        style: const TextStyle(fontSize: 16),
-      ),
-      value: selected,
-      onChanged: (value) => setState(() => change(value!)),
-      controlAffinity: ListTileControlAffinity.leading,
-      contentPadding: EdgeInsets.zero,
-      dense: true,
-      visualDensity: const VisualDensity(vertical: -4, horizontal: -4),
-      activeColor: scheme.primary,
-      checkColor: scheme.onPrimary,
-      side: BorderSide(color: scheme.outline),
-    );
-  }
 
-  Widget _button(String label, Color color, VoidCallback onPressed) => Expanded(
+  Widget _check(
+    String label,
+    bool selected,
+    ValueChanged<bool> change,
+    AppPalette palette,
+  ) => _FilterOptionRow(
+    label: label,
+    selected: selected,
+    palette: palette,
+    onTap: () => setState(() => change(!selected)),
+  );
+
+  Widget _button({
+    required String label,
+    required Color background,
+    required Color foreground,
+    required VoidCallback onPressed,
+  }) => Expanded(
     child: AppPressBounce(
       child: FilledButton(
         onPressed: onPressed,
         style: FilledButton.styleFrom(
-          backgroundColor: color,
-          foregroundColor: Colors.white,
-          minimumSize: const Size.fromHeight(42),
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          backgroundColor: background,
+          foregroundColor: foreground,
+          minimumSize: const Size.fromHeight(AppSpacing.x12),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x2),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.radius8),
+          ),
+          textStyle: AppTypography.button,
         ),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontFamily: 'BebasNeue', fontSize: 18),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(label, textAlign: TextAlign.center),
         ),
       ),
     ),
@@ -71,138 +79,218 @@ class _AgendaFiltersSheetState extends State<AgendaFiltersSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    final maxHeight = MediaQuery.sizeOf(context).height * 0.9;
+
     return SafeArea(
       top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 18),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                const SizedBox(width: 48),
-                const Expanded(
-                  child: Text(
-                    'Filtros',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: maxHeight),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.x4,
+            0,
+            AppSpacing.x4,
+            AppSpacing.x4,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  const SizedBox(width: AppSpacing.x12),
+                  Expanded(
+                    child: Text(
+                      'Filtros agenda',
+                      textAlign: TextAlign.center,
+                      style: sheetHeadingStyle.copyWith(
+                        color: palette.sheetInk,
+                      ),
                     ),
                   ),
-                ),
-                AppPressBounce(
-                  child: IconButton(
-                    tooltip: 'Cerrar filtros',
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close, size: 28),
-                  ),
-                ),
-              ],
-            ),
-            Flexible(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _heading('Tipo de actividad'),
-                    for (final type in AgendaFilters.types)
-                      _check(
-                        type,
-                        _draft.selectedTypes.contains(type),
-                        (value) => value
-                            ? _draft.selectedTypes.add(type)
-                            : _draft.selectedTypes.remove(type),
-                      ),
-                    _heading('Estado'),
-                    for (final entry in {
-                      AgendaStatus.pending: 'Pendiente',
-                      AgendaStatus.overdue: 'Atrasada',
-                      AgendaStatus.completed: 'Completada',
-                      AgendaStatus.cancelled: 'Cancelada',
-                    }.entries)
-                      _check(
-                        entry.value,
-                        _draft.statuses.contains(entry.key),
-                        (value) => value
-                            ? _draft.statuses.add(entry.key)
-                            : _draft.statuses.remove(entry.key),
-                      ),
-                    _heading('Prospecto'),
-                    AgendaProspectSelector<String>(
-                      key: ValueKey(_draft.prospect),
-                      value: _draft.prospect ?? '',
-                      options: [
-                        const AgendaProspectOption(
-                          value: '',
-                          label: 'Todos los prospectos',
+                  SizedBox(
+                    width: AppSpacing.x12,
+                    child: AppPressBounce(
+                      child: IconButton(
+                        tooltip: 'Cerrar filtros',
+                        onPressed: () => Navigator.pop(context),
+                        icon: Icon(
+                          Icons.close_rounded,
+                          size: AppSpacing.icon24,
+                          color: palette.sheetInk,
                         ),
-                        for (final prospect in widget.prospects)
-                          AgendaProspectOption(
-                            value: prospect,
-                            label: prospect,
-                          ),
-                      ],
-                      onChanged: (value) => setState(
-                        () => _draft.prospect = value == '' ? null : value,
                       ),
                     ),
-                    _heading('Horario'),
-                    RadioGroup<AgendaTimeFilter>(
-                      groupValue: _draft.time,
-                      onChanged: (value) =>
-                          setState(() => _draft.time = value!),
-                      child: Column(
-                        children: [
-                          for (final entry in {
-                            AgendaTimeFilter.all: 'Todo el día',
-                            AgendaTimeFilter.morning: 'Mañana',
-                            AgendaTimeFilter.afternoon: 'Tarde',
-                          }.entries)
-                            RadioListTile<AgendaTimeFilter>(
-                              value: entry.key,
-                              title: Text(
-                                entry.value,
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                ),
-                              ),
-                              activeColor: Theme.of(context)
-                                  .colorScheme
-                                  .primary,
-                              contentPadding: EdgeInsets.zero,
-                              dense: true,
-                              visualDensity: const VisualDensity(
-                                vertical: -4,
-                                horizontal: -4,
-                              ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.x4),
+              Flexible(
+                child: SingleChildScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  child: Column(
+                    spacing: AppSpacing.x1,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _heading('Tipo de actividad', palette),
+                      for (final type in AgendaFilters.types)
+                        _check(
+                          type,
+                          _draft.selectedTypes.contains(type),
+                          (value) => value
+                              ? _draft.selectedTypes.add(type)
+                              : _draft.selectedTypes.remove(type),
+                          palette,
+                        ),
+                      _heading('Estado', palette),
+                      for (final entry in {
+                        AgendaStatus.pending: 'Pendiente',
+                        AgendaStatus.overdue: 'Atrasada',
+                        AgendaStatus.completed: 'Completada',
+                        AgendaStatus.cancelled: 'Cancelada',
+                      }.entries)
+                        _check(
+                          entry.value,
+                          _draft.statuses.contains(entry.key),
+                          (value) => value
+                              ? _draft.statuses.add(entry.key)
+                              : _draft.statuses.remove(entry.key),
+                          palette,
+                        ),
+                      _heading('Prospecto', palette),
+                      AgendaProspectSelector<String>(
+                        key: ValueKey(_draft.prospect),
+                        value: _draft.prospect ?? '',
+                        options: [
+                          const AgendaProspectOption(
+                            value: '',
+                            label: 'Todos los prospectos',
+                          ),
+                          for (final prospect in widget.prospects)
+                            AgendaProspectOption(
+                              value: prospect,
+                              label: prospect,
                             ),
                         ],
+                        onChanged: (value) => setState(
+                          () => _draft.prospect = value.isEmpty ? null : value,
+                        ),
                       ),
-                    ),
-                  ],
+                      _heading('Horario', palette),
+                      RadioGroup<AgendaTimeFilter>(
+                        groupValue: _draft.time,
+                        onChanged: (value) {
+                          if (value != null) {
+                            setState(() => _draft.time = value);
+                          }
+                        },
+                        child: Column(
+                          spacing: AppSpacing.x1,
+                          children: [
+                            for (final entry in {
+                              AgendaTimeFilter.all: 'Todo el día',
+                              AgendaTimeFilter.morning: 'Mañana',
+                              AgendaTimeFilter.afternoon: 'Tarde',
+                            }.entries)
+                              _FilterOptionRow(
+                                label: entry.value,
+                                selected: _draft.time == entry.key,
+                                palette: palette,
+                                onTap: () =>
+                                    setState(() => _draft.time = entry.key),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 18),
-            Row(
-              children: [
-                _button(
-                  'LIMPIAR FILTROS',
-                  const Color(0xFF696969),
-                  () => setState(() => _draft = AgendaFilters()),
-                ),
-                const SizedBox(width: 12),
-                _button(
-                  'VER ${widget.count(_draft)} RESULTADOS',
-                  const Color(0xFF008FA0),
-                  () => Navigator.pop(context, _draft),
-                ),
-              ],
-            ),
-          ],
+              const SizedBox(height: AppSpacing.x4),
+              Row(
+                children: [
+                  _button(
+                    label: 'Restablecer',
+                    background: palette.accentFill,
+                    foreground: palette.accentInk,
+                    onPressed: () => setState(() => _draft = AgendaFilters()),
+                  ),
+                  const SizedBox(width: AppSpacing.x4),
+                  _button(
+                    label: 'Ver ${widget.count(_draft)} resultados',
+                    background: palette.brandFill,
+                    foreground: palette.onBrand,
+                    onPressed: () => Navigator.pop(context, _draft),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _FilterOptionRow extends StatelessWidget {
+  const _FilterOptionRow({
+    required this.label,
+    required this.selected,
+    required this.palette,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final AppPalette palette;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    checked: selected,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppSpacing.radius4),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: AppSpacing.x6),
+        child: Row(
+          children: [
+            SizedBox.square(
+              dimension: AppSpacing.x6,
+              child: Center(
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 120),
+                  width: AppSpacing.icon20,
+                  height: AppSpacing.icon20,
+                  decoration: BoxDecoration(
+                    color: selected ? palette.brandFill : null,
+                    border: Border.all(color: palette.brandFill),
+                    borderRadius: BorderRadius.circular(AppSpacing.radius4),
+                  ),
+                  child: selected
+                      ? Icon(
+                          Icons.check_rounded,
+                          size: AppSpacing.x3 + AppSpacing.x1 / 2,
+                          color: palette.onBrand,
+                        )
+                      : null,
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.x2),
+            Expanded(
+              child: Text(
+                label,
+                style: AppTypography.cardTitle.copyWith(
+                  color: palette.sheetInk,
+                  letterSpacing: 0.15,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

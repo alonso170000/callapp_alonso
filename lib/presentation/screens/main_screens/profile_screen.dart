@@ -8,7 +8,9 @@ import 'package:callerapp_frontend/presentation/widgets/notifications/notificati
 import 'package:go_router/go_router.dart';
 import 'package:callerapp_frontend/presentation/models/profile_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/profile/profile_widgets.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:callerapp_frontend/resources/styles/styles.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:callerapp_frontend/services/appearance_controller.dart';
@@ -109,8 +111,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         context: context,
         title: 'Cambiar carpeta de grabaciones',
         message: 'Los audios se buscarán en la nueva carpeta. Elige la carpeta raíz de Cube ACR.',
-        secondaryLabel: 'CANCELAR',
-        primaryLabel: 'CONTINUAR',
+        secondaryLabel: 'Cancelar',
+        primaryLabel: 'Continuar',
       );
       if (confirmed != true || !mounted) return;
     }
@@ -165,24 +167,39 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final result = await showAppBottomSheet<int>(
       context: context,
       showDragHandle: true,
-      backgroundColor: Theme.of(context).colorScheme.surface,
       builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'RECORDATORIOS',
-              style: profileHeading.copyWith(
-                color: Theme.of(context).colorScheme.primary,
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.x4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Recordatorios',
+                textAlign: TextAlign.center,
+                style: sheetHeadingStyle.copyWith(
+                  color: AppPalette.of(context).sheetInk,
+                ),
               ),
-            ),
-            for (final minutes in [5, 15, 30, 60])
-              ListTile(
-                title: Text('$minutes minutos antes'),
-                trailing: minutes == _reminder ? const Icon(Icons.check) : null,
-                onTap: () => Navigator.pop(context, minutes),
-              ),
-          ],
+              const SizedBox(height: AppSpacing.x4),
+              for (final minutes in [5, 15, 30, 60])
+                ListTile(
+                  title: Text(
+                    '$minutes minutos antes',
+                    style: AppTypography.cardTitle.copyWith(
+                      color: AppPalette.of(context).sheetInk,
+                    ),
+                  ),
+                  trailing: minutes == _reminder
+                      ? Icon(
+                          Icons.check,
+                          color: AppPalette.of(context).accentFill,
+                        )
+                      : null,
+                  onTap: () => Navigator.pop(context, minutes),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -218,200 +235,205 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => RefreshIndicator(
-    onRefresh: AppearanceController.instance.reload,
-    child: ListView(
-      physics: const AlwaysScrollableScrollPhysics(
-        parent: BouncingScrollPhysics(),
-      ),
-      key: const PageStorageKey('profile-scroll'),
-      padding: EdgeInsets.fromLTRB(
-        28,
-        12,
-        28,
-        118 + MediaQuery.paddingOf(context).bottom,
-      ),
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                'Mi perfil',
-                style: profileHeading.copyWith(
-                  fontSize: 30,
-                  color: Theme.of(context).colorScheme.primary,
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return RefreshIndicator(
+      onRefresh: AppearanceController.instance.reload,
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(
+          parent: BouncingScrollPhysics(),
+        ),
+        key: const PageStorageKey('profile-scroll'),
+        padding: EdgeInsets.fromLTRB(
+          AppSpacing.x4,
+          AppSpacing.x3,
+          AppSpacing.x4,
+          118 + MediaQuery.paddingOf(context).bottom,
+        ),
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Mi perfil',
+                  style: AppTypography.headline.copyWith(
+                    fontSize: AppSpacing.x6,
+                    fontWeight: FontWeight.w700,
+                    color: palette.onSurface,
+                  ),
                 ),
               ),
-            ),
-            AppPressBounce(
-              child: IconButton.filled(
-                tooltip: 'Notificaciones',
-                style: IconButton.styleFrom(
-                  backgroundColor: AppColors.primaryColor,
-                  foregroundColor: AppColors.homeWarmText,
+              AppPressBounce(
+                child: IconButton(
+                  tooltip: 'Notificaciones',
+                  style: IconButton.styleFrom(
+                    fixedSize: const Size.square(AppSpacing.x9),
+                    backgroundColor: palette.accentFill,
+                    foregroundColor: palette.accentInk,
+                    padding: EdgeInsets.zero,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                    ),
+                  ),
+                  onPressed: () async {
+                    final activity = await showNotificationsSheet(context);
+                    if (activity != null) {
+                      widget.onNotificationActivity?.call(activity);
+                    }
+                  },
+                  icon: const Icon(
+                    Iconsax.notification,
+                    size: AppSpacing.icon20,
+                  ),
                 ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.x4),
+          ProfileIdentity(
+            profile: _profile,
+            role: AuthService.instance.activeDevelopment?['rol'] as String?,
+          ),
+          const SizedBox(height: AppSpacing.x6),
+          ProfileSection(
+            title: 'Datos personales',
+            children: [
+              ProfileSettingRow(
+                title: 'Nombre',
+                value: _profile.name,
+                icon: Icons.check,
+                actionLabel: 'Datos personales no editables',
+              ),
+              ProfileSettingRow(
+                title: 'Teléfono',
+                value: _profile.phone,
+                icon: Icons.check,
+                actionLabel: 'Datos personales no editables',
+              ),
+              ProfileSettingRow(
+                title: 'Correo',
+                value: _profile.email,
+                icon: Icons.check,
+                actionLabel: 'Datos personales no editables',
+              ),
+              ProfileSettingRow(
+                title: 'Rol',
+                value: _profile.rol,
+                icon: Icons.check,
+                actionLabel: 'Datos personales no editables',
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.x6),
+          ProfileSection(
+            title: 'Notificaciones',
+            children: [
+              ProfileSettingRow(
+                title: 'Bandeja de notificaciones',
+                value: 'Consultar avisos',
+                icon: Icons.chevron_right,
+                actionLabel: 'Abrir notificaciones',
                 onPressed: () async {
                   final activity = await showNotificationsSheet(context);
                   if (activity != null) {
                     widget.onNotificationActivity?.call(activity);
                   }
                 },
-                icon: const Icon(Iconsax.notification),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        ProfileIdentity(
-          profile: _profile,
-          role: AuthService.instance.activeDevelopment?['rol'] as String?,
-        ),
-        const SizedBox(height: 26),
-        ProfileSection(
-          title: 'Datos personales',
-          children: [
-            ProfileSettingRow(
-              title: 'Nombre',
-              value: _profile.name,
-              titleColor: AppColors.profileDatos,
-              icon: Icons.check,
-              actionLabel: 'Datos personales no editables',
-            ),
-            ProfileSettingRow(
-              title: 'Teléfono',
-              value: _profile.phone,
-              titleColor: AppColors.profileDatos,
-              icon: Icons.check,
-              actionLabel: 'Datos personales no editables',
-            ),
-            ProfileSettingRow(
-              title: 'Correo',
-              value: _profile.email,
-              titleColor: AppColors.profileDatos,
-              icon: Icons.check,
-              actionLabel: 'Datos personales no editables',
-            ),
-            ProfileSettingRow(
-              title: 'Rol',
-              value: _profile.rol,
-              titleColor: AppColors.profileDatos,
-              icon: Icons.check,
-              actionLabel: 'Datos personales no editables',
-            ),
-          ],
-        ),
-        const SizedBox(height: 18),
-        ProfileSection(
-          title: 'Notificaciones',
-          children: [
-            ProfileSettingRow(
-              title: 'Bandeja de notificaciones',
-              value: 'Consultar avisos',
-              titleColor: AppColors.profileNotificaciones,
-              icon: Icons.chevron_right,
-              actionLabel: 'Abrir notificaciones',
-              onPressed: () async {
-                final activity = await showNotificationsSheet(context);
-                if (activity != null) {
-                  widget.onNotificationActivity?.call(activity);
-                }
-              },
-            ),
-            ProfileSettingRow(
-              title: 'Notificaciones',
-              value: NotificationService.instance.enabled
-                  ? 'Activado'
-                  : 'Desactivado',
-              titleColor: AppColors.profileNotificaciones,
-              icon: NotificationService.instance.enabled
-                  ? Icons.close
-                  : Icons.check,
-              actionLabel: 'Cambiar notificaciones',
-              onPressed: () => NotificationService.instance.setEnabled(
-                !NotificationService.instance.enabled,
+              ProfileSettingRow(
+                title: 'Notificaciones',
+                value: NotificationService.instance.enabled
+                    ? 'Activado'
+                    : 'Desactivado',
+                icon: NotificationService.instance.enabled
+                    ? Icons.close
+                    : Icons.check,
+                actionLabel: 'Cambiar notificaciones',
+                onPressed: () => NotificationService.instance.setEnabled(
+                  !NotificationService.instance.enabled,
+                ),
               ),
-            ),
-            ProfileSettingRow(
-              title: 'Recordatorios',
-              value: '$_reminder minutos antes',
-              titleColor: AppColors.profileNotificaciones,
-              icon: Icons.expand_more,
-              actionLabel: 'Cambiar recordatorios',
-              onPressed: _chooseReminder,
-            ),
-          ],
-        ),
-        const SizedBox(height: 18),
-        ProfileSection(
-          title: 'Configuración',
-          children: [
-            ProfileSettingRow(
-              title: 'Apariencia',
-              value: AppearanceController.instance.appearance.label,
-              titleColor: AppColors.profileConfiguracion,
-              icon: Icons.dark_mode_outlined,
-              actionLabel: 'Apariencia',
-              onPressed: _chooseAppearance,
-            ),
-            ProfileSettingRow(
-              title: 'Carpeta de grabaciones',
-              value: _loadingAudioFolder
-                  ? 'Comprobando…'
-                  : _audioFolder ?? 'Sin vincular',
-              titleColor: AppColors.profileConfiguracion,
-              icon: Icons.folder_open,
-              actionLabel: _audioFolder == null
-                  ? 'Vincular carpeta de Cube ACR'
-                  : 'Cambiar carpeta de Cube ACR',
-              onPressed: _loadingAudioFolder ? null : _linkAudioFolder,
-            ),
-          ],
-        ),
-        const SizedBox(height: 18),
-        ProfileSection(
-          title: 'Sincronización',
-          children: [
-            ProfileSettingRow(
-              title: 'Última sincronización',
-              value: _syncValue,
-              titleColor: AppColors.profileSincronizacion,
-              icon: Icons.sync,
-              actionLabel: 'Sincronizar',
-              onPressed: _syncNow,
-            ),
-          ],
-        ),
-        const SizedBox(height: 28),
-        Center(
-          child: AppPressBounce(
-            child: FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFFAA3034),
-                foregroundColor: Colors.white,
-                shape: appButtonShape(),
-                textStyle: appButtonTextStyle,
+              ProfileSettingRow(
+                title: 'Recordatorios',
+                value: '$_reminder minutos antes',
+                icon: Icons.expand_more,
+                actionLabel: 'Cambiar recordatorios',
+                onPressed: _chooseReminder,
               ),
-              onPressed: () {
-                AuthService.instance.logout();
-                context.go('/login');
-              },
-              child: const Text(
-                'Cerrar sesión',
-                style: TextStyle(fontSize: 19),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.x6),
+          ProfileSection(
+            title: 'Configuración',
+            children: [
+              ProfileSettingRow(
+                title: 'Apariencia',
+                value: AppearanceController.instance.appearance.label,
+                icon: Icons.dark_mode_outlined,
+                actionLabel: 'Apariencia',
+                onPressed: _chooseAppearance,
+              ),
+              ProfileSettingRow(
+                title: 'Carpeta de grabaciones',
+                value: _loadingAudioFolder
+                    ? 'Comprobando…'
+                    : _audioFolder ?? 'Sin vincular',
+                icon: Icons.folder_open,
+                actionLabel: _audioFolder == null
+                    ? 'Vincular carpeta de Cube ACR'
+                    : 'Cambiar carpeta de Cube ACR',
+                onPressed: _loadingAudioFolder ? null : _linkAudioFolder,
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.x6),
+          ProfileSection(
+            title: 'Sincronización',
+            children: [
+              ProfileSettingRow(
+                title: 'Última sincronización',
+                value: _syncValue,
+                icon: Icons.sync,
+                actionLabel: 'Sincronizar',
+                onPressed: _syncNow,
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.x6),
+          Center(
+            child: AppPressBounce(
+              child: FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: palette.dangerFill,
+                  foregroundColor: palette.dangerInk,
+                  minimumSize: const Size(130, AppSpacing.x10),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                  ),
+                  textStyle: AppTypography.cardTitle.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                onPressed: () {
+                  AuthService.instance.logout();
+                  context.go('/login');
+                },
+                child: const Text('Cerrar sesión'),
               ),
             ),
           ),
-        ),
-        const SizedBox(height: 5),
-        Center(
-          child: Text(
-            '${DateTime.now().year} V1.0.0',
-            style: profileHeading.copyWith(
-              color: Theme.of(context).colorScheme.primary,
+          const SizedBox(height: AppSpacing.x4),
+          Center(
+            child: Text(
+              '${DateTime.now().year} v1.0.0',
+              style: AppTypography.cardTitle.copyWith(
+                color: palette.onSurface,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }

@@ -59,13 +59,13 @@ class AppTypography {
   );
   static const label = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: FontWeight.w600,
     height: 1.3,
   );
   static const caption = TextStyle(
     fontFamily: fontFamily,
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: FontWeight.w400,
     height: 1.2,
   );

@@ -147,7 +147,7 @@ void main() {
 
     await tester.tap(find.text('Cancelar'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('SÍ, CANCELAR'));
+    await tester.tap(find.text('Sí, cancelar'));
     await tester.pumpAndSettle();
     expect(find.byType(AgendaActivityDetail), findsNothing);
     expect(find.text('Actividad cancelada.'), findsOneWidget);

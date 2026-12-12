@@ -415,112 +415,127 @@ class ProspectHistory extends StatelessWidget {
 class ProspectHistoryCommentCard extends StatelessWidget {
   const ProspectHistoryCommentCard({super.key, required this.comment});
   final ProspectHistoryComment comment;
+
   String _date(DateTime value) =>
       '${value.day.toString().padLeft(2, '0')}/'
       '${value.month.toString().padLeft(2, '0')}/${value.year}';
 
-  String _time(DateTime value) {
-    final hour = value.hour > 12 ? value.hour - 12 : value.hour;
-    final suffix = value.hour >= 12 ? 'pm' : 'am';
-    return '${hour.toString().padLeft(2, '0')}:'
-        '${value.minute.toString().padLeft(2, '0')}$suffix';
-  }
+  String _time(DateTime value) =>
+      '${value.hour.toString().padLeft(2, '0')}:'
+      '${value.minute.toString().padLeft(2, '0')}';
 
-  Widget _resultBadge(BuildContext context, ProspectContactResult result) {
-    final palette = AppPalette.of(context);
+  Widget _resultBadge(ProspectContactResult result) {
     final (label, color) = switch (result) {
       ProspectContactResult.answered => (
         'Contestó',
-        palette.historyPillAnswered,
+        AppColors.historyPillAnswered,
       ),
       ProspectContactResult.unanswered => (
         'No contestó',
-        palette.historyPillUnanswered,
+        AppColors.historyPillUnanswered,
       ),
       ProspectContactResult.appointment => (
         'Cita programada',
-        palette.historyPillAppointment,
+        AppColors.historyPillAppointment,
       ),
     };
 
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.x3,
-        vertical: AppSpacing.x1,
+        horizontal: AppSpacing.x2,
+        vertical: AppSpacing.x1 / 2,
       ),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppSpacing.radius4),
       ),
       child: Text(
         label,
-        style: AppTypography.label.copyWith(color: palette.historyPillInk),
+        style: AppTypography.label.copyWith(
+          color: AppColors.whiteColor,
+          fontWeight: FontWeight.w400,
+        ),
       ),
     );
   }
 
-  Widget _commentCard(BuildContext context, ProspectHistoryComment comment) =>
-      Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(AppSpacing.x3),
-        decoration: BoxDecoration(
-          color: AppPalette.of(context).nestedFieldFill,
-          borderRadius: BorderRadius.circular(AppSpacing.radius12),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Wrap(
-              alignment: WrapAlignment.end,
-              spacing: AppSpacing.x1,
-              runSpacing: AppSpacing.x1,
+  IconData _mediumIcon(String medium) => switch (medium.toLowerCase()) {
+    'telefono' || 'llamada' => Iconsax.call_calling_copy,
+    'correo' => Iconsax.sms_copy,
+    'whatsapp' => Iconsax.whatsapp_copy,
+    'facebook' => Iconsax.facebook_copy,
+    _ => Icons.message_outlined,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.x3),
+      decoration: BoxDecoration(
+        color: palette.nestedFieldFill,
+        borderRadius: BorderRadius.circular(AppSpacing.radius8),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: AppSpacing.x7,
+            height: AppSpacing.x7,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: palette.historyMediumIcon,
+              borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+            ),
+            child: Icon(
+              _mediumIcon(comment.medium),
+              size: AppSpacing.icon16,
+              color: AppColors.whiteColor,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.x2),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: AppSpacing.x7,
-                  height: AppSpacing.x7,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppPalette.of(context).historyMediumIcon,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    switch (comment.medium) {
-                      'correo' => Iconsax.sms_copy,
-                      'whatsapp' => Iconsax.whatsapp_copy,
-                      'facebook' => Iconsax.facebook_copy,
-                      'telefono' => Iconsax.call_calling_copy,
-                      _ => Icons.message_outlined,
-                    },
-                    size: AppSpacing.icon16,
-                    color: AppColors.whiteColor,
+                Text(
+                  comment.comment,
+                  style: AppTypography.cardTitle.copyWith(
+                    color: palette.nestedSurfaceInk,
+                    height: 1.5,
                   ),
                 ),
-                ...comment.results.map(
-                  (result) => _resultBadge(context, result),
+                const SizedBox(height: AppSpacing.x2),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: Wrap(
+                        spacing: AppSpacing.x1,
+                        runSpacing: AppSpacing.x1,
+                        children: comment.results
+                            .map(_resultBadge)
+                            .toList(),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.x2),
+                    Text(
+                      '${_time(comment.createdAt)}\n${_date(comment.createdAt)}',
+                      textAlign: TextAlign.right,
+                      style: AppTypography.label.copyWith(
+                        color: palette.nestedSurfaceInk,
+                        fontWeight: FontWeight.w400,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-            const SizedBox(height: AppSpacing.x2),
-            SizedBox(
-              width: double.infinity,
-              child: Text(
-                comment.comment,
-                style: AppTypography.body.copyWith(
-                  color: AppPalette.of(context).nestedSurfaceInk,
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.x1),
-            Text(
-              '${_date(comment.createdAt)}   ${_time(comment.createdAt)}',
-              style: AppTypography.caption.copyWith(
-                color: AppPalette.of(context).mutedInk,
-              ),
-            ),
-          ],
-        ),
-      );
-
-  @override
-  Widget build(BuildContext context) => _commentCard(context, comment);
+          ),
+        ],
+      ),
+    );
+  }
 }

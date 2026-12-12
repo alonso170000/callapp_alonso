@@ -167,7 +167,7 @@ class ProspectCard extends StatelessWidget {
                 _action(context),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.x1),
             Text(
               prospect.note,
               maxLines: 3,

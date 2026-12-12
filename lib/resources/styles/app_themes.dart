@@ -116,6 +116,8 @@ class AppThemes {
         backgroundColor: surface,
         modalBackgroundColor: surface,
         modalBarrierColor: scheme.scrim.withValues(alpha: 0.54),
+        dragHandleColor: palette.sheetInk,
+        dragHandleSize: const Size(AppSpacing.x9, AppSpacing.x1),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppSpacing.radius24),

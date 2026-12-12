@@ -1,6 +1,9 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_filters.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
+import 'package:callerapp_frontend/resources/styles/styles.dart';
 import 'package:callerapp_frontend/services/business_clock.dart';
 import 'package:flutter/material.dart';
 
@@ -27,13 +30,12 @@ class _ProspectFiltersSheetState extends State<ProspectFiltersSheet> {
   int get _count => widget.count(_draft);
 
   Widget _heading(String label) => Padding(
-    padding: const EdgeInsets.only(top: 18, bottom: 4),
+    padding: const EdgeInsets.only(top: AppSpacing.x4),
     child: Text(
       label,
-      style: const TextStyle(
-        fontFamily: 'SulphurPoint',
-        fontSize: 19,
-        fontWeight: FontWeight.w700,
+      style: sheetSectionStyle.copyWith(
+        color: AppPalette.of(context).sheetInk,
+        fontSize: 16,
       ),
     ),
   );
@@ -54,12 +56,18 @@ class _ProspectFiltersSheetState extends State<ProspectFiltersSheet> {
             value: value,
             title: Text(
               value,
-              style: const TextStyle(fontFamily: 'SulphurPoint', fontSize: 16),
+              style: AppTypography.body.copyWith(
+                color: AppPalette.of(context).sheetInk,
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                letterSpacing: 0.15,
+              ),
             ),
             contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
             dense: true,
-            visualDensity: const VisualDensity(vertical: -4, horizontal: -4),
-            activeColor: Theme.of(context).colorScheme.primary,
+            visualDensity: const VisualDensity(horizontal: -4, vertical: -3),
+            activeColor: AppPalette.of(context).brandFill,
           ),
         );
       }).toList(),
@@ -76,18 +84,20 @@ class _ProspectFiltersSheetState extends State<ProspectFiltersSheet> {
               value: selected.contains(value),
               title: Text(
                 value,
-                style: const TextStyle(
-                  fontFamily: 'SulphurPoint',
+                style: AppTypography.body.copyWith(
+                  color: AppPalette.of(context).sheetInk,
                   fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 0.15,
                 ),
               ),
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
               dense: true,
-              visualDensity: const VisualDensity(vertical: -4, horizontal: -4),
-              activeColor: Theme.of(context).colorScheme.primary,
-              checkColor: Theme.of(context).colorScheme.onPrimary,
-              side: BorderSide(color: Theme.of(context).colorScheme.outline),
+              visualDensity: const VisualDensity(horizontal: -4, vertical: -3),
+              activeColor: AppPalette.of(context).brandFill,
+              checkColor: AppPalette.of(context).onBrand,
+              side: BorderSide(color: AppPalette.of(context).brandFill),
               onChanged: (checked) => setState(
                 () => checked! ? selected.add(value) : selected.remove(value),
               ),
@@ -121,13 +131,12 @@ class _ProspectFiltersSheetState extends State<ProspectFiltersSheet> {
               rangePickerHeaderBackgroundColor: AppPalette.of(context)
                   .brandFill,
               rangePickerHeaderForegroundColor: AppPalette.of(context).onBrand,
-              rangePickerHeaderHeadlineStyle: TextStyle(
-                fontFamily: 'BebasNeue',
-                fontSize: MediaQuery.sizeOf(context).width < 360 ? 20 : 24,
+              rangePickerHeaderHeadlineStyle: AppTypography.title.copyWith(
+                color: AppPalette.of(context).onBrand,
+                fontWeight: FontWeight.w700,
               ),
-              rangePickerHeaderHelpStyle: const TextStyle(
-                fontFamily: 'BebasNeue',
-                fontSize: 14,
+              rangePickerHeaderHelpStyle: AppTypography.subtitle.copyWith(
+                color: AppPalette.of(context).onBrand,
               ),
             ),
           ),
@@ -159,16 +168,23 @@ class _ProspectFiltersSheetState extends State<ProspectFiltersSheet> {
         style: FilledButton.styleFrom(
           backgroundColor: background,
           foregroundColor: foreground,
-          minimumSize: const Size.fromHeight(42),
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          disabledBackgroundColor: background,
+          disabledForegroundColor: foreground,
+          minimumSize: const Size.fromHeight(AppSpacing.x12),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x2),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.radius8),
+          ),
         ),
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontFamily: 'BebasNeue', fontSize: 18),
+            style: AppTypography.button.copyWith(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ),
@@ -179,137 +195,148 @@ class _ProspectFiltersSheetState extends State<ProspectFiltersSheet> {
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
     final count = _count;
-    return Theme(
-      data: Theme.of(context).copyWith(
-        textTheme: Theme.of(context).textTheme.apply(
-          fontFamily: 'SulphurPoint',
-          bodyColor: Theme.of(context).colorScheme.onSurface,
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.x4,
+          0,
+          AppSpacing.x4,
+          AppSpacing.x4,
         ),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 12, 24, 18),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  const SizedBox(width: 48),
-                  const Expanded(
-                    child: Text(
-                      'Filtros',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                const SizedBox(width: AppSpacing.x12),
+                Expanded(
+                  child: Text(
+                    'Filtros',
+                    textAlign: TextAlign.center,
+                    style: sheetHeadingStyle.copyWith(color: palette.sheetInk),
                   ),
-                  AppPressBounce(
+                ),
+                SizedBox(
+                  width: AppSpacing.x12,
+                  child: AppPressBounce(
                     child: IconButton(
                       tooltip: 'Cerrar filtros',
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.close, size: 28),
+                      icon: Icon(
+                        Icons.close_rounded,
+                        size: AppSpacing.icon24,
+                        color: palette.sheetInk,
+                      ),
                     ),
                   ),
-                ],
-              ),
-              Flexible(
-                child: SingleChildScrollView(
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _heading('Tipo de prospecto'),
-                      _options(
-                        ProspectFilters.prospectTypes,
-                        _draft.prospectType,
-                        (value) => setState(() => _draft.prospectType = value),
-                      ),
-                      _heading('Próximo contacto'),
-                      _options(
-                        [
-                          'Contacto vencido',
-                          'Hoy',
-                          'Mañana',
-                          'Esta semana',
-                          'Sin programar',
-                        ],
-                        _draft.nextContact,
-                        (value) => setState(() => _draft.nextContact = value),
-                      ),
-                      _heading('Prioridad'),
-                      _checks(ProspectFilters.priorities, _draft.temperatures),
-                      _heading('Fecha de asignación'),
-                      _options(
-                        [
-                          'Hoy',
-                          'Ayer',
-                          'Últimos 7 días',
-                          'Últimos 30 días',
-                          'Rango personalizado',
-                        ],
-                        _draft.assignment,
-                        _assignment,
-                      ),
-                      if (_draft.range != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: InputChip(
-                            tooltip: 'Cambiar rango',
-                            label: Text(
-                              '${_date(_draft.range!.start)} – ${_date(_draft.range!.end)}',
-                            ),
-                            backgroundColor: palette.chipFill,
-                            labelStyle: TextStyle(
-                              color: palette.chipForeground,
-                            ),
-                            deleteIcon: const Icon(Icons.close_rounded),
-                            deleteIconColor: palette.chipForeground,
-                            deleteButtonTooltipMessage: 'Quitar rango',
-                            onPressed: () => _assignment('Rango personalizado'),
-                            onDeleted: () =>
-                                setState(() => _draft.range = null),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.x4),
+            Flexible(
+              child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                child: Column(
+                  spacing: AppSpacing.x2,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _heading('Tipo de prospecto'),
+                    _options(
+                      ProspectFilters.prospectTypes,
+                      _draft.prospectType,
+                      (value) => setState(() => _draft.prospectType = value),
+                    ),
+                    _heading('Próximo contacto'),
+                    _options(
+                      [
+                        'Contacto vencido',
+                        'Hoy',
+                        'Mañana',
+                        'Esta semana',
+                        'Sin programar',
+                      ],
+                      _draft.nextContact,
+                      (value) => setState(() => _draft.nextContact = value),
+                    ),
+                    _heading('Prioridad'),
+                    _checks(ProspectFilters.priorities, _draft.temperatures),
+                    _heading('Fecha de asignación'),
+                    _options(
+                      [
+                        'Hoy',
+                        'Ayer',
+                        'Últimos 7 días',
+                        'Últimos 30 días',
+                        'Rango personalizado',
+                      ],
+                      _draft.assignment,
+                      _assignment,
+                    ),
+                    if (_draft.range != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: InputChip(
+                          tooltip: 'Cambiar rango',
+                          label: Text(
+                            '${_date(_draft.range!.start)} – ${_date(_draft.range!.end)}',
                           ),
+                          backgroundColor: palette.chipFill,
+                          deleteIcon: const Icon(Icons.close_rounded),
+                          deleteIconColor: palette.chipForeground,
+                          labelStyle: AppTypography.cardTitle.copyWith(
+                            color: palette.chipForeground,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radius6,
+                            ),
+                          ),
+                          deleteButtonTooltipMessage: 'Quitar rango',
+                          onPressed: () => _assignment('Rango personalizado'),
+                          onDeleted: () => setState(() => _draft.range = null),
                         ),
-                      _heading('Resultado del último contacto'),
-                      _checks(ProspectFilters.outcomes, _draft.results),
-                      const SizedBox(height: 16),
-                    ],
+                      ),
+                    _heading('Resultado del último contacto'),
+                    _checks(ProspectFilters.outcomes, _draft.results),
+                    const SizedBox(height: AppSpacing.x2),
+                  ],
+                ),
+              ),
+            ),
+            if (count == 0)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.x4),
+                child: Text(
+                  'Ajusta la selección para ver prospectos',
+                  textAlign: TextAlign.center,
+                  style: AppTypography.cardTitle.copyWith(
+                    color: palette.sheetInk,
                   ),
                 ),
               ),
-              if (count == 0)
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    'Ajusta la selección para ver prospectos',
-                    textAlign: TextAlign.center,
-                  ),
+            const SizedBox(height: AppSpacing.x4),
+            Row(
+              children: [
+                _button(
+                  'Restablecer',
+                  palette.accentFill,
+                  palette.accentInk,
+                  () => setState(() => _draft = ProspectFilters.forSeller()),
                 ),
-              const SizedBox(height: 18),
-              Row(
-                children: [
-                  _button(
-                    'RESTABLECER',
-                    palette.secondaryActionFill,
-                    palette.secondaryActionForeground,
-                    () => setState(() => _draft = ProspectFilters.forSeller()),
-                  ),
-                  const SizedBox(width: 12),
-                  _button(
-                    count == 0 ? 'SIN RESULTADOS' : 'VER $count RESULTADOS',
-                    palette.brandFill,
-                    palette.onBrand,
-                    count == 0 ? null : () => Navigator.pop(context, _draft),
-                  ),
-                ],
-              ),
-            ],
-          ),
+                const SizedBox(width: AppSpacing.x4),
+                _button(
+                  count == 0 ? 'Sin resultados' : 'Ver $count resultados',
+                  count == 0 ? palette.secondaryActionFill : palette.brandFill,
+                  count == 0
+                      ? palette.secondaryActionForeground
+                      : palette.onBrand,
+                  count == 0 ? null : () => Navigator.pop(context, _draft),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

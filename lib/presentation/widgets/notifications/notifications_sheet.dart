@@ -1,32 +1,25 @@
-import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
-import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
-import 'package:callerapp_frontend/resources/styles/app_typography.dart';
-
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-
-import '../app_bottom_sheet.dart';
-
-import 'package:iconsax_flutter/iconsax_flutter.dart';
-
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
 import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
 import 'package:callerapp_frontend/presentation/models/notification_models.dart';
-import 'package:callerapp_frontend/presentation/widgets/lead_initials_avatar_widget.dart';
+import 'package:callerapp_frontend/presentation/widgets/app_bottom_sheet.dart';
+import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
+import 'package:callerapp_frontend/resources/styles/styles.dart';
 import 'package:callerapp_frontend/services/business_clock.dart';
 import 'package:callerapp_frontend/services/notification_service.dart';
+import 'package:flutter/material.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 Future<AgendaActivity?> showNotificationsSheet(BuildContext context) =>
     showAppBottomSheet<AgendaActivity>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       clipBehavior: Clip.antiAlias,
       builder: (_) => const _NotificationsSheet(),
     );
@@ -59,95 +52,104 @@ class _NotificationsSheetState extends State<_NotificationsSheet> {
   String _sectionLabel(DateTime value, DateTime now) {
     final date = DateUtils.dateOnly(value);
     final today = DateUtils.dateOnly(now);
-    if (date == today) return 'HOY';
-    if (date == today.subtract(const Duration(days: 1))) return 'AYER';
+    if (date == today) return 'Hoy';
+    if (date == today.subtract(const Duration(days: 1))) return 'Ayer';
     const months = [
-      'ENERO',
-      'FEBRERO',
-      'MARZO',
-      'ABRIL',
-      'MAYO',
-      'JUNIO',
-      'JULIO',
-      'AGOSTO',
-      'SEPTIEMBRE',
-      'OCTUBRE',
-      'NOVIEMBRE',
-      'DICIEMBRE',
+      'enero',
+      'febrero',
+      'marzo',
+      'abril',
+      'mayo',
+      'junio',
+      'julio',
+      'agosto',
+      'septiembre',
+      'octubre',
+      'noviembre',
+      'diciembre',
     ];
-    return '${date.day} DE ${months[date.month - 1]} DE ${date.year}';
+    return '${date.day} de ${months[date.month - 1]} de ${date.year}';
   }
+
+  Widget _dismissBackground(AppPalette palette) => Container(
+    alignment: Alignment.centerRight,
+    padding: const EdgeInsets.only(right: AppSpacing.x6),
+    decoration: BoxDecoration(
+      color: palette.dangerFill,
+      borderRadius: BorderRadius.circular(AppSpacing.radius16),
+    ),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.delete_outline,
+          size: AppSpacing.icon20,
+          color: palette.onBrand,
+        ),
+        Text(
+          'Eliminar',
+          style: AppTypography.label.copyWith(
+            color: palette.onBrand,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _dismissible(
+    ActivityNotification notification,
+    DateTime now,
+    AppPalette palette,
+  ) => Dismissible(
+    key: ValueKey('dismiss-notification-${notification.activityId}'),
+    direction: DismissDirection.endToStart,
+    onDismissed: (_) =>
+        NotificationService.instance.dismiss(notification.activityId),
+    background: _dismissBackground(palette),
+    child: _NotificationCard(
+      notification: notification,
+      now: now,
+      onTap: () async {
+        await NotificationService.instance.markRead(notification.activityId);
+        if (mounted) Navigator.pop(context, notification.activity);
+      },
+    ),
+  );
 
   List<Widget> _notificationSections(
     List<ActivityNotification> notifications,
     DateTime now,
+    AppPalette palette,
   ) {
-    final widgets = <Widget>[];
-    String? previousSection;
+    final groups = <String, List<ActivityNotification>>{};
     for (final notification in notifications) {
-      final section = _sectionLabel(notification.reminderAt, now);
-      if (section != previousSection) {
-        if (widgets.isNotEmpty) widgets.add(const SizedBox(height: 14));
-        widgets.add(
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 2, 4, 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  section,
-                  style: AppTypography.subtitle.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
-                    fontWeight: FontWeight.w700,
-                    height: 1,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-        previousSection = section;
+      final label = _sectionLabel(notification.reminderAt, now);
+      groups.putIfAbsent(label, () => []).add(notification);
+    }
+
+    final widgets = <Widget>[];
+    for (final group in groups.entries) {
+      if (widgets.isNotEmpty) {
+        widgets.add(const SizedBox(height: AppSpacing.x4));
       }
       widgets.add(
-        Dismissible(
-          key: ValueKey('dismiss-notification-${notification.activityId}'),
-          direction: DismissDirection.endToStart,
-          onDismissed: (_) =>
-              NotificationService.instance.dismiss(notification.activityId),
-          background: Container(
-            alignment: Alignment.centerRight,
-            padding: const EdgeInsets.only(right: 24),
-            decoration: BoxDecoration(
-              color: AppColors.notificationDismissBackground,
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: const Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.delete_outline, color: Colors.white),
-                Text(
-                  'ELIMINAR',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontFamily: 'BebasNeue',
-                  ),
-                ),
-              ],
-            ),
-          ),
-          child: _NotificationCard(
-            notification: notification,
-            now: now,
-            onTap: () async {
-              await NotificationService.instance.markRead(
-                notification.activityId,
-              );
-              if (mounted) Navigator.pop(context, notification.activity);
-            },
+        Text(
+          group.key,
+          textAlign: TextAlign.left,
+          style: AppTypography.cardTitle.copyWith(
+            color: palette.notificationGroupInk,
+            fontWeight: FontWeight.w700,
+            height: 1.2,
           ),
         ),
       );
-      widgets.add(const SizedBox(height: 10));
+      widgets.add(const SizedBox(height: AppSpacing.x2));
+      for (var index = 0; index < group.value.length; index++) {
+        if (index > 0) widgets.add(const SizedBox(height: AppSpacing.x2));
+        widgets.add(_dismissible(group.value[index], now, palette));
+      }
     }
     return widgets;
   }
@@ -168,72 +170,90 @@ class _NotificationsSheetState extends State<_NotificationsSheet> {
           };
         }).toList();
         final now = businessNow();
+
         return ConstrainedBox(
           constraints: BoxConstraints(
             maxHeight: MediaQuery.sizeOf(context).height * .78,
           ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.x4,
+              AppSpacing.x2,
+              AppSpacing.x4,
+              AppSpacing.x6,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Stack(
-                  alignment: Alignment.center,
+                Row(
                   children: [
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8),
+                    const SizedBox.square(dimension: AppSpacing.x9),
+                    const SizedBox(width: AppSpacing.x2),
+                    Expanded(
                       child: Text(
                         'Notificaciones',
-                        style: TextStyle(
-                          fontFamily: 'SulphurPoint',
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: sheetHeadingStyle.copyWith(
+                          color: palette.sheetInk,
                         ),
                       ),
                     ),
-                    Align(
-                      alignment: Alignment.centerRight,
+                    const SizedBox(width: AppSpacing.x2),
+                    SizedBox.square(
+                      dimension: AppSpacing.x8,
                       child: AppPressBounce(
                         child: IconButton(
                           tooltip: 'Cerrar notificaciones',
                           onPressed: () => Navigator.pop(context),
-                          icon: const Icon(Icons.close, size: 28),
+                          padding: EdgeInsets.zero,
+                          icon: Icon(
+                            Icons.close_rounded,
+                            size: AppSpacing.icon20,
+                            color: palette.sheetInk,
+                          ),
                         ),
                       ),
                     ),
                   ],
                 ),
-                if (!service.enabled || service.permissionGranted == false)
+                if (!service.enabled || service.permissionGranted == false) ...[
+                  const SizedBox(height: AppSpacing.x4),
                   Container(
                     width: double.infinity,
-                    margin: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(AppSpacing.x3),
                     decoration: BoxDecoration(
                       color: palette.noticeFill,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppSpacing.radius8),
                     ),
                     child: Text(
                       !service.enabled
                           ? 'Las notificaciones están desactivadas desde tu perfil.'
                           : 'Permite las notificaciones en el dispositivo para recibir alertas en tiempo real.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'SulphurPoint',
-                        fontSize: 15,
+                      style: AppTypography.bodySmall.copyWith(
                         color: palette.noticeInk,
                       ),
                     ),
                   ),
+                ],
+                const SizedBox(height: AppSpacing.x4),
                 if (notifications.isEmpty)
                   const Flexible(child: _EmptyNotifications())
                 else
                   Flexible(
                     child: ListView(
                       shrinkWrap: true,
-                      padding: const EdgeInsets.only(top: 12),
-                      children: _notificationSections(notifications, now),
+                      padding: const EdgeInsets.only(top: AppSpacing.x4),
+                      children: _notificationSections(
+                        notifications,
+                        now,
+                        palette,
+                      ),
                     ),
                   ),
+                const SizedBox(height: AppSpacing.x1),
                 Align(
                   alignment: Alignment.centerRight,
                   child: AppPressBounce(
@@ -246,8 +266,11 @@ class _NotificationsSheetState extends State<_NotificationsSheet> {
                           )
                           ? service.markAllRead
                           : null,
-                      icon: const Icon(Icons.done_all),
-                      color: Theme.of(context).colorScheme.primary,
+                      color: AppColors.notificationDoneIcon,
+                      disabledColor: AppColors.notificationDoneIcon.withValues(
+                        alpha: .4,
+                      ),
+                      icon: const Icon(Icons.done_all, size: AppSpacing.icon20),
                     ),
                   ),
                 ),
@@ -264,41 +287,41 @@ class _EmptyNotifications extends StatelessWidget {
   const _EmptyNotifications();
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(12, 24, 12, 8),
-      child: Column(
-        children: [
-          Icon(
-            Iconsax.notification_copy,
-            size: 66,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'No tienes notificaciones recientes',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: 'SulphurPoint',
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).colorScheme.primary,
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.x3,
+          vertical: AppSpacing.x6,
+        ),
+        child: Column(
+          children: [
+            Icon(
+              Iconsax.notification_copy,
+              size: AppSpacing.x12,
+              color: palette.brandFill,
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Aquí verás los recordatorios de tu agenda y los prospectos que se te asignen.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: 'SulphurPoint',
-              fontSize: 16,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            const SizedBox(height: AppSpacing.x4),
+            Text(
+              'No tienes notificaciones recientes',
+              textAlign: TextAlign.center,
+              style: AppTypography.cardTitle.copyWith(
+                color: palette.sheetInk,
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: AppSpacing.x2),
+            Text(
+              'Aquí verás los recordatorios de tu agenda y los prospectos que se te asignen.',
+              textAlign: TextAlign.center,
+              style: AppTypography.bodySmall.copyWith(color: palette.mutedInk),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _NotificationCard extends StatelessWidget {
@@ -315,10 +338,10 @@ class _NotificationCard extends StatelessWidget {
   String _two(int value) => value.toString().padLeft(2, '0');
 
   String get _medium => switch (notification.activity.medium) {
-    'llamada' => 'LLAMADA',
-    'whatsapp' => 'WHATSAPP',
-    'facebook' => 'FACEBOOK',
-    'correo' => 'CORREO',
+    'llamada' => 'Llamada',
+    'whatsapp' => 'Whatsapp',
+    'facebook' => 'Facebook',
+    'correo' => 'Correo',
     _ => '',
   };
 
@@ -329,240 +352,176 @@ class _NotificationCard extends StatelessWidget {
     return '${elapsed.inMinutes.clamp(0, 59)}m';
   }
 
-  bool get _dateExpired =>
-      DateUtils.dateOnly(notification.activity.date)
-          .isBefore(DateUtils.dateOnly(now));
-
-  bool get _clockTimeExpired {
-    final date = notification.activity.date;
-    return date.hour < now.hour ||
-        (date.hour == now.hour && date.minute < now.minute);
-  }
-
-  Color get _titleColor {
-    if (notification.activity.type == NotificationService.assignmentType) {
-      return AppColors.notificationAssignment;
-    }
-    return _dateExpired && _clockTimeExpired
-        ? AppColors.notificationOverdueTitle
-        : AppColors.homeYellowCard;
-  }
-
-  Color get _mediumColor => switch (notification.activity.medium) {
-    'llamada' => AppColors.notificationMediumCall,
-    'whatsapp' => AppColors.notificationMediumWhatsapp,
-    'facebook' => AppColors.notificationMediumFacebook,
-    'correo' => AppColors.notificationMediumEmail,
-    _ => AppColors.notificationDateTimeTag,
-  };
+  Widget _tag({
+    Key? key,
+    required String label,
+    required Color background,
+    required Color foreground,
+  }) => Container(
+    key: key,
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.x3,
+      vertical: AppSpacing.x1 / 2,
+    ),
+    decoration: BoxDecoration(
+      color: background,
+      borderRadius: BorderRadius.circular(AppSpacing.radius4),
+    ),
+    child: Text(
+      label,
+      style: AppTypography.label.copyWith(
+        color: foreground,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     final activity = notification.activity;
     final date = activity.date;
     final hasProspect =
         activity.prospect.trim().isNotEmpty &&
         activity.prospect.toLowerCase() != 'actividad personal';
-    return Material(
-      color: AppPalette.of(context).brandFill,
-      borderRadius: BorderRadius.circular(18),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        key: ValueKey('notification-${notification.activityId}'),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 13),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _NotificationAvatar(activity: activity),
-              const SizedBox(width: 11),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppSpacing.radius16),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.textDarkColor.withValues(alpha: .05),
+            offset: const Offset(0, AppSpacing.x1),
+            blurRadius: AppSpacing.x3,
+          ),
+        ],
+      ),
+      child: Material(
+        color: palette.brandFill,
+        borderRadius: BorderRadius.circular(AppSpacing.radius16),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          key: ValueKey('notification-${notification.activityId}'),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.x4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            key: ValueKey(
-                              'notification-title-${notification.activityId}',
-                            ),
-                            labelCase(notification.title),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.body.copyWith(
-                              color: _titleColor,
-                              fontWeight: FontWeight.w700,
-                              height: 1.25,
-                            ),
-                          ),
+                    Expanded(
+                      child: Text(
+                        key: ValueKey(
+                          'notification-title-${notification.activityId}',
                         ),
-                        const SizedBox(width: 8),
-                        if (!notification.isRead) ...[
-                          Container(
-                            margin: const EdgeInsets.only(top: 6),
-                            key: ValueKey(
-                              'new-notification-${notification.activityId}',
-                            ),
-                            width: 10,
-                            height: 10,
-                            decoration: const BoxDecoration(
-                              color: AppColors.notificationUnread,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                        ],
-                        Text(
-                          _elapsed,
-                          style: const TextStyle(
-                            fontFamily: 'SulphurPoint',
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
-                          ),
+                        labelCase(notification.title),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.cardTitle.copyWith(
+                          color: AppColors.agendaInkWarning,
+                          fontWeight: FontWeight.w700,
                         ),
-                      ],
+                      ),
                     ),
-                    if (hasProspect) ...[
-                      const SizedBox(height: 6),
+                    const SizedBox(width: AppSpacing.x1),
+                    if (!notification.isRead) ...[
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 2,
+                        key: ValueKey(
+                          'new-notification-${notification.activityId}',
                         ),
+                        width: AppSpacing.x2 + AppSpacing.x1 / 2,
+                        height: AppSpacing.x2 + AppSpacing.x1 / 2,
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.white, width: 1.3),
-                        ),
-                        child: Text(
-                          activity.prospect,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontFamily: 'BebasNeue',
-                            fontSize: 15,
-                            color: Colors.white,
+                          color: palette.onBrandSoft,
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radiusPill,
                           ),
                         ),
                       ),
+                      const SizedBox(width: AppSpacing.x1),
                     ],
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 5,
-                      runSpacing: 5,
-                      children: [
-                        if (_medium.isNotEmpty)
-                          _NotificationTag(
-                            key: ValueKey(
-                              'notification-medium-${notification.activityId}',
-                            ),
-                            label: _medium,
-                            color: _mediumColor,
-                          ),
-                        _NotificationTag(
-                          key: ValueKey(
-                            'notification-date-${notification.activityId}',
-                          ),
-                          label:
-                              '${_two(date.day)}/${_two(date.month)}/${date.year}',
-                          color: _dateTagColor(date),
-                        ),
-                        _NotificationTag(
-                          key: ValueKey(
-                            'notification-time-${notification.activityId}',
-                          ),
-                          label: '${_two(date.hour)}:${_two(date.minute)}',
-                          color: _timeTagColor(date),
-                        ),
-                      ],
+                    Text(
+                      _elapsed,
+                      style: AppTypography.label.copyWith(
+                        color: palette.onBrand,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ],
+                if (hasProspect) ...[
+                  const SizedBox(height: AppSpacing.x2),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.x3,
+                        vertical: AppSpacing.x1 / 2,
+                      ),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: palette.onBrand),
+                        borderRadius: BorderRadius.circular(AppSpacing.radius4),
+                      ),
+                      child: Text(
+                        titleCase(activity.prospect),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.label.copyWith(
+                          color: palette.onBrand,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.x2),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Flexible(
+                      child: Wrap(
+                        alignment: WrapAlignment.end,
+                        spacing: AppSpacing.x1,
+                        runSpacing: AppSpacing.x1,
+                        children: [
+                          if (_medium.isNotEmpty)
+                            _tag(
+                              key: ValueKey(
+                                'notification-medium-${notification.activityId}',
+                              ),
+                              label: _medium,
+                              background: palette.accentFill,
+                              foreground: palette.accentInk,
+                            ),
+                          _tag(
+                            key: ValueKey(
+                              'notification-date-${notification.activityId}',
+                            ),
+                            label:
+                                '${_two(date.day)}/${_two(date.month)}/${date.year}',
+                            background: AppColors.notificationTagTeal,
+                            foreground: AppColors.textDarkColor,
+                          ),
+                          _tag(
+                            key: ValueKey(
+                              'notification-time-${notification.activityId}',
+                            ),
+                            label: '${_two(date.hour)}:${_two(date.minute)}',
+                            background: AppColors.notificationTagTeal,
+                            foreground: AppColors.textDarkColor,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
-
-  Color _dateTagColor(DateTime date) {
-    if (notification.activity.type == NotificationService.assignmentType) {
-      return AppColors.notificationAssignmentTag;
-    }
-    return _dateExpired
-        ? AppColors.notificationOverdueTag
-        : AppColors.notificationDateTimeTag;
-  }
-
-  Color _timeTagColor(DateTime date) {
-    if (notification.activity.type == NotificationService.assignmentType) {
-      return AppColors.notificationAssignmentTag;
-    }
-    return date.isBefore(now)
-        ? AppColors.notificationOverdueTag
-        : AppColors.notificationDateTimeTag;
-  }
-}
-
-class _NotificationAvatar extends StatelessWidget {
-  const _NotificationAvatar({required this.activity});
-
-  final AgendaActivity activity;
-
-  @override
-  Widget build(BuildContext context) {
-    final isFollowUp = activity.type == 'seguimiento';
-    final prospect = activity.prospect.trim();
-    if (activity.prospectId != null &&
-        prospect.isNotEmpty &&
-        prospect.toLowerCase() != 'actividad personal') {
-      return LeadInitialsAvatarWidget(
-        key: ValueKey('notification-avatar-${activity.prospectId}'),
-        name: prospect,
-        radius: 20,
-      );
-    }
-    return _fallback(isFollowUp);
-  }
-
-  Widget _fallback(bool isFollowUp) {
-    return CircleAvatar(
-      radius: 20,
-      backgroundColor: isFollowUp
-          ? AppColors.notificationFollowUp
-          : AppColors.notificationVisit,
-      child: Icon(
-        isFollowUp ? Icons.phone_in_talk_outlined : Icons.person,
-        color: isFollowUp
-            ? AppColors.notificationFollowUpIcon
-            : AppColors.notificationVisitIcon,
-        size: 25,
-      ),
-    );
-  }
-}
-
-class _NotificationTag extends StatelessWidget {
-  const _NotificationTag({super.key, required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-    color: color,
-    child: Text(
-      label,
-      style: const TextStyle(
-        fontFamily: 'BebasNeue',
-        fontSize: 15,
-        height: 1,
-        color: Colors.black,
-      ),
-    ),
-  );
 }

@@ -67,6 +67,10 @@ class AppColors {
   static const Color agendaInkWarning = Color(0xFFFFF582);
   static const Color agendaInkMuted = Color(0xFFDDDDDD);
   static const Color agendaMonthDotSelected = Color(0xFFF8DB9D);
+  static const Color agendaStatusPending = Color(0xFFFFF582);
+  static const Color agendaStatusCompleted = homeGreenCard;
+  static const Color agendaStatusOverdue = homeRedSection;
+  static const Color agendaStatusCancelled = Color(0xFFB7D1CB);
 
   static const Color lightAlternateSurface = Color(0xFFD4F5EA);
   static const Color darkPrimaryInk = Color(0xFF7FD1C7);
@@ -152,6 +156,8 @@ class AppColors {
   static const Color notificationMediumEmail = Color(0xFFE58BE8);
   static const Color notificationUnread = Color(0xFF78F0A1);
   static const Color notificationDismissBackground = Color(0xFFB94D52);
+  static const Color notificationTagTeal = Color(0xFF8EF3EE);
+  static const Color notificationDoneIcon = Color(0xFF8C9297);
   static const Color noticeActionFill = Color(0xFF4AA3AD);
   static const Color noticePrimaryActionFill = Color(0xFF0096CD);
   static const Color noticePrimaryActionDoneFill = Color(0xFF5A7DC3);

@@ -1,24 +1,24 @@
-import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
-import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
-import 'package:callerapp_frontend/presentation/widgets/lead_initials_avatar_widget.dart';
-import 'package:callerapp_frontend/resources/colors/prospect_tag_colors.dart';
-import 'package:callerapp_frontend/presentation/widgets/prospects/reactivation_tag.dart';
-import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_tag.dart';
-import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
-import 'package:callerapp_frontend/presentation/widgets/home/home_card_components.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
-import 'package:callerapp_frontend/resources/styles/styles.dart';
-import 'package:callerapp_frontend/resources/styles/app_palette.dart';
-import 'package:flutter/material.dart';
-
 import 'dart:async';
 
-import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_comments_panel.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:callerapp_frontend/services/prospects_service.dart';
-import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
+import 'package:callerapp_frontend/presentation/formatters/label_case.dart';
+import 'package:callerapp_frontend/presentation/models/agenda_models.dart';
 import 'package:callerapp_frontend/presentation/models/contact_medium.dart';
+import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
+import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
+import 'package:callerapp_frontend/presentation/widgets/lead_initials_avatar_widget.dart';
+import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_comments_panel.dart';
+import 'package:callerapp_frontend/presentation/widgets/prospects/prospect_tag.dart';
+import 'package:callerapp_frontend/presentation/widgets/prospects/reactivation_tag.dart';
+import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/colors/prospect_tag_colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
+import 'package:callerapp_frontend/resources/styles/styles.dart';
 import 'package:callerapp_frontend/services/business_clock.dart';
+import 'package:callerapp_frontend/services/prospects_service.dart';
+import 'package:flutter/material.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 class AgendaActivityDetail extends StatefulWidget {
   final AgendaActivity activity;
@@ -58,76 +58,8 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
   final _commentsKey = GlobalKey<ProspectCommentsPanelState>();
   ProspectRecord? _prospect;
   bool _prospectLookupStarted = false;
-  Future<void> _loadProspect() async {
-    if (_prospectLookupStarted || activity.prospectId == null) return;
-    _prospectLookupStarted = true;
-    final loader = widget.loadProspects;
-    ProspectsService? service;
-    try {
-      final records = await (loader != null
-          ? loader()
-          : (service = ProspectsService()).fetch());
-      if (!mounted) return;
-      final matches = records.where((p) => p.id == activity.prospectId);
-      if (matches.isNotEmpty) {
-        setState(() => _prospect = matches.first);
-      }
-    } catch (_) {
-      // Keep the activity data when the prospect cannot be retrieved.
-    } finally {
-      service?.dispose();
-    }
-  }
-
-  AgendaActivity get activity => widget.activity;
-  bool get _showLocation =>
-      (activity.type ?? activity.title)
-          .replaceAll('_', ' ')
-          .trim()
-          .toLowerCase() ==
-      'visita presencial';
-  String get _mediumLabel => switch (activity.medium) {
-    'llamada' => 'Llamada',
-    'whatsapp' => 'WhatsApp',
-    'facebook' => 'Facebook',
-    'correo' => 'Correo',
-    _ => 'Sin definir',
-  };
-  VoidCallback get onClose => widget.onClose;
-  VoidCallback get onOpenProspect => widget.onOpenProspect;
-  VoidCallback get onEdit => widget.onEdit;
-  VoidCallback get onComplete =>
-      activity.isFollowUp ? widget.onOpenProspect : widget.onComplete;
-  VoidCallback get onReschedule => widget.onReschedule;
-  bool get _isOpen =>
-      activity.status == AgendaStatus.pending ||
-      activity.status == AgendaStatus.overdue;
   Timer? _deleteTimer;
   bool _deleteExpired = false;
-  bool get _canDelete =>
-      !_deleteExpired &&
-      widget.onDelete != null &&
-      activity.deleteUntil != null &&
-      DateTime.now().isBefore(activity.deleteUntil!);
-  @override
-  void initState() {
-    super.initState();
-    _loadProspect();
-    if (_canDelete) {
-      _deleteTimer = Timer(
-        activity.deleteUntil!.difference(DateTime.now()),
-        () {
-          if (mounted) setState(() => _deleteExpired = true);
-        },
-      );
-    }
-  }
-
-  @override
-  void dispose() {
-    _deleteTimer?.cancel();
-    super.dispose();
-  }
 
   static const _months = [
     'enero',
@@ -153,18 +85,58 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
     'Domingo',
   ];
 
-  Color get _statusColor => switch (activity.status) {
-    AgendaStatus.completed => AppColors.homeGreenCard,
-    AgendaStatus.overdue => AppColors.homeRedSection,
-    AgendaStatus.pending => AppColors.homeYellowCard,
-    AgendaStatus.cancelled => const Color(0xFFB7D1CB),
+  AgendaActivity get activity => widget.activity;
+  VoidCallback get onClose => widget.onClose;
+  VoidCallback get onOpenProspect => widget.onOpenProspect;
+  VoidCallback get onEdit => widget.onEdit;
+  VoidCallback get onComplete =>
+      activity.isFollowUp ? widget.onOpenProspect : widget.onComplete;
+  VoidCallback get onReschedule => widget.onReschedule;
+
+  bool get _showLocation =>
+      (activity.type ?? activity.title)
+          .replaceAll('_', ' ')
+          .trim()
+          .toLowerCase() ==
+      'visita presencial';
+
+  String get _mediumLabel => switch (activity.medium) {
+    'llamada' => 'Llamada',
+    'whatsapp' => 'WhatsApp',
+    'facebook' => 'Facebook',
+    'correo' => 'Correo',
+    _ => 'Sin definir',
   };
 
-  String get _time {
+  bool get _isOpen =>
+      activity.status == AgendaStatus.pending ||
+      activity.status == AgendaStatus.overdue;
+
+  bool get _canDelete =>
+      !_deleteExpired &&
+      widget.onDelete != null &&
+      activity.deleteUntil != null &&
+      DateTime.now().isBefore(activity.deleteUntil!);
+
+  bool get _primaryEnabled =>
+      !(widget.lockedByActiveCall &&
+          activity.status != AgendaStatus.completed &&
+          !activity.isFollowUp);
+
+  Color get _statusColor => switch (activity.status) {
+    AgendaStatus.completed => AppColors.agendaStatusCompleted,
+    AgendaStatus.overdue => AppColors.agendaStatusOverdue,
+    AgendaStatus.pending => AppColors.agendaStatusPending,
+    AgendaStatus.cancelled => AppColors.agendaStatusCancelled,
+  };
+
+  String get _timeValue {
     final hour = activity.date.hour % 12 == 0 ? 12 : activity.date.hour % 12;
-    final minute = activity.date.minute.toString().padLeft(2, '0');
-    return '${hour.toString().padLeft(2, '0')}:$minute ${activity.date.hour < 12 ? 'AM' : 'PM'}';
+    return '${hour.toString().padLeft(2, '0')}:'
+        '${activity.date.minute.toString().padLeft(2, '0')}';
   }
+
+  String get _timePeriod => activity.date.hour < 12 ? 'AM' : 'PM';
 
   String get _lastContactLabel {
     final lastCall = _prospect?.lastCallAt;
@@ -172,228 +144,236 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
     final days = DateUtils.dateOnly(businessNow())
         .difference(DateUtils.dateOnly(lastCall))
         .inDays;
-    if (days <= 0) return 'Último contacto · Llamada · Hoy';
-    return 'Último contacto · Llamada · Hace $days ${days == 1 ? 'día' : 'días'}';
+    if (days <= 0) return 'Llamada · Hoy';
+    return 'Llamada · Hace $days ${days == 1 ? 'día' : 'días'}';
   }
 
-  Widget _sectionTitle(String title) => Align(
+  @override
+  void initState() {
+    super.initState();
+    _loadProspect();
+    if (_canDelete) {
+      _deleteTimer = Timer(
+        activity.deleteUntil!.difference(DateTime.now()),
+        () {
+          if (mounted) setState(() => _deleteExpired = true);
+        },
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _deleteTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _loadProspect() async {
+    if (_prospectLookupStarted || activity.prospectId == null) return;
+    _prospectLookupStarted = true;
+    final loader = widget.loadProspects;
+    ProspectsService? service;
+    try {
+      final records = await (loader != null
+          ? loader()
+          : (service = ProspectsService()).fetch());
+      if (!mounted) return;
+      final matches = records.where(
+        (record) => record.id == activity.prospectId,
+      );
+      if (matches.isNotEmpty) setState(() => _prospect = matches.first);
+    } catch (_) {
+      // Conserva los datos de la actividad si el prospecto no está disponible.
+    } finally {
+      service?.dispose();
+    }
+  }
+
+  Widget _sectionTitle(String title, AppPalette palette) => Align(
     alignment: Alignment.centerLeft,
     child: Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: AppSpacing.x2),
       child: Text(
         title,
-        style: TextStyle(
-          color: Theme.of(context).colorScheme.primary,
-          fontSize: 21,
+        style: AppTypography.title.copyWith(
+          color: palette.onSurface,
+          fontWeight: FontWeight.w700,
         ),
       ),
     ),
   );
 
-  Widget _infoCard(String value, String label, String detail, Color color) =>
-      Container(
-        key: ValueKey('activity-info-${label.toLowerCase()}'),
-        height: AppStyles.agendaInfoCardHeight,
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.bottomLeft,
-                child: Text(
-                  value,
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 44,
-                    fontWeight: FontWeight.w700,
-                    height: 1.05,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 7),
-            Text(
-              detail,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: AppColors.textDarkColor,
-                fontSize: 12,
-                height: 1.2,
-              ),
-            ),
-            const SizedBox(height: 3),
-            Text(
-              label,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Colors.black,
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                height: 1.15,
-              ),
-            ),
-          ],
-        ),
-      );
-
-  Widget _prospectCard() => Container(
-    padding: const EdgeInsets.all(12),
+  Widget _infoCard(
+    String value,
+    String label,
+    String detail,
+    String keyName,
+    AppPalette palette,
+  ) => Container(
+    key: ValueKey('activity-info-$keyName'),
+    height: AppStyles.agendaInfoCardHeight,
+    padding: const EdgeInsets.all(AppSpacing.x3),
     decoration: BoxDecoration(
-      color: AppColors.agendaProspectBackground,
-      borderRadius: BorderRadius.circular(18),
+      color: palette.brandFill,
+      borderRadius: BorderRadius.circular(AppSpacing.radius16),
     ),
     child: Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            LeadInitialsAvatarWidget(
-              name: _prospect?.name ?? activity.prospect,
-              radius: 18,
-            ),
-            const SizedBox(width: 9),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    activity.prospect,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.homeWarmText,
-                      fontSize: 22,
-                    ),
-                  ),
-                  Text(
-                    _lastContactLabel,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFFB0E4DB),
-                    ),
-                  ),
-                ],
+        SizedBox(
+          width: double.infinity,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.bottomLeft,
+            child: Text(
+              value,
+              maxLines: 1,
+              style: AppTypography.metric.copyWith(
+                color: palette.onBrandSoft,
+                fontSize: AppSpacing.x10,
+                fontWeight: FontWeight.w700,
               ),
             ),
-          ],
+          ),
         ),
-        const SizedBox(height: 12),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              child: Wrap(
-                spacing: 5,
-                runSpacing: 5,
-                children: [
-                  ...activity.tags.map(
-                    (tag) => ProspectTag(
-                      label: labelCase(tag),
-                      background: ProspectTagColors.background(tag),
-                      foreground: ProspectTagColors.foreground(tag),
-                    ),
-                  ),
-                  if (_prospect?.isClient == true &&
-                      !activity.tags.any(
-                        (tag) => tag.trim().toLowerCase() == 'cliente',
-                      ))
-                    ProspectTag(
-                      label: 'Cliente',
-                      background: ProspectTagColors.client,
-                      foreground: ProspectTagColors.clientForeground,
-                    ),
-                  if (activity.isReactivation)
-                    const ReactivationTag(compact: true),
-                ],
-              ),
-            ),
-            const SizedBox(width: 10),
-            Align(
-              alignment: Alignment.centerRight,
-              child: Padding(
-                padding: EdgeInsetsGeometry.zero,
-                child: AppPressBounce(
-                  child: IconButton(
-                    tooltip: 'Ver prospecto',
-                    onPressed: onOpenProspect,
-                    style: IconButton.styleFrom(
-                      backgroundColor: Colors.transparent,
-                      fixedSize: const Size.square(52),
-                      padding: EdgeInsets.zero,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    icon: const HomeCardArrow(),
-                  ),
-                ),
-              ),
-            ),
-          ],
+        const SizedBox(height: AppSpacing.x2),
+        Text(
+          detail,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTypography.label.copyWith(
+            color: palette.onBrandSoft,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.x1),
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTypography.cardTitle.copyWith(
+            color: palette.onBrandSoft,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ],
     ),
   );
 
-  Widget _secondaryAction(
-    String label,
-    IconData icon,
-    VoidCallback? onPressed,
-  ) {
-    final palette = AppPalette.of(context);
-    return Expanded(
-      child: AppPressBounce(
-        enabled: onPressed != null,
-        child: OutlinedButton.icon(
-          onPressed: onPressed,
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size(0, 52),
-            backgroundColor: palette.secondaryActionForeground.withValues(
-              alpha: 0.2,
-            ),
-            foregroundColor: palette.secondaryActionForeground,
-            side: BorderSide.none,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(13),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 6),
+  Widget _prospectCard(AppPalette palette) => Container(
+    padding: const EdgeInsets.all(AppSpacing.x3),
+    decoration: BoxDecoration(
+      color: palette.brandDeep,
+      borderRadius: BorderRadius.circular(AppSpacing.radius20),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        LeadInitialsAvatarWidget(
+          name: _prospect?.name ?? activity.prospect,
+          radius: 18,
+        ),
+        const SizedBox(width: AppSpacing.x2),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                activity.prospect,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.cardTitle.copyWith(
+                  color: palette.onBrand,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                _lastContactLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.label.copyWith(
+                  color: palette.onBrand,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              if (activity.tags.isNotEmpty ||
+                  activity.isReactivation ||
+                  _prospect?.isClient == true) ...[
+                const SizedBox(height: AppSpacing.x1),
+                Wrap(
+                  spacing: AppSpacing.x1,
+                  runSpacing: AppSpacing.x1,
+                  children: [
+                    ...activity.tags.map(
+                      (tag) => ProspectTag(
+                        label: labelCase(tag),
+                        background: ProspectTagColors.background(tag),
+                        foreground: ProspectTagColors.foreground(tag),
+                      ),
+                    ),
+                    if (_prospect?.isClient == true &&
+                        !activity.tags.any(
+                          (tag) => tag.trim().toLowerCase() == 'cliente',
+                        ))
+                      ProspectTag(
+                        label: 'Cliente',
+                        background: ProspectTagColors.client,
+                        foreground: ProspectTagColors.clientForeground,
+                      ),
+                    if (activity.isReactivation)
+                      const ReactivationTag(compact: false),
+                  ],
+                ),
+              ],
+            ],
           ),
-          icon: Icon(icon, size: 19),
-          label: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              label,
-              style: const TextStyle(fontFamily: 'BebasNeue', fontSize: 15),
+        ),
+        const SizedBox(width: AppSpacing.x2),
+        AppPressBounce(
+          child: IconButton(
+            tooltip: 'Ver prospecto',
+            onPressed: onOpenProspect,
+            style: IconButton.styleFrom(
+              backgroundColor: palette.accentFill,
+              foregroundColor: palette.onBrand,
+              fixedSize: const Size.square(AppSpacing.x9),
+              minimumSize: const Size.square(AppSpacing.x9),
+              padding: EdgeInsets.zero,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppSpacing.radius8),
+              ),
+            ),
+            icon: const Icon(
+              Icons.arrow_outward_rounded,
+              size: 28,
             ),
           ),
         ),
-      ),
-    );
-  }
+      ],
+    ),
+  );
 
-  Widget _header() => Stack(
+  Widget _header(AppPalette palette) => Stack(
     children: [
       Positioned.fill(
-        bottom: 44,
-        child: const DecoratedBox(
+        bottom: AppSpacing.x11,
+        child: DecoratedBox(
           decoration: BoxDecoration(
-            color: AppColors.primaryColor,
-            borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
+            color: palette.brandFill,
+            borderRadius: const BorderRadius.vertical(
+              bottom: Radius.circular(AppSpacing.radius32),
+            ),
           ),
         ),
       ),
       Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.x4,
+          AppSpacing.x4,
+          AppSpacing.x4,
+          0,
+        ),
         child: Column(
           children: [
             Row(
@@ -403,39 +383,46 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                   child: IconButton(
                     tooltip: 'Cerrar detalle',
                     onPressed: onClose,
-                    color: Colors.white,
-                    icon: const Icon(Icons.arrow_back_ios_new),
+                    color: palette.onBrand,
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new,
+                      size: AppSpacing.x7,
+                    ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSpacing.x3),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        activity.title,
+                        labelCase(activity.title),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.right,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontFamily: 'BebasNeue',
-                          fontSize: 25,
+                        style: AppTypography.title.copyWith(
+                          color: palette.onBrand,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
+                      const SizedBox(height: AppSpacing.x1),
                       Container(
+                        key: ValueKey('agenda-status-${activity.status.name}'),
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 9,
-                          vertical: 2,
+                          horizontal: AppSpacing.x3,
+                          vertical: AppSpacing.x1 / 2,
                         ),
                         decoration: BoxDecoration(
                           color: _statusColor,
-                          borderRadius: BorderRadius.circular(3),
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radius4,
+                          ),
                         ),
                         child: Text(
                           activity.status.label,
-                          style: const TextStyle(
+                          style: AppTypography.label.copyWith(
                             color: AppColors.textDarkColor,
-                            fontFamily: 'BebasNeue',
-                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -444,236 +431,319 @@ class _AgendaActivityDetailState extends State<AgendaActivityDetail> {
                 ),
               ],
             ),
-            const SizedBox(height: 20),
-            _prospectCard(),
+            const SizedBox(height: AppSpacing.x5),
+            _prospectCard(palette),
           ],
         ),
       ),
     ],
   );
 
-  bool get _primaryEnabled =>
-      !(widget.lockedByActiveCall &&
-          activity.status != AgendaStatus.completed &&
-          !activity.isFollowUp);
+  List<_ActivityInfo> get _activityInfo => [
+    _ActivityInfo(
+      value: '${activity.date.day}',
+      label: 'Fecha',
+      keyName: 'fecha',
+      detail:
+          '${_days[activity.date.weekday - 1]} ${_months[activity.date.month - 1]} ${activity.date.year}',
+    ),
+    _ActivityInfo(
+      value: _timeValue,
+      label: 'Hora',
+      detail: _timePeriod,
+      keyName: 'hora',
+    ),
+    if (_showLocation)
+      _ActivityInfo(
+        value: activity.location,
+        label: 'Ubicación',
+        detail: 'Lugar de la actividad',
+        keyName: 'ubicacion',
+      ),
+    _ActivityInfo(
+      value: activity.hasReminder
+          ? '${activity.reminderMinutes}'
+          : 'Sin recordatorio',
+      label: 'Recordatorio',
+      detail: activity.hasReminder ? 'Minutos antes' : 'No programado',
+      keyName: 'recordatorio',
+    ),
+    if (activity.isFollowUp)
+      _ActivityInfo(
+        value: _mediumLabel,
+        label: 'Medio',
+        detail: 'Canal de contacto',
+        keyName: 'medio',
+      ),
+  ];
+
+  Widget _infoGrid(AppPalette palette) {
+    final items = _activityInfo;
+    return Column(
+      children: [
+        for (var index = 0; index < items.length; index += 2) ...[
+          Row(
+            children: [
+              Expanded(
+                child: _infoCard(
+                  items[index].value,
+                  items[index].label,
+                  items[index].detail,
+                  items[index].keyName,
+                  palette,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.x4),
+              Expanded(
+                child: index + 1 < items.length
+                    ? _infoCard(
+                        items[index + 1].value,
+                        items[index + 1].label,
+                        items[index + 1].detail,
+                        items[index + 1].keyName,
+                        palette,
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+          if (index + 2 < items.length) const SizedBox(height: AppSpacing.x4),
+        ],
+      ],
+    );
+  }
+
+  Widget _secondaryAction(
+    String label,
+    IconData icon,
+    VoidCallback? onPressed,
+    AppPalette palette,
+  ) => Expanded(
+    child: AppPressBounce(
+      enabled: onPressed != null,
+      child: OutlinedButton.icon(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, AppSpacing.x10),
+          backgroundColor: palette.brandDeep,
+          foregroundColor: palette.onBrandSoft,
+          disabledBackgroundColor: palette.brandDeep.withValues(alpha: 0.45),
+          disabledForegroundColor: palette.onBrandSoft.withValues(alpha: 0.45),
+          side: BorderSide.none,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.radius8),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x2),
+          textStyle: AppTypography.cardTitle.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        icon: Icon(icon, size: AppSpacing.icon16),
+        label: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
+      ),
+    ),
+  );
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: Theme.of(context).colorScheme.surface,
-    child: Column(
-      children: [
-        _header(),
-        Expanded(
-          child: RefreshIndicator(
-            notificationPredicate: (notification) =>
-                activity.isFollowUp &&
-                activity.prospectId != null &&
-                notification.depth == 0,
-            onRefresh: () =>
-                _commentsKey.currentState?.refresh() ?? Future<void>.value(),
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(
-                parent: BouncingScrollPhysics(),
-              ),
-              padding: const EdgeInsets.only(bottom: 20),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  children: [
-                    const SizedBox(height: 18),
-                    _sectionTitle('DETALLES DE LA ACTIVIDAD'),
-                    IntrinsicHeight(
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: _infoCard(
-                              '${activity.date.day}',
-                              'Fecha',
-                              '${_days[activity.date.weekday - 1]} · ${_months[activity.date.month - 1]} ${activity.date.year}',
-                              AppColors.homeBlueSection,
-                            ),
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return Material(
+      color: palette.calendarSurface,
+      child: Column(
+        children: [
+          _header(palette),
+          Expanded(
+            child: RefreshIndicator(
+              notificationPredicate: (notification) =>
+                  activity.isFollowUp &&
+                  activity.prospectId != null &&
+                  notification.depth == 0,
+              onRefresh: () =>
+                  _commentsKey.currentState?.refresh() ?? Future<void>.value(),
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(
+                  parent: BouncingScrollPhysics(),
+                ),
+                padding: const EdgeInsets.only(bottom: AppSpacing.x5),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.x4,
+                  ),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: AppSpacing.x5),
+                      _sectionTitle('Datos de la actividad', palette),
+                      _infoGrid(palette),
+                      const SizedBox(height: AppSpacing.x5),
+                      _sectionTitle('Descripción', palette),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.x3,
+                          vertical: AppSpacing.x2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: palette.brandFill,
+                          borderRadius: BorderRadius.circular(
+                            AppSpacing.radius12,
                           ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: _infoCard(
-                              _time.split(' ').first,
-                              'Hora',
-                              _time.split(' ').last,
-                              AppColors.homeYellowCard,
-                            ),
+                        ),
+                        child: Text(
+                          activity.description,
+                          style: AppTypography.cardTitle.copyWith(
+                            color: palette.onBrand,
+                            height: 1.5,
                           ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    IntrinsicHeight(
-                      child: Row(
-                        children: [
-                          if (_showLocation)
-                            Expanded(
-                              child: _infoCard(
-                                activity.location,
-                                'Ubicación',
-                                'Lugar de la actividad',
-                                AppColors.homeOrangeSection,
-                              ),
-                            ),
-                          if (_showLocation) const SizedBox(width: 10),
-                          Expanded(
-                            child: _infoCard(
-                              activity.hasReminder
-                                  ? '${activity.reminderMinutes}'
-                                  : 'Sin recordatorio',
-                              'Recordatorio',
-                              activity.hasReminder
-                                  ? 'minutos antes'
-                                  : 'No programado',
-                              AppColors.homeGreenCard,
-                            ),
-                          ),
-                          if (activity.isFollowUp) ...[
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: _infoCard(
-                                _mediumLabel,
-                                'Medio',
-                                'Canal de contacto',
-                                AppColors.profileConfiguracion,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 18),
-                    _sectionTitle('DESCRIPCIÓN DE LA ACTIVIDAD'),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(15),
-                      decoration: BoxDecoration(
-                        color: AppColors.primaryColor,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Text(
-                        activity.description,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 15,
-                          height: 1.35,
                         ),
                       ),
-                    ),
-                    if (activity.isFollowUp) ...[
-                      const SizedBox(height: 18),
-                      if (activity.prospectId != null)
-                        ProspectCommentsPanel(
-                          key: _commentsKey,
-                          prospectId: activity.prospectId!,
-                        )
-                      else
-                        const Text(
-                          'Esta actividad no tiene un prospecto asociado.',
-                        ),
+                      if (activity.isFollowUp) ...[
+                        const SizedBox(height: AppSpacing.x5),
+                        if (activity.prospectId != null)
+                          ProspectCommentsPanel(
+                            key: _commentsKey,
+                            prospectId: activity.prospectId!,
+                            title: 'Historial de comentarios',
+                            agendaStyle: true,
+                          )
+                        else
+                          Text(
+                            'Esta actividad no tiene un prospecto asociado.',
+                            style: AppTypography.body.copyWith(
+                              color: palette.onSurface,
+                            ),
+                          ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        SafeArea(
-          top: false,
-          minimum: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-          child: Column(
-            children: [
-              if (widget.lockedByActiveCall) ...[
-                Container(
-                  key: const ValueKey('activity-call-lock-notice'),
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppPalette.of(context).noticeFill,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    'Llamada en curso con ${activity.prospect}. No puedes editar, reprogramar, completar ni cancelar esta actividad hasta registrar o descartar la llamada.',
-                    style: TextStyle(
-                      color: AppPalette.of(context).noticeInk,
-                      fontSize: 14,
+          SafeArea(
+            top: false,
+            minimum: const EdgeInsets.fromLTRB(
+              AppSpacing.x4,
+              AppSpacing.x3,
+              AppSpacing.x4,
+              AppSpacing.x4,
+            ),
+            child: Column(
+              children: [
+                if (widget.lockedByActiveCall) ...[
+                  Container(
+                    key: const ValueKey('activity-call-lock-notice'),
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(AppSpacing.x3),
+                    decoration: BoxDecoration(
+                      color: palette.noticeFill,
+                      borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                    ),
+                    child: Text(
+                      'Llamada en curso con ${activity.prospect}. No puedes editar, reprogramar, completar ni cancelar esta actividad hasta registrar o descartar la llamada.',
+                      style: AppTypography.body.copyWith(
+                        color: palette.noticeInk,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 9),
-              ],
-              if (_isOpen ||
-                  (activity.status == AgendaStatus.completed &&
-                      activity.isFollowUp))
-                SizedBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: AppPressBounce(
-                    enabled: _primaryEnabled,
-                    child: FilledButton.icon(
-                      onPressed: _primaryEnabled
-                          ? (activity.status == AgendaStatus.completed
-                                ? onOpenProspect
-                                : onComplete)
-                          : null,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.primaryColor,
-                        foregroundColor: AppColors.homeWarmText,
-                        shape: appButtonShape(),
-                        textStyle: appButtonTextStyle,
-                      ),
-                      icon: Icon(
-                        activity.status == AgendaStatus.completed
-                            ? Icons.visibility_outlined
-                            : Icons.check_circle_outline,
-                        size: 25,
-                      ),
-                      label: Text(
-                        activity.status == AgendaStatus.completed
-                            ? 'Ver seguimiento'
-                            : activity.isFollowUp
-                            ? 'Atender seguimiento'
-                            : 'Completar actividad',
-                        style: const TextStyle(
-                          fontFamily: 'BebasNeue',
-                          fontSize: 18,
+                  const SizedBox(height: AppSpacing.x3),
+                ],
+                if (_isOpen ||
+                    (activity.status == AgendaStatus.completed &&
+                        activity.isFollowUp))
+                  SizedBox(
+                    width: double.infinity,
+                    child: AppPressBounce(
+                      enabled: _primaryEnabled,
+                      child: FilledButton(
+                        onPressed: _primaryEnabled
+                            ? (activity.status == AgendaStatus.completed
+                                  ? onOpenProspect
+                                  : onComplete)
+                            : null,
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, AppSpacing.x10),
+                          backgroundColor: palette.brandFill,
+                          foregroundColor: palette.onBrand,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radius8,
+                            ),
+                          ),
+                          textStyle: AppTypography.cardTitle.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  activity.status == AgendaStatus.completed
+                                      ? 'Ver seguimiento'
+                                      : 'Atender actividad',
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacing.x2),
+                            const Icon(
+                              Icons.chevron_right,
+                              size: AppSpacing.icon16,
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ),
-                ),
-              if (_isOpen) ...[
-                const SizedBox(height: 9),
-                Row(
-                  children: [
-                    _secondaryAction(
-                      'Editar',
-                      Iconsax.edit_copy,
-                      widget.lockedByActiveCall ? null : onEdit,
-                    ),
-                    const SizedBox(width: 9),
-                    _secondaryAction(
-                      'Cancelar',
-                      Iconsax.calendar_remove_copy,
-                      widget.lockedByActiveCall ? null : onReschedule,
-                    ),
-                    if (_canDelete) const SizedBox(width: 9),
-                    if (_canDelete)
+                if (_isOpen) ...[
+                  const SizedBox(height: AppSpacing.x3),
+                  Row(
+                    children: [
                       _secondaryAction(
-                        'Eliminar',
-                        Iconsax.trash_copy,
-                        widget.lockedByActiveCall ? null : widget.onDelete!,
+                        'Editar',
+                        Iconsax.edit_copy,
+                        widget.lockedByActiveCall ? null : onEdit,
+                        palette,
                       ),
-                  ],
-                ),
+                      const SizedBox(width: AppSpacing.x3),
+                      _secondaryAction(
+                        'Cancelar',
+                        Iconsax.calendar_remove_copy,
+                        widget.lockedByActiveCall ? null : onReschedule,
+                        palette,
+                      ),
+                      if (_canDelete) const SizedBox(width: AppSpacing.x3),
+                      if (_canDelete)
+                        _secondaryAction(
+                          'Eliminar',
+                          Iconsax.trash_copy,
+                          widget.lockedByActiveCall ? null : widget.onDelete!,
+                          palette,
+                        ),
+                    ],
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
+}
+
+class _ActivityInfo {
+  const _ActivityInfo({
+    required this.value,
+    required this.label,
+    required this.detail,
+    required this.keyName,
+  });
+
+  final String value;
+  final String label;
+  final String detail;
+  final String keyName;
 }

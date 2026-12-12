@@ -10,7 +10,9 @@ import 'package:callerapp_frontend/presentation/models/prospect_models.dart';
 import 'package:callerapp_frontend/presentation/models/prospect_catalog_models.dart';
 import 'package:callerapp_frontend/presentation/widgets/prospects/selected_lot_card.dart';
 import 'package:callerapp_frontend/presentation/validators/prospect_validators.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
+import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:callerapp_frontend/resources/styles/styles.dart';
 
 class NewProspectSheet extends StatefulWidget {
@@ -328,83 +330,56 @@ class _NewProspectSheetState extends State<NewProspectSheet> {
     }
   }
 
-  InputDecoration _decoration(String label) => const InputDecoration(
-    filled: true,
-    fillColor: AppColors.primaryColor,
-    contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(9)),
-      borderSide: BorderSide.none,
-    ),
-    errorMaxLines: 2,
-    prefixStyle: TextStyle(color: AppColors.homeBackground),
-  );
+  InputDecoration _decoration(AppPalette palette) =>
+      _prospectFieldDecoration(palette);
 
   Widget _labeled(String label, {required Widget child}) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Padding(
-        padding: const EdgeInsets.only(top: 10, bottom: 4),
-        child: Text(label, style: const TextStyle(fontFamily: 'SulphurPoint')),
-      ),
-      child,
-    ],
+    children: [_FieldLabel(label), child],
   );
   Widget _field(
     String name, {
     bool required = false,
     bool numeric = false,
     int lines = 1,
-  }) => _labeled(
-    '$name${required ? '*' : ''}',
-    child: TextFormField(
-      key: ValueKey('prospect-$name'),
-      controller: _fields[name],
-      style: const TextStyle(
-        fontFamily: 'SulphurPoint',
-        fontSize: 16,
-        color: AppColors.homeBackground,
+  }) {
+    final palette = AppPalette.of(context);
+    return _labeled(
+      '$name${required ? '*' : ''}',
+      child: TextFormField(
+        key: ValueKey('prospect-$name'),
+        controller: _fields[name],
+        style: AppTypography.cardTitle.copyWith(color: palette.fieldForeground),
+        cursorColor: palette.fieldForeground,
+        minLines: lines > 1 ? 2 : 1,
+        maxLines: lines > 1 ? 4 : 1,
+        keyboardType: numeric
+            ? const TextInputType.numberWithOptions(decimal: true)
+            : name == 'Email'
+            ? TextInputType.emailAddress
+            : name == 'Teléfono'
+            ? TextInputType.phone
+            : lines > 1
+            ? TextInputType.multiline
+            : TextInputType.text,
+        decoration: _decoration(palette).copyWith(
+          prefixText: name == 'Precio completo del lote' ? '\$ ' : null,
+        ),
+        validator: numeric
+            ? ProspectValidators.number
+            : name == 'Email'
+            ? ProspectValidators.email
+            : name == 'Teléfono'
+            ? ProspectValidators.phone
+            : required
+            ? ProspectValidators.requiredText
+            : null,
       ),
-      cursorColor: AppColors.homeBackground,
-      minLines: lines,
-      maxLines: lines,
-      keyboardType: numeric
-          ? const TextInputType.numberWithOptions(decimal: true)
-          : name == 'Email'
-          ? TextInputType.emailAddress
-          : name == 'Teléfono'
-          ? TextInputType.phone
-          : lines > 1
-          ? TextInputType.multiline
-          : TextInputType.text,
-      decoration: _decoration(
-        '$name${required ? ' *' : ''}',
-      ).copyWith(prefixText: name == 'Precio completo del lote' ? '\$ ' : null),
-      validator: numeric
-          ? ProspectValidators.number
-          : name == 'Email'
-          ? ProspectValidators.email
-          : name == 'Teléfono'
-          ? ProspectValidators.phone
-          : required
-          ? ProspectValidators.requiredText
-          : null,
-    ),
-  );
+    );
+  }
 
   Widget _dateTimeButton(String label, VoidCallback onPressed) =>
-      AppPressBounce(
-        child: FilledButton(
-          style: FilledButton.styleFrom(
-            backgroundColor: AppColors.primaryColor,
-            foregroundColor: AppColors.homeBackground,
-            shape: appButtonShape(),
-            textStyle: appButtonTextStyle,
-          ),
-          onPressed: onPressed,
-          child: Text(label),
-        ),
-      );
+      _PickerButton(label: label, onPressed: onPressed);
 
   String _lotLabel(int id) =>
       LotCatalog.lotLabel(_lots.firstWhere((lot) => lot['id'] == id));
@@ -450,13 +425,12 @@ class _NewProspectSheetState extends State<NewProspectSheet> {
   }
 
   Widget _heading(String title) => Padding(
-    padding: const EdgeInsets.only(top: 20, bottom: 2),
+    padding: const EdgeInsets.only(top: AppSpacing.x4),
     child: Text(
       title,
-      style: const TextStyle(
-        fontFamily: 'SulphurPoint',
+      style: sheetSectionStyle.copyWith(
+        color: AppPalette.of(context).sheetInk,
         fontSize: 16,
-        fontWeight: FontWeight.w700,
       ),
     ),
   );
@@ -466,378 +440,356 @@ class _NewProspectSheetState extends State<NewProspectSheet> {
     List<T> values,
     ValueChanged<T> change, {
     String Function(T)? format,
-  }) => _labeled(
+  }) => _ProspectDropdown<T>(
     label,
-    child: DropdownButtonFormField<T>(
-      isExpanded: true,
-      initialValue: value,
-      dropdownColor: AppColors.primaryColor,
-      borderRadius: BorderRadius.circular(9),
-      icon: const Icon(
-        Icons.keyboard_arrow_down_rounded,
-        color: AppColors.homeBackground,
-      ),
-      style: const TextStyle(
-        fontFamily: 'SulphurPoint',
-        fontSize: 16,
-        color: AppColors.homeBackground,
-      ),
-      decoration: _decoration(label),
-      items: values
-          .map(
-            (item) => DropdownMenuItem(
-              value: item,
-              child: Text(
-                format?.call(item) ?? '$item',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          )
-          .toList(),
-      onChanged: (value) {
-        if (value != null) setState(() => change(value));
-      },
-    ),
+    value: value,
+    values: values,
+    format: (item) => format?.call(item) ?? '$item',
+    onChanged: (value) => setState(() => change(value)),
   );
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-    child: SafeArea(
-      top: false,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 22),
-            child: Row(
-              children: [
-                const SizedBox(width: 48),
-                const Expanded(
-                  child: Text(
-                    'Nuevo prospecto',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'SulphurPoint',
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                AppPressBounce(
-                  enabled: !_saving,
-                  child: IconButton(
-                    tooltip: 'Cerrar',
-                    onPressed: _saving ? null : () => Navigator.pop(context),
-                    icon: const Icon(Icons.close_rounded, size: 30),
-                  ),
-                ),
-              ],
-            ),
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.x4,
+            0,
+            AppSpacing.x4,
+            AppSpacing.x4,
           ),
-          Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(22, 8, 22, 12),
-              child: Form(
-                key: _form,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _heading('Información del Contacto'),
-                    for (final name in [
-                      'Nombre',
-                      'Email',
-                      'Ciudad',
-                      'Teléfono',
-                    ])
-                      _field(name, required: true),
-                    _field('Empresa donde trabaja'),
-                    _field('Ocupación'),
-                    _heading('Origen y Estado'),
-                    if (_loading)
-                      LinearProgressIndicator(
-                        color: AppColors.primaryColor,
-                        backgroundColor: Theme.of(context).colorScheme.surface,
-                      ),
-                    if (_origins.isNotEmpty) ...[
-                      _dropdown<int>(
-                        'Origen*',
-                        _origin!,
-                        _origins.map((v) => v['id'] as int).toList(),
-                        (v) => _origin = v,
-                        format: (id) =>
-                            _origins.firstWhere((v) => v['id'] == id)['nombre']
-                                as String,
-                      ),
-                      if (_statuses.isNotEmpty)
-                        _dropdown<int>(
-                          'Status*',
-                          _status!,
-                          _statuses.map((v) => v['id'] as int).toList(),
-                          (v) => _status = v,
-                          format: (id) =>
-                              _statuses.firstWhere(
-                                    (v) => v['id'] == id,
-                                  )['nombre']
-                                  as String,
-                        ),
-                      _dropdown<String>(
-                        'Prioridad*',
-                        _priority,
-                        const ['caliente', 'tibio', 'frio'],
-                        (value) => _priority = value,
-                        format: (value) => switch (value) {
-                          'caliente' => 'Caliente',
-                          'tibio' => 'Tibio',
-                          'frio' => 'Frío',
-                          _ => value,
-                        },
-                      ),
-                    ],
-                    if (_error != null) ...[
-                      Text(
-                        _error!,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                      ),
-                      if (_origins.isEmpty)
-                        AppPressBounce(
-                          child: TextButton(
-                            onPressed: _loadCatalogs,
-                            child: const Text('Reintentar'),
-                          ),
-                        ),
-                    ],
-                    _heading('Califica tu lead'),
-                    for (final label in _qualification.keys)
-                      _QualificationToggle(
-                        label: label,
-                        value: _qualification[label]!,
-                        onChanged: (value) =>
-                            setState(() => _qualification[label] = value),
-                      ),
-                    const SizedBox(height: 16),
-                    _field('Comentarios acerca del prospecto', lines: 3),
-                    _heading('Información de interés'),
-                    if (_developments.isNotEmpty && _development != null)
-                      _dropdown<int>(
-                        'Desarrollo*',
-                        _development!,
-                        _developments.map((item) => item['id'] as int).toList(),
-                        _selectDevelopment,
-                        format: (id) => _developments
-                            .firstWhere((item) => item['id'] == id)['nombre']
-                            .toString(),
-                      ),
-                    if (LotCatalog.stageOptions(_lots).isNotEmpty)
-                      _dropdown<int>(
-                        'Etapa',
-                        _stage,
-                        [
-                          0,
-                          ...LotCatalog.stageOptions(_lots)
-                              .map((stage) => stage.id),
-                        ],
-                        (value) {
-                          _stage = value;
-                          if (_lot != 0 &&
-                              !LotCatalog.filterByStage(
-                                _lots,
-                                value,
-                              ).any((lot) => lot['id'] == _lot)) {
-                            _lot = 0;
-                          }
-                        },
-                        format: (id) => id == 0
-                            ? 'Todas las etapas'
-                            : LotCatalog.stageOptions(_lots)
-                                  .firstWhere((stage) => stage.id == id)
-                                  .label,
-                      ),
-                    _dropdown<int>(
-                      'Lote',
-                      _lot,
-                      [
-                        0,
-                        ...LotCatalog.filterByStage(
-                          _lots,
-                          _stage,
-                        ).map((lot) => lot['id'] as int),
-                      ],
-                      (value) => _lot = value,
-                      format: (id) =>
-                          id == 0 ? 'Sin lote seleccionado' : _lotLabel(id),
-                    ),
-                    if (_selectedLot case final lot?)
-                      SelectedLotCard(
-                        lot: lot,
-                        backgroundColor: AppColors.primaryColor,
-                        foregroundColor: AppColors.homeBackground,
-                        developmentFallback: _developmentName,
-                      ),
-                    KeyedSubtree(
-                      key: const ValueKey('first-follow-up'),
-                      child: _dropdown<bool>(
-                        '¿Agendar primer seguimiento?',
-                        _firstFollowUp,
-                        const [false, true],
-                        (value) {
-                          _firstFollowUp = value;
-                          _scheduleError = null;
-                        },
-                        format: (value) =>
-                            value ? 'Sí, agregar seguimiento' : 'No, por ahora',
-                      ),
-                    ),
-                    if (_firstFollowUp) ...[
-                      _dropdown<String>(
-                        'Tipo*',
-                        _activityType,
-                        const ['seguimiento', 'visita_presencial', 'tarea'],
-                        (value) => _activityType = value,
-                        format: (value) => switch (value) {
-                          'seguimiento' => 'Seguimiento',
-                          'visita_presencial' => 'Visita presencial',
-                          'tarea' => 'Tarea',
-                          _ => value,
-                        },
-                      ),
-                      if (_activityType == 'seguimiento')
-                        _dropdown<String>(
-                          'Medio de contacto*',
-                          _contactMedium,
-                          const ['llamada', 'whatsapp', 'facebook', 'correo'],
-                          (value) => _contactMedium = value,
-                          format: (value) => switch (value) {
-                            'llamada' => 'Llamada',
-                            'whatsapp' => 'WhatsApp',
-                            'facebook' => 'Facebook',
-                            'correo' => 'Correo',
-                            _ => value,
-                          },
-                        ),
-                      if (_activityType == 'visita_presencial')
-                        _dropdown<String>('Lugar*', _location, const [
-                          'Lote',
-                          'Oficina',
-                          'Otro',
-                        ], (value) => _location = value),
-                      _labeled(
-                        'Fecha y hora*',
-                        child: Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            _dateTimeButton(
-                              '${_activityDate.day.toString().padLeft(2, '0')}/${_activityDate.month.toString().padLeft(2, '0')}/${_activityDate.year}',
-                              _selectActivityDate,
-                            ),
-                            _dateTimeButton(
-                              _activityTime.format(context),
-                              _selectActivityTime,
-                            ),
-                          ],
-                        ),
-                      ),
-                      _dropdown<int>(
-                        'Recordatorio*',
-                        _reminderMinutes,
-                        const [5, 15, 30, 60],
-                        (value) {
-                          _reminderMinutes = value;
-                          _scheduleError = null;
-                        },
-                        format: (value) => '$value minutos antes',
-                      ),
-                      _field(
-                        'Descripción del primer seguimiento',
-                        required: _activityType != 'visita_presencial',
-                        lines: 3,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surface,
-              border: Border(
-                top: BorderSide(
-                  color: AppColors.primaryColor.withValues(alpha: 0.12),
-                ),
-              ),
-            ),
-            padding: const EdgeInsets.fromLTRB(22, 8, 22, 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (_scheduleError != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  const SizedBox(width: AppSpacing.x12),
+                  Expanded(
                     child: Text(
-                      _scheduleError!,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
+                      'Nuevo prospecto',
+                      textAlign: TextAlign.center,
+                      style: sheetHeadingStyle.copyWith(
+                        color: palette.sheetInk,
                       ),
                     ),
                   ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: AppPressBounce(
-                        enabled: !_saving && !_loading && _origin != null,
-                        child: FilledButton(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFF696969),
-                            foregroundColor: Colors.white,
-                            shape: appButtonShape(),
-                            textStyle: appButtonTextStyle,
+                  SizedBox(
+                    width: AppSpacing.x12,
+                    child: AppPressBounce(
+                      enabled: !_saving,
+                      child: IconButton(
+                        tooltip: 'Cerrar',
+                        onPressed: _saving
+                            ? null
+                            : () => Navigator.pop(context),
+                        icon: Icon(
+                          Icons.close_rounded,
+                          size: AppSpacing.icon24,
+                          color: palette.sheetInk,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.x4),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Form(
+                    key: _form,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _heading('Información del contacto'),
+                        const SizedBox(height: AppSpacing.x2),
+                        for (final name in [
+                          'Nombre',
+                          'Email',
+                          'Ciudad',
+                          'Teléfono',
+                        ])
+                          _field(name, required: name != 'Email'),
+                        _field('Empresa donde trabaja'),
+                        _field('Ocupación'),
+                        _heading('Origen y estado'),
+                        const SizedBox(height: AppSpacing.x2),
+                        if (_loading)
+                          LinearProgressIndicator(
+                            color: palette.brandFill,
+                            backgroundColor: Theme.of(context)
+                                .colorScheme
+                                .surface,
                           ),
+                        if (_origins.isNotEmpty) ...[
+                          _dropdown<int>(
+                            'Origen*',
+                            _origin!,
+                            _origins.map((v) => v['id'] as int).toList(),
+                            (v) => _origin = v,
+                            format: (id) =>
+                                _origins.firstWhere(
+                                      (v) => v['id'] == id,
+                                    )['nombre']
+                                    as String,
+                          ),
+                          if (_statuses.isNotEmpty)
+                            _dropdown<int>(
+                              'Status*',
+                              _status!,
+                              _statuses.map((v) => v['id'] as int).toList(),
+                              (v) => _status = v,
+                              format: (id) =>
+                                  _statuses.firstWhere(
+                                        (v) => v['id'] == id,
+                                      )['nombre']
+                                      as String,
+                            ),
+                          _dropdown<String>(
+                            'Prioridad*',
+                            _priority,
+                            const ['caliente', 'tibio', 'frio'],
+                            (value) => _priority = value,
+                            format: (value) => switch (value) {
+                              'caliente' => 'Caliente',
+                              'tibio' => 'Tibio',
+                              'frio' => 'Frío',
+                              _ => value,
+                            },
+                          ),
+                        ],
+                        if (_error != null) ...[
+                          Text(
+                            _error!,
+                            style: AppTypography.body.copyWith(
+                              color: palette.fieldErrorInk,
+                            ),
+                          ),
+                          if (_origins.isEmpty)
+                            AppPressBounce(
+                              child: TextButton(
+                                onPressed: _loadCatalogs,
+                                child: const Text('Reintentar'),
+                              ),
+                            ),
+                        ],
+                        _heading('Califica tu lead'),
+                        const SizedBox(height: AppSpacing.x2),
+                        for (final label in _qualification.keys)
+                          _QualificationToggle(
+                            label: label,
+                            value: _qualification[label]!,
+                            onChanged: (value) =>
+                                setState(() => _qualification[label] = value),
+                          ),
+                        _field('Comentarios acerca del prospecto', lines: 3),
+                        _heading('Información de interés'),
+                        const SizedBox(height: AppSpacing.x2),
+                        if (_developments.isNotEmpty && _development != null)
+                          _dropdown<int>(
+                            'Desarrollo*',
+                            _development!,
+                            _developments
+                                .map((item) => item['id'] as int)
+                                .toList(),
+                            _selectDevelopment,
+                            format: (id) => _developments
+                                .firstWhere(
+                                  (item) => item['id'] == id,
+                                )['nombre']
+                                .toString(),
+                          ),
+                        if (LotCatalog.stageOptions(_lots).isNotEmpty)
+                          _dropdown<int>(
+                            'Etapa',
+                            _stage,
+                            [
+                              0,
+                              ...LotCatalog.stageOptions(_lots)
+                                  .map((stage) => stage.id),
+                            ],
+                            (value) {
+                              _stage = value;
+                              if (_lot != 0 &&
+                                  !LotCatalog.filterByStage(
+                                    _lots,
+                                    value,
+                                  ).any((lot) => lot['id'] == _lot)) {
+                                _lot = 0;
+                              }
+                            },
+                            format: (id) => id == 0
+                                ? 'Todas las etapas'
+                                : LotCatalog.stageOptions(_lots)
+                                      .firstWhere((stage) => stage.id == id)
+                                      .label,
+                          ),
+                        _dropdown<int>(
+                          'Lote',
+                          _lot,
+                          [
+                            0,
+                            ...LotCatalog.filterByStage(
+                              _lots,
+                              _stage,
+                            ).map((lot) => lot['id'] as int),
+                          ],
+                          (value) => _lot = value,
+                          format: (id) =>
+                              id == 0 ? 'Sin lote seleccionado' : _lotLabel(id),
+                        ),
+                        if (_selectedLot case final lot?)
+                          SelectedLotCard(
+                            lot: lot,
+                            backgroundColor: palette.brandFill,
+                            foregroundColor: palette.onBrand,
+                            developmentFallback: _developmentName,
+                          ),
+                        _heading('Primer seguimiento'),
+                        const SizedBox(height: AppSpacing.x2),
+                        KeyedSubtree(
+                          key: const ValueKey('first-follow-up'),
+                          child: _dropdown<bool>(
+                            '¿Agendar primer seguimiento?',
+                            _firstFollowUp,
+                            const [false, true],
+                            (value) {
+                              _firstFollowUp = value;
+                              _scheduleError = null;
+                            },
+                            format: (value) => value
+                                ? 'Sí, agregar seguimiento'
+                                : 'No, por ahora',
+                          ),
+                        ),
+                        if (_firstFollowUp) ...[
+                          _dropdown<String>(
+                            'Tipo*',
+                            _activityType,
+                            const ['seguimiento', 'visita_presencial', 'tarea'],
+                            (value) => _activityType = value,
+                            format: (value) => switch (value) {
+                              'seguimiento' => 'Seguimiento',
+                              'visita_presencial' => 'Visita presencial',
+                              'tarea' => 'Tarea',
+                              _ => value,
+                            },
+                          ),
+                          if (_activityType == 'seguimiento')
+                            _dropdown<String>(
+                              'Medio de contacto*',
+                              _contactMedium,
+                              const [
+                                'llamada',
+                                'whatsapp',
+                                'facebook',
+                                'correo',
+                              ],
+                              (value) => _contactMedium = value,
+                              format: (value) => switch (value) {
+                                'llamada' => 'Llamada',
+                                'whatsapp' => 'WhatsApp',
+                                'facebook' => 'Facebook',
+                                'correo' => 'Correo',
+                                _ => value,
+                              },
+                            ),
+                          if (_activityType == 'visita_presencial')
+                            _dropdown<String>('Lugar*', _location, const [
+                              'Lote',
+                              'Oficina',
+                              'Otro',
+                            ], (value) => _location = value),
+                          _labeled(
+                            'Fecha y hora*',
+                            child: Wrap(
+                              spacing: AppSpacing.x3,
+                              runSpacing: AppSpacing.x3,
+                              children: [
+                                _dateTimeButton(
+                                  '${_activityDate.day.toString().padLeft(2, '0')}/${_activityDate.month.toString().padLeft(2, '0')}/${_activityDate.year}',
+                                  _selectActivityDate,
+                                ),
+                                _dateTimeButton(
+                                  _activityTime.format(context),
+                                  _selectActivityTime,
+                                ),
+                              ],
+                            ),
+                          ),
+                          _dropdown<int>(
+                            'Recordatorio*',
+                            _reminderMinutes,
+                            const [5, 15, 30, 60],
+                            (value) {
+                              _reminderMinutes = value;
+                              _scheduleError = null;
+                            },
+                            format: (value) => '$value minutos antes',
+                          ),
+                          _field(
+                            'Descripción del primer seguimiento',
+                            required: _activityType != 'visita_presencial',
+                            lines: 3,
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.x4),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (_scheduleError != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpacing.x4),
+                      child: Text(
+                        _scheduleError!,
+                        style: AppTypography.body.copyWith(
+                          color: palette.fieldErrorInk,
+                        ),
+                      ),
+                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _DialogButton(
+                          label: 'Cancelar',
+                          color: palette.dangerFill,
+                          foreground: palette.onBrand,
                           onPressed: _saving
                               ? null
                               : () => Navigator.pop(context),
-                          child: Text(
-                            'Cancelar',
-                            style: TextStyle(fontSize: 18),
-                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: AppPressBounce(
-                        child: FilledButton(
+                      const SizedBox(width: AppSpacing.x4),
+                      Expanded(
+                        child: _DialogButton(
                           key: const ValueKey('save-prospect'),
+                          label: _saving ? 'Guardando…' : 'Guardar',
+                          color: palette.brandFill,
+                          foreground: palette.onBrand,
                           onPressed: _saving || _loading || _origin == null
                               ? null
                               : _save,
-                          style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xFF008FA0),
-                            foregroundColor: Colors.white,
-                            shape: appButtonShape(),
-                            textStyle: appButtonTextStyle,
-                          ),
-                          child: Text(
-                            _saving ? 'Guardando…' : 'Guardar',
-                            style: TextStyle(fontSize: 18),
-                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
           ),
-        ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _QualificationToggle extends StatelessWidget {
@@ -851,73 +803,234 @@ class _QualificationToggle extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: label,
-    toggled: value,
-    child: Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () => onChanged(!value),
-        borderRadius: BorderRadius.circular(8),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 0),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    fontFamily: 'SulphurPoint',
-                    fontSize: 16,
-                    color: Theme.of(context).colorScheme.primary,
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return Semantics(
+      label: label,
+      toggled: value,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: () => onChanged(!value),
+          borderRadius: BorderRadius.circular(AppSpacing.radius8),
+          child: SizedBox(
+            height: AppSpacing.x12,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    label,
+                    style: AppTypography.cardTitle.copyWith(
+                      color: palette.sheetInk,
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(
-                width: 56,
-                height: 48,
-                child: Center(
-                  child: AnimatedContainer(
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  width: 76,
+                  height: 30,
+                  padding: const EdgeInsets.all(AppSpacing.radius6),
+                  decoration: BoxDecoration(
+                    color: value ? palette.brandFill : palette.dangerFill,
+                    borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                  ),
+                  child: AnimatedAlign(
                     duration: const Duration(milliseconds: 180),
-                    width: 52,
-                    height: 28,
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: value
-                          ? const Color(0xFF4EA58B)
-                          : const Color(0xFFA94E52),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: AnimatedAlign(
-                      duration: const Duration(milliseconds: 180),
-                      alignment: value
-                          ? Alignment.centerRight
-                          : Alignment.centerLeft,
-                      child: Container(
-                        width: 20,
-                        height: 16,
-                        decoration: BoxDecoration(
-                          color: value
-                              ? const Color(0xFFADFADE)
-                              : const Color(0xFFF7AAAA),
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                        child: Icon(
-                          value ? Icons.check_rounded : Icons.close_rounded,
-                          size: 16,
-                          color: value
-                              ? AppColors.primaryColor
-                              : const Color(0xFF802B30),
-                        ),
+                    alignment: value
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft,
+                    child: Container(
+                      width: AppSpacing.x8,
+                      height: 18,
+                      decoration: BoxDecoration(
+                        color: palette.onBrand,
+                        borderRadius: BorderRadius.circular(AppSpacing.radius6),
+                      ),
+                      child: Icon(
+                        value ? Icons.check_rounded : Icons.close_rounded,
+                        size: 15,
+                        color: palette.brandFill,
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
+    );
+  }
+}
+
+InputDecoration _prospectFieldDecoration(AppPalette palette) => InputDecoration(
+  filled: true,
+  fillColor: palette.fieldFill,
+  contentPadding: const EdgeInsets.symmetric(
+    horizontal: AppSpacing.x3,
+    vertical: AppSpacing.x1,
+  ),
+  constraints: const BoxConstraints(minHeight: AppSpacing.x12),
+  border: const OutlineInputBorder(
+    borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radius8)),
+    borderSide: BorderSide.none,
+  ),
+  enabledBorder: const OutlineInputBorder(
+    borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radius8)),
+    borderSide: BorderSide.none,
+  ),
+  errorMaxLines: 2,
+);
+
+class _FieldLabel extends StatelessWidget {
+  final String text;
+  const _FieldLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.x2, bottom: AppSpacing.x1),
+      child: Text(
+        text,
+        style: AppTypography.cardTitle.copyWith(color: palette.sheetInk),
+      ),
+    );
+  }
+}
+
+class _ProspectDropdown<T> extends StatelessWidget {
+  final String label;
+  final T value;
+  final List<T> values;
+  final String Function(T) format;
+  final ValueChanged<T> onChanged;
+
+  const _ProspectDropdown(
+    this.label, {
+    required this.value,
+    required this.values,
+    required this.format,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    final textStyle = AppTypography.cardTitle.copyWith(
+      color: palette.fieldForeground,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _FieldLabel(label),
+        DropdownButtonFormField<T>(
+          isExpanded: true,
+          initialValue: value,
+          dropdownColor: Theme.of(context).colorScheme.surface,
+          icon: Icon(
+            Icons.keyboard_arrow_down_rounded,
+            size: AppSpacing.icon16,
+            color: palette.fieldForeground,
+          ),
+          style: textStyle,
+          decoration: _prospectFieldDecoration(palette),
+          items: values
+              .map(
+                (item) => DropdownMenuItem<T>(
+                  value: item,
+                  child: Text(
+                    format(item),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle,
+                  ),
+                ),
+              )
+              .toList(),
+          selectedItemBuilder: (context) => values
+              .map(
+                (item) => Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    format(item),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle,
+                  ),
+                ),
+              )
+              .toList(),
+          onChanged: (item) {
+            if (item != null) onChanged(item);
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _PickerButton extends StatelessWidget {
+  final String label;
+  final VoidCallback? onPressed;
+  const _PickerButton({required this.label, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return AppPressBounce(
+      enabled: onPressed != null,
+      child: FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: palette.fieldFill,
+          foregroundColor: palette.fieldForeground,
+          minimumSize: const Size.fromHeight(AppSpacing.x12),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x3),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSpacing.radius8),
+          ),
+          textStyle: AppTypography.cardTitle,
+        ),
+        onPressed: onPressed,
+        child: Text(label),
+      ),
+    );
+  }
+}
+
+class _DialogButton extends StatelessWidget {
+  final String label;
+  final Color color;
+  final Color foreground;
+  final VoidCallback? onPressed;
+
+  const _DialogButton({
+    super.key,
+    required this.label,
+    required this.color,
+    required this.foreground,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) => AppPressBounce(
+    enabled: onPressed != null,
+    child: FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        backgroundColor: color,
+        foregroundColor: foreground,
+        minimumSize: const Size.fromHeight(AppSpacing.x12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.x1),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radius8),
+        ),
+        textStyle: AppTypography.button.copyWith(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      child: Text(label),
     ),
   );
 }

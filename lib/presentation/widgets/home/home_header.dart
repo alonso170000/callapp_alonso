@@ -137,7 +137,7 @@ class _UserAvatar extends StatelessWidget {
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 color: AppColors.whiteColor,
-                                fontSize: 12,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w700,
                                 height: 1,
                               ),

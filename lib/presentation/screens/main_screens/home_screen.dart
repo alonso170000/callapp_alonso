@@ -184,17 +184,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   String _operationTitle(PendingOperation operation) =>
       switch (operation.kind) {
-        'agenda.create' => 'CREAR ACTIVIDAD',
-        'agenda.update' => 'EDITAR ACTIVIDAD',
-        'agenda.complete' => 'COMPLETAR ACTIVIDAD',
-        'agenda.cancel' => 'CANCELAR ACTIVIDAD',
-        'agenda.delete' => 'ELIMINAR ACTIVIDAD',
-        'prospect.create' => 'CREAR PROSPECTO',
-        'prospect.update' => 'EDITAR PROSPECTO',
-        'prospect.convert' => 'CONVERTIR EN CLIENTE',
-        'prospect.follow_up' => 'REGISTRAR SEGUIMIENTO',
-        'prospect.discovery' => 'GUARDAR DISCOVERY',
-        _ => 'CAMBIO PENDIENTE',
+        'agenda.create' => 'Crear actividad',
+        'agenda.update' => 'Editar actividad',
+        'agenda.complete' => 'Completar actividad',
+        'agenda.cancel' => 'Cancelar actividad',
+        'agenda.delete' => 'Eliminar actividad',
+        'prospect.create' => 'Crear prospecto',
+        'prospect.update' => 'Editar prospecto',
+        'prospect.convert' => 'Convertir en cliente',
+        'prospect.follow_up' => 'Registrar seguimiento',
+        'prospect.discovery' => 'Guardar discovery',
+        _ => 'Cambio pendiente',
       };
 
   Future<void> _showSyncConflicts() async {

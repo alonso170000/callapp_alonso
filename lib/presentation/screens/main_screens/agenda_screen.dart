@@ -83,27 +83,27 @@ class AgendaScreen extends StatefulWidget {
 
 class _AgendaScreenState extends State<AgendaScreen> {
   static const _months = [
-    'ENERO',
-    'FEBRERO',
-    'MARZO',
-    'ABRIL',
-    'MAYO',
-    'JUNIO',
-    'JULIO',
-    'AGOSTO',
-    'SEPTIEMBRE',
-    'OCTUBRE',
-    'NOVIEMBRE',
-    'DICIEMBRE',
+    'Enero',
+    'Febrero',
+    'Marzo',
+    'Abril',
+    'Mayo',
+    'Junio',
+    'Julio',
+    'Agosto',
+    'Septiembre',
+    'Octubre',
+    'Noviembre',
+    'Diciembre',
   ];
   static const _days = [
-    'LUNES',
-    'MARTES',
-    'MIÉRCOLES',
-    'JUEVES',
-    'VIERNES',
-    'SÁBADO',
-    'DOMINGO',
+    'Lunes',
+    'Martes',
+    'Miércoles',
+    'Jueves',
+    'Viernes',
+    'Sábado',
+    'Domingo',
   ];
   DateTime _date = DateUtils.dateOnly(businessNow());
   final List<AgendaActivity> _activities = [];
@@ -343,22 +343,27 @@ class _AgendaScreenState extends State<AgendaScreen> {
     AgendaPeriod.month => DateTime(_date.year, _date.month + 1),
   };
 
+  String _monthName(int month, {bool lowercase = false}) {
+    final name = _months[month - 1];
+    return lowercase ? '${name[0].toLowerCase()}${name.substring(1)}' : name;
+  }
+
   String _dayLabel(DateTime date) =>
-      '${_days[date.weekday - 1]}, ${date.day} DE ${_months[date.month - 1]}, ${date.year}';
+      '${_days[date.weekday - 1]}, ${date.day} de ${_monthName(date.month, lowercase: true)} de ${date.year}';
 
   String get _periodLabel {
     if (_period == AgendaPeriod.day) return _dayLabel(_date);
     if (_period == AgendaPeriod.month) {
-      return '${_months[_date.month - 1]}, ${_date.year}';
+      return '${_monthName(_date.month)} de ${_date.year}';
     }
     final last = _end.subtract(const Duration(days: 1));
     if (_start.month == last.month && _start.year == last.year) {
-      return '${_start.day} - ${last.day} DE ${_months[last.month - 1]}, ${last.year}';
+      return '${_start.day} – ${last.day} de ${_monthName(last.month, lowercase: true)} de ${last.year}';
     }
     if (_start.year != last.year) {
-      return '${_start.day} ${_months[_start.month - 1]} ${_start.year} - ${last.day} ${_months[last.month - 1]} ${last.year}';
+      return '${_start.day} de ${_monthName(_start.month, lowercase: true)} de ${_start.year} – ${last.day} de ${_monthName(last.month, lowercase: true)} de ${last.year}';
     }
-    return '${_start.day} ${_months[_start.month - 1]} – ${last.day} ${_months[last.month - 1]} ${last.year}';
+    return '${_start.day} de ${_monthName(_start.month, lowercase: true)} – ${last.day} de ${_monthName(last.month, lowercase: true)} de ${last.year}';
   }
 
   void _move(int direction) => setState(() {
@@ -782,9 +787,9 @@ class _AgendaScreenState extends State<AgendaScreen> {
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 17, height: 1.3),
+                style: const TextStyle(fontSize: 16, height: 1.3),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Expanded(
@@ -910,7 +915,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
       detailContext,
       title: 'Cancelar actividad',
       message: '¿Seguro que deseas cancelar esta actividad? Esta acción no se puede deshacer.',
-      confirmLabel: 'SÍ, CANCELAR',
+      confirmLabel: 'Sí, cancelar',
     );
     if (!confirmed || !detailContext.mounted) return;
     final id = activity.id;
@@ -1036,7 +1041,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTypography.subtitle.copyWith(
+                        style: AppTypography.cardTitle.copyWith(
                           color: palette.onSurface,
                           fontWeight: FontWeight.w700,
                         ),
@@ -1176,7 +1181,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
                         ),
                         const SizedBox(height: AppSpacing.x3),
                         Text(
-                          _period != AgendaPeriod.day
+                          _period == AgendaPeriod.day
                               ? 'No hay actividades para este día.'
                               : 'No hay actividades para este periodo.',
                           textAlign: TextAlign.center,

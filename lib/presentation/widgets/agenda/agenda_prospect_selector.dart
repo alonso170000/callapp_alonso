@@ -1,10 +1,9 @@
+import 'package:callerapp_frontend/presentation/widgets/app_bottom_sheet.dart';
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
-
-import '../app_bottom_sheet.dart';
-
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
 class AgendaProspectOption<T> {
@@ -48,60 +47,63 @@ class AgendaProspectSelector<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
     return FormField<T>(
       initialValue: value,
       validator: validator,
-      builder: (field) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          InkWell(
-            borderRadius: BorderRadius.circular(9),
-            onTap: !enabled
-                ? null
-                : () async {
-                    final selected = await _showOptions(context);
-                    if (selected == null || !context.mounted) return;
-                    field.didChange(selected);
-                    onChanged(selected);
-                  },
-            child: InputDecorator(
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: AppColors.primaryColor,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 9,
-                ),
-                border: const OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(9)),
-                  borderSide: BorderSide.none,
-                ),
-                errorText: field.errorText,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      _labelFor(field.value ?? value),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppColors.homeBackground,
-                        fontSize: 16,
-                      ),
-                    ),
-                  ),
-                  Icon(
-                    enabled
-                        ? Icons.keyboard_arrow_down_rounded
-                        : Iconsax.lock_copy,
-                    color: AppColors.homeBackground,
-                  ),
-                ],
-              ),
+      builder: (field) => InkWell(
+        borderRadius: BorderRadius.circular(AppSpacing.radius6),
+        onTap: !enabled
+            ? null
+            : () async {
+                final selected = await _showOptions(context);
+                if (selected == null || !context.mounted) return;
+                field.didChange(selected);
+                onChanged(selected);
+              },
+        child: InputDecorator(
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: palette.fieldFill,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.x3,
+              vertical: AppSpacing.x2,
             ),
+            constraints: const BoxConstraints(minHeight: AppSpacing.x12),
+            border: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(AppSpacing.radius6),
+              ),
+              borderSide: BorderSide.none,
+            ),
+            enabledBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(AppSpacing.radius6),
+              ),
+              borderSide: BorderSide.none,
+            ),
+            errorText: field.errorText,
           ),
-        ],
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  _labelFor(field.value ?? value),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.cardTitle.copyWith(
+                    color: palette.fieldForeground,
+                  ),
+                ),
+              ),
+              Icon(
+                enabled ? Icons.keyboard_arrow_down_rounded : Iconsax.lock_copy,
+                size: AppSpacing.icon16,
+                color: palette.fieldForeground,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -147,10 +149,10 @@ class _ProspectOptionsSheetState<T> extends State<_ProspectOptionsSheet<T>> {
 
     return Padding(
       padding: EdgeInsets.only(
-        left: 20,
-        top: 12,
-        right: 20,
-        bottom: MediaQuery.viewInsetsOf(context).bottom + 16,
+        left: AppSpacing.x4,
+        top: AppSpacing.x4,
+        right: AppSpacing.x4,
+        bottom: MediaQuery.viewInsetsOf(context).bottom + AppSpacing.x4,
       ),
       child: SizedBox(
         height: MediaQuery.sizeOf(context).height * 0.65,
@@ -179,10 +181,17 @@ class _ProspectOptionsSheetState<T> extends State<_ProspectOptionsSheet<T>> {
                       ),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.x2),
             Expanded(
               child: visible.isEmpty
-                  ? const Center(child: Text('No se encontraron prospectos'))
+                  ? Center(
+                      child: Text(
+                        'No se encontraron prospectos',
+                        style: AppTypography.body.copyWith(
+                          color: palette.sheetInk,
+                        ),
+                      ),
+                    )
                   : ListView.builder(
                       keyboardDismissBehavior:
                           ScrollViewKeyboardDismissBehavior.onDrag,
@@ -191,9 +200,12 @@ class _ProspectOptionsSheetState<T> extends State<_ProspectOptionsSheet<T>> {
                         final option = visible[index];
                         final selected = option.value == widget.selected;
                         return ListTile(
+                          contentPadding: EdgeInsets.zero,
                           title: Text(
                             option.label,
-                            style: TextStyle(fontSize: 16),
+                            style: AppTypography.cardTitle.copyWith(
+                              color: palette.sheetInk,
+                            ),
                           ),
                           trailing: selected
                               ? Icon(

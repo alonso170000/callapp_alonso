@@ -48,7 +48,7 @@ class SearchEmptyState extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'BebasNeue',
-                  fontSize: 28,
+                  fontSize: 20,
                   height: 1,
                   color: colorScheme.primary,
                 ),
@@ -59,7 +59,7 @@ class SearchEmptyState extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontFamily: 'SulphurPoint',
-                  fontSize: 15,
+                  fontSize: 14,
                   height: 1.3,
                   color: colorScheme.onSurfaceVariant,
                 ),

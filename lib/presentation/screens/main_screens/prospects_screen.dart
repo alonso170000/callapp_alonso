@@ -314,11 +314,6 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      clipBehavior: Clip.antiAlias,
       builder: (_) => NewProspectSheet(repository: _repository),
     );
     if (!mounted || created != true) return;
@@ -692,11 +687,6 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      clipBehavior: Clip.antiAlias,
       builder: (context) => ProspectFiltersSheet(
         initial: _advanced,
         count: (filters) => _filtered(filters).length,
@@ -736,7 +726,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                         ? 'Todos los prospectos'
                         : 'Mis prospectos',
                   ),
-                  const SizedBox(height: AppSpacing.x5),
+                  const SizedBox(height: AppSpacing.x4),
                   TextField(
                     controller: _search,
                     onChanged: (_) => setState(() {}),
@@ -801,7 +791,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.x3),
                   SingleChildScrollView(
                     key: const ValueKey('prospect-status-filters'),
                     scrollDirection: Axis.horizontal,
@@ -850,7 +840,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                       }).toList(),
                     ),
                   ),
-                  const SizedBox(height: 3),
+                  const SizedBox(height: 6),
                   if (activeFilters.isNotEmpty)
                     SingleChildScrollView(
                       key: const ValueKey('prospect-active-filters'),
@@ -886,7 +876,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                             .toList(),
                       ),
                     ),
-                  const SizedBox(height: 3),
+                  const SizedBox(height: 6),
                   Wrap(
                     alignment: WrapAlignment.spaceBetween,
                     crossAxisAlignment: WrapCrossAlignment.center,
@@ -950,7 +940,7 @@ class _ProspectsScreenState extends State<ProspectsScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: AppSpacing.x2),
+                  const SizedBox(height: 12),
                 ],
               ),
             ),

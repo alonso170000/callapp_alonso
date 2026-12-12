@@ -38,7 +38,7 @@ class AgendaWeekSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const labels = ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom'];
+    const labels = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
     final palette = AppPalette.of(context);
     final start = DateTime(
       selectedDate.year,
@@ -128,7 +128,7 @@ class AgendaWeekSelector extends StatelessWidget {
                                       ? palette.onBrand
                                       : palette.activityDot,
                                   borderRadius: BorderRadius.circular(
-                                    AppSpacing.radius4,
+                                    AppSpacing.radiusPill,
                                   ),
                                 ),
                               )

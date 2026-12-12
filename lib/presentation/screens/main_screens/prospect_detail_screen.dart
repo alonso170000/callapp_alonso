@@ -1107,8 +1107,8 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
       context: context,
       title: 'Cancelar actividad',
       message: '¿Seguro que deseas cancelar esta actividad? Esta acción no se puede deshacer.',
-      secondaryLabel: 'VOLVER',
-      primaryLabel: 'SÍ, CANCELAR',
+      secondaryLabel: 'Volver',
+      primaryLabel: 'Sí, cancelar',
       primaryKey: const ValueKey('confirm-cancel-opened-activity'),
     );
     if (confirmed != true || !detailContext.mounted) return;
@@ -1253,7 +1253,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
                     child: AppPressBounce(
                       child: TextButton(
                         onPressed: () => Navigator.pop(sheetContext, false),
-                        child: const Text('SEGUIR EDITANDO'),
+                        child: const Text('Seguir editando'),
                       ),
                     ),
                   ),
@@ -1264,7 +1264,7 @@ class _ProspectDetailScreenState extends State<ProspectDetailScreen>
                         key: const ValueKey('discard-pending-form-changes'),
                         onPressed: () => Navigator.pop(sheetContext, true),
                         child: const Text(
-                          'SALIR SIN GUARDAR',
+                          'Salir sin guardar',
                           style: AppTypography.button,
                         ),
                       ),

@@ -9,7 +9,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.brandFill,
     required this.brandDeep,
     required this.onBrand,
+    required this.onBrandSoft,
     required this.onSurface,
+    required this.sheetInk,
+    required this.notificationGroupInk,
     required this.mutedInk,
     required this.pageTitle,
     required this.greetingPillFill,
@@ -102,8 +105,17 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Contenido sobre superficies de marca.
   final Color onBrand;
 
+  /// Contenido secundario sobre superficies de marca.
+  final Color onBrandSoft;
+
   /// Contenido principal sobre la superficie.
   final Color onSurface;
+
+  /// Contenido principal sobre hojas y formularios.
+  final Color sheetInk;
+
+  /// Contenido de las etiquetas de fecha en Notificaciones.
+  final Color notificationGroupInk;
 
   /// Contenido secundario atenuado.
   final Color mutedInk;
@@ -341,7 +353,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
     brandFill: AppColors.primaryColor,
     brandDeep: AppColors.secondaryColor,
     onBrand: AppColors.whiteColor,
+    onBrandSoft: AppColors.verdePastelColor,
     onSurface: AppColors.primaryColor,
+    sheetInk: AppColors.textDarkColor,
+    notificationGroupInk: AppColors.primaryColor,
     mutedInk: AppColors.mutedLightColor,
     pageTitle: AppColors.primaryColor,
     greetingPillFill: AppColors.accentColor,
@@ -432,7 +447,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
     brandFill: AppColors.primaryColor,
     brandDeep: AppColors.secondaryColor,
     onBrand: AppColors.whiteColor,
+    onBrandSoft: AppColors.verdePastelColor,
     onSurface: AppColors.verdePastelColor,
+    sheetInk: AppColors.whiteColor,
+    notificationGroupInk: AppColors.whiteColor,
     mutedInk: AppColors.mutedDarkColor,
     pageTitle: AppColors.accentColor,
     greetingPillFill: AppColors.primaryColor,
@@ -529,7 +547,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? brandFill,
     Color? brandDeep,
     Color? onBrand,
+    Color? onBrandSoft,
     Color? onSurface,
+    Color? sheetInk,
+    Color? notificationGroupInk,
     Color? mutedInk,
     Color? pageTitle,
     Color? greetingPillFill,
@@ -615,7 +636,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
     brandFill: brandFill ?? this.brandFill,
     brandDeep: brandDeep ?? this.brandDeep,
     onBrand: onBrand ?? this.onBrand,
+    onBrandSoft: onBrandSoft ?? this.onBrandSoft,
     onSurface: onSurface ?? this.onSurface,
+    sheetInk: sheetInk ?? this.sheetInk,
+    notificationGroupInk: notificationGroupInk ?? this.notificationGroupInk,
     mutedInk: mutedInk ?? this.mutedInk,
     pageTitle: pageTitle ?? this.pageTitle,
     greetingPillFill: greetingPillFill ?? this.greetingPillFill,
@@ -713,7 +737,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
       brandFill: mix(brandFill, other.brandFill),
       brandDeep: mix(brandDeep, other.brandDeep),
       onBrand: mix(onBrand, other.onBrand),
+      onBrandSoft: mix(onBrandSoft, other.onBrandSoft),
       onSurface: mix(onSurface, other.onSurface),
+      sheetInk: mix(sheetInk, other.sheetInk),
+      notificationGroupInk: mix(
+        notificationGroupInk,
+        other.notificationGroupInk,
+      ),
       mutedInk: mix(mutedInk, other.mutedInk),
       pageTitle: mix(pageTitle, other.pageTitle),
       greetingPillFill: mix(greetingPillFill, other.greetingPillFill),

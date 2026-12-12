@@ -158,7 +158,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Último contacto · Llamada · Hoy'), findsOneWidget);
+    expect(find.text('Llamada · Hoy'), findsOneWidget);
     expect(find.text('CONTACTADO Y VALIDADO'), findsOneWidget);
     expect(find.text('CALIENTE'), findsOneWidget);
     expect(find.text('CLIENTE'), findsOneWidget);

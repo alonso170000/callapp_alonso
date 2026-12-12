@@ -1,4 +1,5 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:callerapp_frontend/presentation/models/sync_models.dart';
 import 'package:callerapp_frontend/resources/styles/styles.dart';
@@ -53,8 +54,11 @@ class _SyncPendingSheetState extends State<SyncPendingSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'CAMBIOS SIN SINCRONIZAR',
-              style: agendaHeadingStyle.copyWith(color: colors.primary),
+              'Cambios pendientes',
+              style: AppTypography.body.copyWith(
+                color: colors.primary,
+                fontWeight: FontWeight.w700,
+              ),
             ),
             SizedBox(height: AppStyles.spacingSmall(context)),
             const Text(
@@ -83,9 +87,8 @@ class _SyncPendingSheetState extends State<SyncPendingSheet> {
                         children: [
                           Text(
                             issue.title,
-                            style: TextStyle(
-                              fontFamily: 'BebasNeue',
-                              fontSize: AppStyles.textButtom(context),
+                            style: AppTypography.body.copyWith(
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                           Text(issue.message),
@@ -100,7 +103,7 @@ class _SyncPendingSheetState extends State<SyncPendingSheet> {
                                     ? () => _run(issue.id)
                                     : null,
                                 child: Text(
-                                  working ? 'PROCESANDO…' : 'REINTENTAR',
+                                  working ? 'Procesando…' : 'Reintentar',
                                 ),
                               ),
                             ),

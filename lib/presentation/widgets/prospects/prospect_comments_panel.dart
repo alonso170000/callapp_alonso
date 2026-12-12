@@ -15,9 +15,13 @@ class ProspectCommentsPanel extends StatefulWidget {
     super.key,
     required this.prospectId,
     this.loadComments,
+    this.title,
+    this.agendaStyle = false,
   });
   final int prospectId;
   final Future<List<ProspectHistoryComment>> Function()? loadComments;
+  final String? title;
+  final bool agendaStyle;
   @override
   State<ProspectCommentsPanel> createState() => ProspectCommentsPanelState();
 }
@@ -55,11 +59,21 @@ class ProspectCommentsPanelState extends State<ProspectCommentsPanel> {
   Widget build(BuildContext context) {
     final palette = AppPalette.of(context);
     return ProspectDetailPanel(
-      title: 'Historial de contactos previos',
+      title: widget.title ?? 'Historial de contactos previos',
       headerColor: palette.panelBodyFill,
       bodyColor: palette.panelBodyFill,
       nested: true,
       initiallyExpanded: true,
+      titleStyle: widget.agendaStyle
+          ? AppTypography.title.copyWith(fontWeight: FontWeight.w400)
+          : null,
+      radius: widget.agendaStyle ? AppSpacing.radius12 : AppSpacing.radius16,
+      headerPadding: widget.agendaStyle
+          ? const EdgeInsets.all(AppSpacing.x2)
+          : const EdgeInsets.symmetric(
+              horizontal: AppSpacing.x3,
+              vertical: AppSpacing.x3,
+            ),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(AppSpacing.x2),

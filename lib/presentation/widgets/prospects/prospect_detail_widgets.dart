@@ -168,8 +168,8 @@ class ProspectDetailHeader extends StatelessWidget {
                     lines[0],
                     style: AppTypography.title.copyWith(
                       fontSize: fontSize,
+                      fontWeight: FontWeight.w400,
                       height: height,
-                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   Padding(
@@ -455,6 +455,9 @@ class ProspectDetailPanel extends StatefulWidget {
   final bool initiallyExpanded;
   final bool nested;
   final int expansionRevision;
+  final TextStyle? titleStyle;
+  final double radius;
+  final EdgeInsets headerPadding;
   const ProspectDetailPanel({
     super.key,
     required this.title,
@@ -465,6 +468,12 @@ class ProspectDetailPanel extends StatefulWidget {
     this.initiallyExpanded = false,
     this.nested = false,
     this.expansionRevision = 0,
+    this.titleStyle,
+    this.radius = AppSpacing.radius16,
+    this.headerPadding = const EdgeInsets.symmetric(
+      horizontal: AppSpacing.x3,
+      vertical: AppSpacing.x3,
+    ),
   });
   @override
   State<ProspectDetailPanel> createState() => _ProspectDetailPanelState();
@@ -490,7 +499,7 @@ class _ProspectDetailPanelState extends State<ProspectDetailPanel> {
     final bodyColor = widget.nested ? palette.panelBodyFill : widget.bodyColor;
     return Material(
       color: bodyColor,
-      borderRadius: BorderRadius.circular(AppSpacing.radius16),
+      borderRadius: BorderRadius.circular(widget.radius),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
@@ -499,18 +508,16 @@ class _ProspectDetailPanelState extends State<ProspectDetailPanel> {
             child: InkWell(
               onTap: () => setState(() => _expanded = !_expanded),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.x3,
-                  vertical: AppSpacing.x3,
-                ),
+                padding: widget.headerPadding,
                 child: Row(
                   children: [
                     Expanded(
                       child: Text(
                         widget.title,
-                        style: AppTypography.cardTitle.copyWith(
-                          color: widget.foreground ?? palette.panelInk,
-                        ),
+                        style: (widget.titleStyle ?? AppTypography.cardTitle)
+                            .copyWith(
+                              color: widget.foreground ?? palette.panelInk,
+                            ),
                       ),
                     ),
                     Container(
@@ -527,7 +534,7 @@ class _ProspectDetailPanelState extends State<ProspectDetailPanel> {
                             : Icons.keyboard_arrow_down,
                         color: palette.panelArrowForeground,
                         size: widget.nested
-                            ? AppSpacing.icon16
+                            ? AppSpacing.icon20
                             : AppSpacing.icon20,
                       ),
                     ),

@@ -126,10 +126,12 @@ class AgendaMonthCalendar extends StatelessWidget {
                                           'agenda-month-activity-${date.year}-${date.month}-${date.day}',
                                         )
                                       : null,
-                                  width: AppSpacing.x1,
-                                  height: AppSpacing.x1,
+                                  width: AppSpacing.x2,
+                                  height: AppSpacing.x2,
                                   decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
+                                    borderRadius: BorderRadius.circular(
+                                      AppSpacing.radiusPill,
+                                    ),
                                     color: !hasActivities
                                         ? AppColors.transparentColor
                                         : selected

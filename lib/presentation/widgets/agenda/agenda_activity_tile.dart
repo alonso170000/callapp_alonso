@@ -78,12 +78,13 @@ class AgendaActivityTile extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            activity.title,
+                            labelCase(activity.title),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.subtitle.copyWith(
                               color: titleColor,
                               fontWeight: FontWeight.w700,
+                              fontSize: 16,
                             ),
                           ),
                         ),
@@ -156,7 +157,7 @@ class AgendaActivityTile extends StatelessWidget {
                             ),
                           ),
                           if (activity.isReactivation)
-                            const ReactivationTag(compact: true),
+                            const ReactivationTag(compact: false),
                         ],
                       ),
                     ],

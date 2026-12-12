@@ -1,8 +1,8 @@
 import 'package:callerapp_frontend/presentation/widgets/app_press_bounce.dart';
 import 'package:callerapp_frontend/resources/styles/app_palette.dart';
+import 'package:callerapp_frontend/resources/styles/app_spacing.dart';
+import 'package:callerapp_frontend/resources/styles/app_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:callerapp_frontend/resources/colors/colors.dart';
-import 'package:callerapp_frontend/resources/styles/styles.dart';
 
 class ProfileSettingRow extends StatelessWidget {
   final String title;
@@ -10,7 +10,7 @@ class ProfileSettingRow extends StatelessWidget {
   final IconData? icon;
   final String? actionLabel;
   final VoidCallback? onPressed;
-  final Color titleColor;
+
   const ProfileSettingRow({
     super.key,
     required this.title,
@@ -18,51 +18,70 @@ class ProfileSettingRow extends StatelessWidget {
     this.icon,
     this.actionLabel,
     this.onPressed,
-    this.titleColor = AppColors.homeWarmText,
   });
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: profileHeading.copyWith(color: titleColor, fontSize: 18),
-            ),
-            Text(
-              value,
-              style: const TextStyle(
-                fontFamily: 'BebasNeue',
-                color: Colors.white,
-                fontSize: 13,
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.cardTitle.copyWith(
+                  color: palette.onBrandSoft,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.x1),
+              Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.label.copyWith(
+                  color: palette.onBrand,
+                  fontWeight: FontWeight.w400,
+                  height: 1.2,
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-      if (icon != null && actionLabel != null)
-        AppPressBounce(
-          enabled: onPressed != null,
-          child: IconButton(
-            tooltip: actionLabel,
-            onPressed: onPressed,
-            icon: Container(
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: AppPalette.of(context).accentFill.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(10),
+        if (icon != null && actionLabel != null) ...[
+          const SizedBox(width: AppSpacing.x2),
+          AppPressBounce(
+            enabled: onPressed != null,
+            child: IconButton(
+              tooltip: actionLabel,
+              onPressed: onPressed,
+              constraints: const BoxConstraints(
+                minWidth: AppSpacing.x10,
+                minHeight: AppSpacing.x10,
               ),
-              child: Icon(
-                icon,
-                size: 34,
-                color: AppPalette.of(context).accentInk,
+              padding: EdgeInsets.zero,
+              icon: Container(
+                width: AppSpacing.x9,
+                height: AppSpacing.x9,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: palette.accentFill,
+                  borderRadius: BorderRadius.circular(AppSpacing.radius8),
+                ),
+                child: Icon(
+                  icon,
+                  size: AppSpacing.icon20,
+                  color: palette.accentInk,
+                ),
               ),
             ),
           ),
-        ),
-    ],
-  );
+        ],
+      ],
+    );
+  }
 }
